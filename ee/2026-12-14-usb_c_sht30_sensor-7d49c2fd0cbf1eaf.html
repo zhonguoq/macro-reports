@@ -26,6 +26,16 @@
     th { color:var(--muted); font-weight:600; }
     code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86em; color:#7dd3fc; }
     ul.violations { margin:8px 0 0 18px; padding:0; color:#fca5a5; font-size:0.86rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .table-wrap { overflow-x: auto; }
+    .arch-list { margin: 6px 0 0 18px; padding: 0; font-size: 0.9rem; }
+    .arch-list li { margin-bottom: 6px; }
+    .meta-grid { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.88rem; padding: 8px 10px; background: rgba(15,23,42,0.7); border: 1px solid var(--border); border-radius: 6px; }
+    .spec-stack { display: flex; flex-direction: column; gap: 16px; }
+    .badge.basic { background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.45); }
+    .badge.extended { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); }
+    .badge.pad { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.45); }
   </style>
 </head>
 <body>
@@ -36,6 +46,238 @@
     </div>
     <div><span class="badge pass">ALL 5 GATES PASS</span></div>
   </header>
+
+
+  <section>
+    <h2>A. 需求描述与系统架构 (Requirements Description &amp; System Architecture)</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>功能目标 (Functional Objectives)</h3>
+        <ul class="arch-list">
+          <li><strong>USB Type-C 免驱直连：</strong>通过 USB Type-C 接口直连 PC（USB 2.0 Full-Speed HID 免驱协议，无需安装厂商驱动），由 <code>CP2112-F03-GMR</code> 桥接为主机侧 I2C Master。</li>
+          <li><strong>高精度数字温湿度采集：</strong>实时读取 <code>SHT30-DIS</code> 传感器数据（固定 I2C 从机地址 <code>0x44</code>，<code>ADDR=GND</code>，<code>nRESET=VCC_3V3</code>）。</li>
+          <li><strong>硬件可测性与扩展：</strong>板载 1x4P 调试排针 <code>J2</code>（<code>VCC_3V3</code> / <code>I2C_SCL</code> / <code>I2C_SDA</code> / <code>GND</code>）及裸铜表贴探针测试点 <code>TP1</code>/<code>TP2</code>，便于示波器与逻辑分析仪抓包。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>供电与信号链路 (Power &amp; Signal Chain)</h3>
+        <ul class="arch-list">
+          <li><strong>输入与防护：</strong>USB-C 5V <code>VBUS_5V</code> / <code>USB_DP</code> / <code>USB_DM</code> (<code>J1</code>) &rarr; CC1/CC2 双 5.1k&Omega; <code>Rd</code> 下拉 (<code>R1</code>/<code>R2</code>) + <code>USBLC6-2SC6</code> 超低电容 ESD 防护 (<code>D1</code>)。</li>
+          <li><strong>稳压与指示：</strong><code>ME6211C33</code> 500mA LDO 将 5V 转为 3.3V <code>VCC_3V3</code> (<code>U1</code> + 输入/输出 1&mu;F 去耦 <code>C1</code>/<code>C2</code> + 电源指示灯 <code>LED1</code>/<code>R3</code>)。</li>
+          <li><strong>桥接与传感：</strong><code>CP2112-F03-GMR</code> USB-to-I2C 桥接 (<code>U2</code> + <code>C3</code>/<code>C4</code> 去耦 + 10k&Omega; <code>RSTB</code> 上拉 <code>R4</code> + <code>TP1</code>/<code>TP2</code>) &rarr; 4.7k&Omega; I2C 上拉 (<code>R5</code>/<code>R6</code>) + <code>SHT30-DIS</code> 传感器 (<code>U3</code> + <code>C5</code> + <code>J2</code>)。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>机械与模块化分区约束 (Mechanical &amp; Floorplan Constraints)</h3>
+        <ul class="arch-list">
+          <li><strong>PCB 规格：</strong><code>44.0 mm &times; 25.0 mm</code> 2 层板（<code>F.Cu</code> 主走线 + <code>B.Cu</code> 整板 <code>GND</code> 参考平面铺铜），最小线宽/线距 &ge; <code>0.15 mm</code>，过孔 <code>0.50 / 0.25 mm</code>。</li>
+          <li><strong>互不重叠物理房间：</strong><code>m01_power</code> <code>x:[1.5, 14.0]</code>、<code>m02_usb_i2c_master</code> <code>x:[14.5, 29.5]</code>、<code>m03_sensor_i2c</code> <code>x:[30.0, 42.5]</code>，统一 <code>y:[1.5, 23.5]</code>。</li>
+          <li><strong>三阶段渐进冻结构建：</strong>每完成一个模块即通过 5 门硬件验证并执行 <code>ee freeze</code> 生成不可变坐标与铜皮锁，确保后续布线零回归（<code>0.000 mm</code> 偏移、<code>0</code> 锁定走线修改）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>B. 器件选型与工程依据 (Component Selection &amp; Engineering Rationale)</h2>
+    <div class="card">
+      <div class="muted" style="margin-bottom:8px;">完整覆盖全板 12 类物料 + 2 个表贴探针测试点（共计 20 个贴装/布板位号），包含立创商城直达链接、JLCPCB 库类型与官方 PDF 数据手册链接。</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>位号</th>
+              <th>所属模块</th>
+              <th>型号与参数 (MPN / Value)</th>
+              <th>品牌</th>
+              <th>封装</th>
+              <th>立创编号</th>
+              <th>JLCPCB 库类型</th>
+              <th>数据手册</th>
+              <th>选型理由与手册外围依据</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><code>J1</code></td><td><code>m01_power</code></td><td>TYPE-C 16PIN 2MD(073) / USB_C_16P</td><td>SHOU HAN</td><td><code>USB_C_16P_C2765186</code></td><td><a href="https://www.lcsc.com/product-detail/usb-connectors_shou-han-type-c-16pin-2md-073_C2765186.html" target="_blank" rel="noopener noreferrer">C2765186</a></td><td><span class="badge extended">Extended</span></td><td><a href="https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588920841703079936" target="_blank" rel="noopener noreferrer">JLCPCB PDF</a></td><td>16-pin USB 2.0 Type-C 母座支持正反插 (双 D+/D- 与 CC1/CC2) 及 4 脚直插屏蔽壳体，满足主机 5V 取电与全速 HID 通信；CC1/CC2 必须分别经 5.1kΩ Rd 下拉至 GND 声明 UFP 5V 供电。</td></tr><tr><td><code>R1, R2</code></td><td><code>m01_power</code></td><td>0402WGF5101TCE / 5.1kΩ 1%</td><td>UNI-ROYAL</td><td><code>R_0402</code></td><td><a href="https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0402wgf5101tce_C25905.html" target="_blank" rel="noopener noreferrer">C25905</a></td><td><span class="badge basic">Basic</span></td><td><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF5101TCE_C25905.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a></td><td>USB Type-C 规范要求的双路独立 5.1kΩ (±1%) CC1/CC2 下拉电阻，确保 C-to-C 线缆连接主机端口后可靠协商 5V VBUS 输出（56kΩ 主机上拉分压约 0.417V，已由 Gate 3 SPICE 仿真验证）。</td></tr><tr><td><code>D1</code></td><td><code>m01_power</code></td><td>USBLC6-2SC6 / USB ESD</td><td>STMicroelectronics</td><td><code>SOT-23-6_C7519</code></td><td><a href="https://www.lcsc.com/product-detail/esd-and-surge-protection-tvs-esd_stmicroelectronics-usblc6-2sc6_C7519.html" target="_blank" rel="noopener noreferrer">C7519</a></td><td><span class="badge extended">Extended</span></td><td><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2410121836_STMicroelectronics-USBLC6-2SC6_C7519.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a></td><td>超低结电容 (~1.8pF) 直通式 USB 2.0 ESD 防护阵列，IEC 61000-4-2 ±15kV 空气 / ±8kV 接触防护，集成 VBUS 钳位二极管；紧邻 J1 放置实现 D+/D- 低寄生直穿布线。</td></tr><tr><td><code>U1</code></td><td><code>m01_power</code></td><td>ME6211C33M5G-N / 3.3V 500mA LDO</td><td>MICRONE</td><td><code>SOT-23-5</code></td><td><a href="https://www.lcsc.com/product-detail/voltage-regulators-linear-low-drop-out-ldo-regulators_microne-nanjing-micro-one-elec-me6211c33m5g-n_C82942.html" target="_blank" rel="noopener noreferrer">C82942</a></td><td><span class="badge extended">Extended</span></td><td><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_1811131510_MICRONE-Nanjing-Micro-One-Elec-ME6211C33M5G-N_C82942.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a></td><td>低压差、高纹波抑制 CMOS 3.3V/500mA LDO，静态电流约 40μA；手册规定 VIN 与 VOUT 各需 &gt;=1μF 陶瓷电容紧贴引脚去耦，CE 引脚上拉至 VBUS_5V 持续使能。</td></tr><tr><td><code>C1, C2, C4</code></td><td><code>m01_power / m02_usb_i2c_master</code></td><td>CL05A105KA5NQNC / 1uF 25V X5R</td><td>Samsung</td><td><code>C_0402</code></td><td><a href="https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_samsung-electro-mechanics-cl05a105ka5nqnc_C52923.html" target="_blank" rel="noopener noreferrer">C52923</a></td><td><span class="badge basic">Basic</span></td><td><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a></td><td>1μF 25V 0402 MLCC：C1/C2 满足 ME6211C33 手册输入/输出环路稳定需求，C4 满足 CP2112 REGIN 引脚手册 1μF 储能滤波需求；全部通过 place_near 贴近焊盘且 0 过孔直连 (&lt;=3.5mm)。</td></tr><tr><td><code>R3</code></td><td><code>m01_power</code></td><td>0402WGF1001TCE / 1kΩ 1%</td><td>UNI-ROYAL</td><td><code>R_0402</code></td><td><a href="https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0402wgf1001tce_C11702.html" target="_blank" rel="noopener noreferrer">C11702</a></td><td><span class="badge basic">Basic</span></td><td><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a></td><td>3.3V 电源指示灯限流电阻，将 LED1 工作电流限制在约 1.3~1.5mA（柔和指示且低功耗，已由 Gate 3 SPICE 仿真验证）。</td></tr><tr><td><code>LED1</code></td><td><code>m01_power</code></td><td>KT-0603R / Red 0603 LED</td><td>KENTO</td><td><code>LED_0603</code></td><td><a href="https://www.lcsc.com/product-detail/led-indication-discrete_hubei-kento-elec-kt-0603r_C2286.html" target="_blank" rel="noopener noreferrer">C2286</a></td><td><span class="badge basic">Basic</span></td><td><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_1810231112_Hubei-KENTO-Elec-KT-0603R_C2286.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a></td><td>JLCPCB 基础库红色 0603 指示灯，上电直观指示 VCC_3V3 电源轨正常建立；CPL 已执行 180° JLCPCB 极性旋转归一化。</td></tr><tr><td><code>U2</code></td><td><code>m02_usb_i2c_master</code></td><td>CP2112-F03-GMR / HID USB-to-I2C</td><td>Silicon Labs / Skyworks</td><td><code>QFN-24_4x4_EP</code></td><td><a href="https://www.lcsc.com/product-detail/usb-converters_skyworks-silicon-labs-cp2112-f03-gmr_C2678020.html" target="_blank" rel="noopener noreferrer">C52710 (alias C2678020)</a></td><td><span class="badge extended">Extended</span></td><td><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2202131830_SKYWORKS-SILICON-LABS-CP2112-F03-GMR_C2678020.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a> / <a href="https://www.silabs.com/documents/public/data-sheets/cp2112-datasheet.pdf" target="_blank" rel="noopener noreferrer">Vendor PDF</a></td><td>单芯片 USB 2.0 全速 HID-to-SMBus/I2C 主控制器，内置时钟与免驱 HID 协议栈 (macOS/Linux/Windows 原生识别)；采用 3.3V 自供电配置 (VIO/VDD/REGIN 接 VCC_3V3)，配 C3/C4 去耦与 R4 复位上拉，中心焊盘可靠接地。</td></tr><tr><td><code>C3, C5</code></td><td><code>m02_usb_i2c_master / m03_sensor_i2c</code></td><td>CL05B104KO5NNNC / 100nF 16V X7R</td><td>Samsung</td><td><code>C_0402</code></td><td><a href="https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_samsung-electro-mechanics-cl05b104ko5nnnc_C1525.html" target="_blank" rel="noopener noreferrer">C1525</a></td><td><span class="badge basic">Basic</span></td><td><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a></td><td>100nF 16V X7R 0402 高频去耦电容：C3 紧贴 U2.VDD (1.72mm, 0 过孔)，C5 紧贴 U3.VDD (1.82mm, 0 过孔)，滤除数字开关噪声并满足两颗芯片手册去耦要求。</td></tr><tr><td><code>R4</code></td><td><code>m02_usb_i2c_master</code></td><td>0402WGF1002TCE / 10kΩ 1%</td><td>UNI-ROYAL</td><td><code>R_0402</code></td><td><a href="https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0402wgf1002tce_C25744.html" target="_blank" rel="noopener noreferrer">C25744</a></td><td><span class="badge basic">Basic</span></td><td><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0402WGF1002TCE_C25744.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a></td><td>CP2112 低有效复位引脚 RSTB (Pin 9) 的 10kΩ 上拉电阻至 VCC_3V3，避免浮空误复位（Gate 2 已核验且 Gate 3 SPICE 仿真确认复位释放平稳）。</td></tr><tr><td><code>U3</code></td><td><code>m03_sensor_i2c</code></td><td>SHT30-DIS-B / Digital RH&amp;T Sensor</td><td>Sensirion</td><td><code>DFN-8_2.5x2.5_EP</code></td><td><a href="https://www.lcsc.com/product-detail/temperature%20and%20humidity%20sensor_sensirion_sht30-dis-b2.5ks_C77361.html" target="_blank" rel="noopener noreferrer">C89479 (alias C77361)</a></td><td><span class="badge extended">Extended</span></td><td><a href="https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2012111104_Sensirion-SHT30-DIS-B2-5KS_C77361.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a> / <a href="https://sensirion.com/media/documents/213E6A3B/6355A569/Datasheet_SHT3x_DIS.pdf" target="_blank" rel="noopener noreferrer">Vendor PDF</a></td><td>工业级数字温湿度传感器 (±2%RH, ±0.2°C)，2.15~5.5V 宽压 I2C 接口；按 Sensirion 手册将 ADDR 接 GND 固定地址 0x44，nRESET 接 VCC_3V3，R 与中心 Die Pad 接 GND，VDD 贴近布置 100nF 去耦。</td></tr><tr><td><code>R5, R6</code></td><td><code>m03_sensor_i2c</code></td><td>0402WGF4701TCE / 4.7kΩ 1%</td><td>UNI-ROYAL</td><td><code>R_0402</code></td><td><a href="https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0402wgf4701tce_C25900.html" target="_blank" rel="noopener noreferrer">C25900</a></td><td><span class="badge basic">Basic</span></td><td><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF4701TCE_C25900.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a></td><td>I2C_SDA 与 I2C_SCL 开漏总线的 4.7kΩ 上拉电阻至 VCC_3V3，在 ~25pF 总线电容下 RC 时间常数约 117.5ns，满足 100kHz/400kHz I2C 上升时间规范。</td></tr><tr><td><code>J2</code></td><td><code>m03_sensor_i2c</code></td><td>B-2100S04P-A110 / 2.54mm 1x4 Header</td><td>Ckmtw</td><td><code>PinHeader_1x4</code></td><td><a href="https://www.lcsc.com/product-detail/pin-headers_ckmtw-shenzhen-cankemeng-b-2100s04p-a110_C124378.html" target="_blank" rel="noopener noreferrer">C124378</a></td><td><span class="badge extended">Extended</span></td><td><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Ckmtw-Shenzhen-Cankemeng-B-2100S04P-A110_C124378.pdf" target="_blank" rel="noopener noreferrer">LCSC PDF</a></td><td>标准 2.54mm 间距 1x4P 调试排针，顺序引出 VCC_3V3 / I2C_SCL / I2C_SDA / GND，便于逻辑分析仪抓包或外挂额外 I2C 从设备。</td></tr><tr><td><code>TP1, TP2</code></td><td><code>m02_usb_i2c_master</code></td><td>TP_I2C_SDA / TP_I2C_SCL (1.0mm Pad)</td><td>PCB Copper</td><td><code>TestPoint_Pad_1.0mm</code></td><td><code>—</code></td><td><span class="badge pad">PCB Pad</span></td><td><span class="muted">—</span></td><td>裸铜表贴探针测试点 (I2C_SDA / I2C_SCL)，布置在 m02_usb_i2c_master 东侧边界，支持 Stage 2 独立带电点测并作为 Stage 3 渐进接入接口。</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>C. 核心器件数据手册与引脚/外围对照表 (Component Datasheets &amp; Pin-to-Net Cross-Reference)</h2>
+    <div class="spec-stack">
+    <div class="card spec-card">
+      <div class="card-head">
+        <h3><code>J1</code> &mdash; TYPE-C-16PIN-2MD-073 (TYPE-C-31-M-12)</h3>
+        <span class="badge pass">SPEC VERIFIED</span>
+      </div>
+      <p class="muted" style="margin:4px 0 10px;">16-pin USB Type-C 2.0 receptacle (verified via easyeda2kicad)</p>
+      <div class="meta-grid">
+        <div><span class="muted">LCSC:</span> <a href="https://www.lcsc.com/product-detail/usb-connectors_shou-han-type-c-16pin-2md-073_C2765186.html" target="_blank" rel="noopener noreferrer">C2765186</a></div>
+        <div><span class="muted">Package / Footprint:</span> <code>USB_C_16P_C2765186</code></div>
+        <div><span class="muted">Module:</span> <code>m01_power</code></div>
+        <div><span class="muted">JLCPCB Rotation Offset:</span> <code>0&deg;</code></div>
+        <div><span class="muted">Datasheets:</span> <a href="https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588920841703079936" target="_blank" rel="noopener noreferrer">Datasheet PDF</a></div>
+      </div>
+      <div class="grid" style="margin-top:12px;">
+        <div>
+          <h4 style="margin:0 0 6px;font-size:0.92rem;color:var(--accent);">Pinout &amp; Board Net Mapping (16 pins)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pin #</th><th>Datasheet Pin Name</th><th>Electrical Type</th><th>Connected Board Net</th><th>Requirement</th></tr></thead>
+              <tbody><tr><td><code>A1B12</code></td><td><code>GND_A</code></td><td><code>passive</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>A4B9</code></td><td><code>VBUS_A</code></td><td><code>passive</code></td><td><code>VBUS_5V</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>A5</code></td><td><code>CC1</code></td><td><code>passive</code></td><td><code>USB_CC1</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>A6</code></td><td><code>DP1</code></td><td><code>passive</code></td><td><code>USB_DP</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>A7</code></td><td><code>DN1</code></td><td><code>passive</code></td><td><code>USB_DM</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>A8</code></td><td><code>SBU1</code></td><td><code>passive</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>SH1</code></td><td><code>SHIELD1</code></td><td><code>passive</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>SH3</code></td><td><code>SHIELD3</code></td><td><code>passive</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>B1A12</code></td><td><code>GND_B</code></td><td><code>passive</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>B4A9</code></td><td><code>VBUS_B</code></td><td><code>passive</code></td><td><code>VBUS_5V</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>B5</code></td><td><code>CC2</code></td><td><code>passive</code></td><td><code>USB_CC2</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>B6</code></td><td><code>DP2</code></td><td><code>passive</code></td><td><code>USB_DP</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>B7</code></td><td><code>DN2</code></td><td><code>passive</code></td><td><code>USB_DM</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>B8</code></td><td><code>SBU2</code></td><td><code>passive</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>SH2</code></td><td><code>SHIELD2</code></td><td><code>passive</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>SH4</code></td><td><code>SHIELD4</code></td><td><code>passive</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin:0 0 6px;font-size:0.92rem;color:var(--accent);">Datasheet Required Passives</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Passive Kind</th><th>Target Pin</th><th>Required Value</th><th>Target Net</th><th>Max Distance</th><th>Verification</th></tr></thead>
+              <tbody><tr><td><code>pulldown_resistor</code></td><td><code>A5</code></td><td><code>5.1k</code></td><td><code>GND</code></td><td>—</td><td><span class="badge pass">Gate 2 PASS</span></td></tr><tr><td><code>pulldown_resistor</code></td><td><code>B5</code></td><td><code>5.1k</code></td><td><code>GND</code></td><td>—</td><td><span class="badge pass">Gate 2 PASS</span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card spec-card">
+      <div class="card-head">
+        <h3><code>D1</code> &mdash; USBLC6-2SC6 (USBLC6-2SC6)</h3>
+        <span class="badge pass">SPEC VERIFIED</span>
+      </div>
+      <p class="muted" style="margin:4px 0 10px;">Very low capacitance USB ESD protection array (verified via easyeda2kicad)</p>
+      <div class="meta-grid">
+        <div><span class="muted">LCSC:</span> <a href="https://www.lcsc.com/product-detail/esd-and-surge-protection-tvs-esd_stmicroelectronics-usblc6-2sc6_C7519.html" target="_blank" rel="noopener noreferrer">C7519</a></div>
+        <div><span class="muted">Package / Footprint:</span> <code>SOT-23-6_C7519</code></div>
+        <div><span class="muted">Module:</span> <code>m01_power</code></div>
+        <div><span class="muted">JLCPCB Rotation Offset:</span> <code>0&deg;</code></div>
+        <div><span class="muted">Datasheets:</span> <a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2410121836_STMicroelectronics-USBLC6-2SC6_C7519.pdf" target="_blank" rel="noopener noreferrer">Datasheet PDF</a></div>
+      </div>
+      <div class="grid" style="margin-top:12px;">
+        <div>
+          <h4 style="margin:0 0 6px;font-size:0.92rem;color:var(--accent);">Pinout &amp; Board Net Mapping (6 pins)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pin #</th><th>Datasheet Pin Name</th><th>Electrical Type</th><th>Connected Board Net</th><th>Requirement</th></tr></thead>
+              <tbody><tr><td><code>1</code></td><td><code>IO1_IN</code></td><td><code>bidirectional</code></td><td><code>USB_DP</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>2</code></td><td><code>GND</code></td><td><code>power_in</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>3</code></td><td><code>IO2_IN</code></td><td><code>bidirectional</code></td><td><code>USB_DM</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>4</code></td><td><code>IO2_OUT</code></td><td><code>bidirectional</code></td><td><code>USB_DM</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>5</code></td><td><code>VBUS</code></td><td><code>power_in</code></td><td><code>VBUS_5V</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>6</code></td><td><code>IO1_OUT</code></td><td><code>bidirectional</code></td><td><code>USB_DP</code></td><td><span class="badge pass">Required</span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin:0 0 6px;font-size:0.92rem;color:var(--accent);">Datasheet Required Passives</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Passive Kind</th><th>Target Pin</th><th>Required Value</th><th>Target Net</th><th>Max Distance</th><th>Verification</th></tr></thead>
+              <tbody><tr><td colspan="6" class="muted">No external required passives declared in ComponentSpec.json (direct inline ESD protection).</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card spec-card">
+      <div class="card-head">
+        <h3><code>U1</code> &mdash; ME6211C33M5G-N (ME6211C33M5G-N)</h3>
+        <span class="badge pass">SPEC VERIFIED</span>
+      </div>
+      <p class="muted" style="margin:4px 0 10px;">3.3V 500mA low-dropout CMOS voltage regulator (verified via easyeda2kicad)</p>
+      <div class="meta-grid">
+        <div><span class="muted">LCSC:</span> <a href="https://www.lcsc.com/product-detail/voltage-regulators-linear-low-drop-out-ldo-regulators_microne-nanjing-micro-one-elec-me6211c33m5g-n_C82942.html" target="_blank" rel="noopener noreferrer">C82942</a></div>
+        <div><span class="muted">Package / Footprint:</span> <code>SOT-23-5</code></div>
+        <div><span class="muted">Module:</span> <code>m01_power</code></div>
+        <div><span class="muted">JLCPCB Rotation Offset:</span> <code>0&deg;</code></div>
+        <div><span class="muted">Datasheets:</span> <a href="https://www.lcsc.com/datasheet/lcsc_datasheet_1811131510_MICRONE-Nanjing-Micro-One-Elec-ME6211C33M5G-N_C82942.pdf" target="_blank" rel="noopener noreferrer">Datasheet PDF</a></div>
+      </div>
+      <div class="grid" style="margin-top:12px;">
+        <div>
+          <h4 style="margin:0 0 6px;font-size:0.92rem;color:var(--accent);">Pinout &amp; Board Net Mapping (5 pins)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pin #</th><th>Datasheet Pin Name</th><th>Electrical Type</th><th>Connected Board Net</th><th>Requirement</th></tr></thead>
+              <tbody><tr><td><code>1</code></td><td><code>VIN</code></td><td><code>power_in</code></td><td><code>VBUS_5V</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>2</code></td><td><code>VSS</code></td><td><code>power_in</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>3</code></td><td><code>CE</code></td><td><code>input</code></td><td><code>VBUS_5V</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>4</code></td><td><code>NC</code></td><td><code>no_connect</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>5</code></td><td><code>VOUT</code></td><td><code>power_out</code></td><td><code>VCC_3V3</code></td><td><span class="badge pass">Required</span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin:0 0 6px;font-size:0.92rem;color:var(--accent);">Datasheet Required Passives</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Passive Kind</th><th>Target Pin</th><th>Required Value</th><th>Target Net</th><th>Max Distance</th><th>Verification</th></tr></thead>
+              <tbody><tr><td><code>decoupling_cap</code></td><td><code>1</code></td><td><code>1uF</code></td><td><code>GND</code></td><td>&le; 3.5 mm (0 vias)</td><td><span class="badge pass">Gate 2 &amp; Gate 4 PASS</span></td></tr><tr><td><code>decoupling_cap</code></td><td><code>5</code></td><td><code>1uF</code></td><td><code>GND</code></td><td>&le; 3.5 mm (0 vias)</td><td><span class="badge pass">Gate 2 &amp; Gate 4 PASS</span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card spec-card">
+      <div class="card-head">
+        <h3><code>U2</code> &mdash; CP2112-F03-GMR (CP2112-F03-GMR)</h3>
+        <span class="badge pass">SPEC VERIFIED</span>
+      </div>
+      <p class="muted" style="margin:4px 0 10px;">Single-chip HID USB-to-SMBus/I2C master bridge (Silicon Labs datasheet fallback)</p>
+      <div class="meta-grid">
+        <div><span class="muted">LCSC:</span> <a href="https://www.lcsc.com/product-detail/usb-converters_skyworks-silicon-labs-cp2112-f03-gmr_C2678020.html" target="_blank" rel="noopener noreferrer">C52710 (JLCPCB alias C2678020)</a></div>
+        <div><span class="muted">Package / Footprint:</span> <code>QFN-24_4x4_EP</code></div>
+        <div><span class="muted">Module:</span> <code>m02_usb_i2c_master</code></div>
+        <div><span class="muted">JLCPCB Rotation Offset:</span> <code>270&deg;</code></div>
+        <div><span class="muted">Datasheets:</span> <a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2202131830_SKYWORKS-SILICON-LABS-CP2112-F03-GMR_C2678020.pdf" target="_blank" rel="noopener noreferrer">Datasheet PDF</a> &middot; <a href="https://www.silabs.com/documents/public/data-sheets/cp2112-datasheet.pdf" target="_blank" rel="noopener noreferrer">Vendor PDF (Silicon Labs)</a></div>
+      </div>
+      <div class="grid" style="margin-top:12px;">
+        <div>
+          <h4 style="margin:0 0 6px;font-size:0.92rem;color:var(--accent);">Pinout &amp; Board Net Mapping (25 pins)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pin #</th><th>Datasheet Pin Name</th><th>Electrical Type</th><th>Connected Board Net</th><th>Requirement</th></tr></thead>
+              <tbody><tr><td><code>1</code></td><td><code>SDA</code></td><td><code>bidirectional</code></td><td><code>I2C_SDA</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>2</code></td><td><code>GND</code></td><td><code>power_in</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>3</code></td><td><code>DP</code></td><td><code>bidirectional</code></td><td><code>USB_DP</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>4</code></td><td><code>DM</code></td><td><code>bidirectional</code></td><td><code>USB_DM</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>5</code></td><td><code>VIO</code></td><td><code>power_in</code></td><td><code>VCC_3V3</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>6</code></td><td><code>VDD</code></td><td><code>power_in</code></td><td><code>VCC_3V3</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>7</code></td><td><code>REGIN</code></td><td><code>power_in</code></td><td><code>VCC_3V3</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>8</code></td><td><code>VBUS</code></td><td><code>input</code></td><td><code>VBUS_5V</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>9</code></td><td><code>RSTB</code></td><td><code>input</code></td><td><code>CP2112_RSTN</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>10</code></td><td><code>NC10</code></td><td><code>no_connect</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>11</code></td><td><code>SUSPEND</code></td><td><code>output</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>12</code></td><td><code>GPIO7</code></td><td><code>bidirectional</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>13</code></td><td><code>GPIO6</code></td><td><code>bidirectional</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>14</code></td><td><code>GPIO5</code></td><td><code>bidirectional</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>15</code></td><td><code>GPIO4</code></td><td><code>bidirectional</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>16</code></td><td><code>VPP</code></td><td><code>passive</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>17</code></td><td><code>NSUSPEND</code></td><td><code>output</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>18</code></td><td><code>NC18</code></td><td><code>no_connect</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>19</code></td><td><code>NC19</code></td><td><code>no_connect</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>20</code></td><td><code>GPIO3</code></td><td><code>bidirectional</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>21</code></td><td><code>GPIO2</code></td><td><code>bidirectional</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>22</code></td><td><code>GPIO1</code></td><td><code>bidirectional</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>23</code></td><td><code>GPIO0</code></td><td><code>bidirectional</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>24</code></td><td><code>SCL</code></td><td><code>bidirectional</code></td><td><code>I2C_SCL</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>25</code></td><td><code>EP_GND</code></td><td><code>power_in</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin:0 0 6px;font-size:0.92rem;color:var(--accent);">Datasheet Required Passives</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Passive Kind</th><th>Target Pin</th><th>Required Value</th><th>Target Net</th><th>Max Distance</th><th>Verification</th></tr></thead>
+              <tbody><tr><td><code>decoupling_cap</code></td><td><code>6</code></td><td><code>100nF</code></td><td><code>GND</code></td><td>&le; 3.5 mm (0 vias)</td><td><span class="badge pass">Gate 2 &amp; Gate 4 PASS</span></td></tr><tr><td><code>decoupling_cap</code></td><td><code>7</code></td><td><code>1uF</code></td><td><code>GND</code></td><td>&le; 3.5 mm (0 vias)</td><td><span class="badge pass">Gate 2 &amp; Gate 4 PASS</span></td></tr><tr><td><code>pullup_resistor</code></td><td><code>9</code></td><td><code>10k</code></td><td><code>VCC_3V3</code></td><td>—</td><td><span class="badge pass">Gate 2 PASS</span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card spec-card">
+      <div class="card-head">
+        <h3><code>U3</code> &mdash; SHT30-DIS (SHT30-DIS-B)</h3>
+        <span class="badge pass">SPEC VERIFIED</span>
+      </div>
+      <p class="muted" style="margin:4px 0 10px;">Digital humidity and temperature sensor IC (Sensirion datasheet fallback)</p>
+      <div class="meta-grid">
+        <div><span class="muted">LCSC:</span> <a href="https://www.lcsc.com/product-detail/temperature%20and%20humidity%20sensor_sensirion_sht30-dis-b2.5ks_C77361.html" target="_blank" rel="noopener noreferrer">C89479 (JLCPCB alias C77361)</a></div>
+        <div><span class="muted">Package / Footprint:</span> <code>DFN-8_2.5x2.5_EP</code></div>
+        <div><span class="muted">Module:</span> <code>m03_sensor_i2c</code></div>
+        <div><span class="muted">JLCPCB Rotation Offset:</span> <code>270&deg;</code></div>
+        <div><span class="muted">Datasheets:</span> <a href="https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2012111104_Sensirion-SHT30-DIS-B2-5KS_C77361.pdf" target="_blank" rel="noopener noreferrer">Datasheet PDF</a> &middot; <a href="https://sensirion.com/media/documents/213E6A3B/6355A569/Datasheet_SHT3x_DIS.pdf" target="_blank" rel="noopener noreferrer">Vendor PDF (Sensirion)</a></div>
+      </div>
+      <div class="grid" style="margin-top:12px;">
+        <div>
+          <h4 style="margin:0 0 6px;font-size:0.92rem;color:var(--accent);">Pinout &amp; Board Net Mapping (9 pins)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pin #</th><th>Datasheet Pin Name</th><th>Electrical Type</th><th>Connected Board Net</th><th>Requirement</th></tr></thead>
+              <tbody><tr><td><code>1</code></td><td><code>SDA</code></td><td><code>bidirectional</code></td><td><code>I2C_SDA</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>2</code></td><td><code>ADDR</code></td><td><code>input</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>3</code></td><td><code>ALERT</code></td><td><code>output</code></td><td><span class="muted">NC (no_connect)</span></td><td><span class="muted">Optional</span></td></tr><tr><td><code>4</code></td><td><code>SCL</code></td><td><code>bidirectional</code></td><td><code>I2C_SCL</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>5</code></td><td><code>VDD</code></td><td><code>power_in</code></td><td><code>VCC_3V3</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>6</code></td><td><code>NRESET</code></td><td><code>input</code></td><td><code>VCC_3V3</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>7</code></td><td><code>R</code></td><td><code>passive</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>8</code></td><td><code>VSS</code></td><td><code>power_in</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr><tr><td><code>9</code></td><td><code>EP_GND</code></td><td><code>power_in</code></td><td><code>GND</code></td><td><span class="badge pass">Required</span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin:0 0 6px;font-size:0.92rem;color:var(--accent);">Datasheet Required Passives</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Passive Kind</th><th>Target Pin</th><th>Required Value</th><th>Target Net</th><th>Max Distance</th><th>Verification</th></tr></thead>
+              <tbody><tr><td><code>decoupling_cap</code></td><td><code>5</code></td><td><code>100nF</code></td><td><code>GND</code></td><td>&le; 3.5 mm (0 vias)</td><td><span class="badge pass">Gate 2 &amp; Gate 4 PASS</span></td></tr><tr><td><code>pullup_resistor</code></td><td><code>1</code></td><td><code>4.7k</code></td><td><code>VCC_3V3</code></td><td>—</td><td><span class="badge pass">Gate 2 PASS</span></td></tr><tr><td><code>pullup_resistor</code></td><td><code>4</code></td><td><code>4.7k</code></td><td><code>VCC_3V3</code></td><td>—</td><td><span class="badge pass">Gate 2 PASS</span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
 
   <section>
     <h2>1. 5-Gate Hardware Audit Summary</h2>
@@ -61,7 +303,7 @@
   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
   version="1.1"
   width="419.9890mm" height="297.0022mm" viewBox="0.0000 0.0000 419.9890 297.0022">
-<title>SVG Image created as usb_c_sht30_sensor-m01_power.svg date 2026-12-14T11:26:39 </title>
+<title>SVG Image created as usb_c_sht30_sensor-m01_power.svg date 2026-12-14T12:41:25 </title>
   <desc>Image generated by Eeschema-SVG </desc>
 <g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;"
@@ -19150,7 +19392,7 @@ L57.8104 50.1396
   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
   version="1.1"
   width="419.9890mm" height="297.0022mm" viewBox="0.0000 0.0000 419.9890 297.0022">
-<title>SVG Image created as usb_c_sht30_sensor-m02_usb_i2c_master.svg date 2026-12-14T11:26:39 </title>
+<title>SVG Image created as usb_c_sht30_sensor-m02_usb_i2c_master.svg date 2026-12-14T12:41:25 </title>
   <desc>Image generated by Eeschema-SVG </desc>
 <g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;"
@@ -34294,7 +34536,7 @@ L57.8104 46.3296
   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
   version="1.1"
   width="419.9890mm" height="297.0022mm" viewBox="0.0000 0.0000 419.9890 297.0022">
-<title>SVG Image created as usb_c_sht30_sensor-m03_sensor_i2c.svg date 2026-12-14T11:26:39 </title>
+<title>SVG Image created as usb_c_sht30_sensor-m03_sensor_i2c.svg date 2026-12-14T12:41:25 </title>
   <desc>Image generated by Eeschema-SVG </desc>
 <g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;"
@@ -44777,7 +45019,7 @@ L42.5704 47.5996
   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
   version="1.1"
   width="419.9890mm" height="297.0022mm" viewBox="0.0000 0.0000 419.9890 297.0022">
-<title>SVG Image created as usb_c_sht30_sensor.svg date 2026-12-14T11:26:39 </title>
+<title>SVG Image created as usb_c_sht30_sensor.svg date 2026-12-14T12:41:25 </title>
   <desc>Image generated by Eeschema-SVG </desc>
 <g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;"
@@ -57755,7 +57997,7 @@ L78.7400 50.8000
   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
   version="1.1"
   width="43.9928mm" height="24.9936mm" viewBox="0.0000 0.0000 43.9928 24.9936">
-<title>SVG Image created as pcb_top.svg date 2026-12-14T11:26:39 </title>
+<title>SVG Image created as pcb_top.svg date 2026-12-14T12:41:25 </title>
   <desc>Image generated by PCBNEW </desc>
 <g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;"
@@ -62959,7 +63201,7 @@ Z" />
   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
   version="1.1"
   width="43.9928mm" height="24.9936mm" viewBox="0.0000 0.0000 43.9928 24.9936">
-<title>SVG Image created as pcb_bot.svg date 2026-12-14T11:26:39 </title>
+<title>SVG Image created as pcb_bot.svg date 2026-12-14T12:41:25 </title>
   <desc>Image generated by PCBNEW </desc>
 <g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;"
