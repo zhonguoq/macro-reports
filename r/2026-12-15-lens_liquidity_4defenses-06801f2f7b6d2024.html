@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>全球流动性与四道防线危机定性框架 每日宏观观察 (2026-12-15) · macro-evolution</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #2563eb;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      margin-bottom: 14px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .pill-trigger { background: #1d4ed8; color: #ffffff; }
+    .pill-date { background: rgba(148, 163, 184, 0.22); color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge-hydrogen { background: rgba(56, 189, 248, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-neon { background: rgba(192, 132, 252, 0.25); color: #f3e8ff; border: 1px solid rgba(192, 132, 252, 0.45); }
+    .badge-det { background: rgba(148, 163, 184, 0.24); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.4); }
+    .badge-verified { background: rgba(34, 197, 94, 0.22); color: #bbf7d0; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .badge-fallback { background: rgba(245, 158, 11, 0.24); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge-skipped { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .hero-regime-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .regime-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid #16a34a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .regime-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #16a34a;
+      flex-shrink: 0;
+    }
+    .transition-chip {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .hero-sub {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .controls-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      margin-right: 4px;
+    }
+    .regime-legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .signal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .signal-pill.is-hidden {
+      opacity: 0.42;
+      background: #f1f5f9;
+      text-decoration: line-through;
+    }
+    .signal-pill .sev-tag {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 600;
+    }
+    .btn-mini {
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-mini:hover { background: #f8fafc; }
+    .tap-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      font-size: 12px;
+    }
+    .tap-banner.is-visible { display: block; }
+    .tap-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .tap-banner-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .tap-banner-close {
+      background: rgba(148, 163, 184, 0.2);
+      border: none;
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .tap-regime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 11px;
+      color: #f1f5f9;
+    }
+    .tap-signals-list {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tap-signal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.85);
+    }
+    .pane-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .pane-card:last-child { margin-bottom: 0; }
+    .pane-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .pane-idx {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .pane-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      flex: 1;
+    }
+    .pane-scale {
+      font-size: 11px;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .pane-chart {
+      width: 100%;
+      height: 270px;
+    }
+    .empty-chart {
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-subtle);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+    .verify-notice {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 12px;
+    }
+    .verify-notice-title { font-weight: 700; margin-bottom: 4px; }
+    .verify-notice ul { margin: 0; padding-left: 18px; }
+    .analysis-body h2, .analysis-body h3, .analysis-body h4, .analysis-body h5 {
+      margin: 16px 0 8px;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .analysis-body h2 { font-size: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+    .analysis-body h3 { font-size: 14px; }
+    .analysis-body p { margin: 0 0 10px; font-size: 14px; color: #1e293b; }
+    .analysis-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    .md-pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+    }
+    .md-pre code { background: transparent; color: inherit; padding: 0; }
+    .md-list { margin: 6px 0 12px; padding-left: 20px; font-size: 14px; color: #1e293b; }
+    .md-list li { margin-bottom: 4px; }
+    .md-quote {
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-left: 3px solid #2563eb;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 13px;
+      border-radius: 0 8px 8px 0;
+    }
+    .md-hr { border: none; border-top: 1px solid #e2e8f0; margin: 14px 0; }
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .md-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 480px;
+    }
+    .md-table th, .md-table td {
+      padding: 8px 9px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+    .md-table thead th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .md-table .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .td-main { font-weight: 600; color: #0f172a; }
+    .td-sub { font-size: 11px; color: #64748b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .kind-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .kind-ind { background: #eff6ff; color: #1d4ed8; }
+    .kind-feat { background: #f5f3ff; color: #6d28d9; }
+    .snapshot-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .snapshot-summary {
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      list-style: none;
+    }
+    .snapshot-summary::-webkit-details-marker { display: none; }
+    .snapshot-meta { font-size: 11px; font-weight: 500; color: var(--text-subtle); }
+    .snapshot-body { padding: 14px 16px; }
+    .snapshot-provenance {
+      font-size: 11px;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-subtle);
+      padding-top: 8px;
+    }
+    .muted { color: var(--text-subtle); font-size: 13px; }
+    @media (max-width: 640px) {
+      .page { padding: 10px 10px 32px; }
+      .hero { padding: 14px 14px; }
+      .hero h1 { font-size: 17px; }
+      .section-card { padding: 12px; }
+      .pane-card { padding: 10px; }
+      .pane-chart { height: 240px; }
+    }
+  </style>
+  <script>
+    window.__macroEChartsFallbackUrl = "https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js";
+    function __macroLoadEChartsFallback() {
+      if (window.echarts || window.__macroFallbackRequested) return;
+      window.__macroFallbackRequested = true;
+      var s = document.createElement("script");
+      s.src = window.__macroEChartsFallbackUrl;
+      s.onload = function () {
+        if (typeof window.__macroInitCharts === "function") {
+          window.__macroInitCharts();
+        }
+      };
+      document.head.appendChild(s);
+    }
+  </script>
+  <script src="../assets/echarts.min.js" onerror="__macroLoadEChartsFallback()"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill pill-trigger">每日简报</span>
+        <span class="pill pill-date">数据截至 2026-12-14</span>
+        <span class="pill badge-hydrogen" data-badge="ai-model">Hydrogen</span>
+        <span class="pill badge-verified" data-badge="verification">数字校验通过</span>
+      </div>
+      <h1>全球流动性与四道防线危机定性框架 每日宏观观察 (2026-12-15)</h1>
+      <div class="hero-regime-row">
+        <div class="regime-badge" data-regime-state="quadrant_a_normal">
+          <span class="regime-dot"></span>
+          <span>当前区制：象限 A：正常震荡 / 紧平衡</span>
+        </div>
+        <div class="transition-chip">区制变动：<span>象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）</span> → <strong>象限 A：正常震荡 / 紧平衡</strong></div>
+      </div>
+      <div class="hero-sub">
+        <span>流派：全球流动性与四道防线危机定性框架 (lens_liquidity_4defenses)</span>
+        <span>当期触发信号：0 条</span>
+        <span>生成时间：2026-12-15T00:31:38+00:00</span>
+      </div>
+    </header>
+
+    <section class="section-card" aria-label="交互式多子图走势">
+      <div class="section-title">
+        <span>交互式多子图走势（点击任意日期查看区制与信号）</span>
+      </div>
+      <div id="macro-controls-bar" class="controls-bar"></div>
+      <div id="macro-tap-detail" class="tap-banner" role="status" aria-live="polite"></div>
+      <div id="macro-panes-wrap">
+        <div class="pane-card" data-pane-index="0"><div class="pane-head"><span class="pane-idx">子图 1</span><h3 class="pane-title">美联储 H.4.1 资产负债表与一级抽水</h3><span class="pane-scale">真实原值</span></div><div id="macro-pane-0" class="pane-chart"></div></div><div class="pane-card" data-pane-index="1"><div class="pane-head"><span class="pane-idx">子图 2</span><h3 class="pane-title">资金面与恐慌情绪 (SOFR &amp; VIX)</h3><span class="pane-scale">真实原值</span></div><div id="macro-pane-1" class="pane-chart"></div></div><div class="pane-card" data-pane-index="2"><div class="pane-head"><span class="pane-idx">子图 3</span><h3 class="pane-title">危机定性窗口 (贴现窗口 &amp; 金融/信贷压力)</h3><span class="pane-scale">真实原值</span></div><div id="macro-pane-2" class="pane-chart"></div></div><div class="pane-card" data-pane-index="3"><div class="pane-head"><span class="pane-idx">子图 4</span><h3 class="pane-title">美债定价拆解与利率周期</h3><span class="pane-scale">真实原值</span></div><div id="macro-pane-3" class="pane-chart"></div></div><div class="pane-card" data-pane-index="4"><div class="pane-head"><span class="pane-idx">子图 5</span><h3 class="pane-title">跨资产真实价格与去美元化检验</h3><span class="pane-scale">真实原值</span></div><div id="macro-pane-4" class="pane-chart"></div></div>
+      </div>
+    </section>
+
+    <section class="section-card" aria-label="宏观分析解读">
+      <div class="section-title">
+        <span>宏观分析与核查建议</span>
+      </div>
+      
+      <article class="analysis-body">
+        <h2>全球流动性与四道防线宏观简报（2026-12-14）</h2>
+<ul class="md-list"><li><strong>流派</strong>：全球流动性与四道防线危机定性框架（<code>lens_liquidity_4defenses</code> v1.0.0）</li><li><strong>触发类型 / 严重等级</strong>：<code>daily_digest</code> / <code>INFO</code></li><li><strong>数据截至日期</strong>：<code>2026-12-14</code>（前值对比日：<code>2026-12-11</code>）</li><li><strong>快照溯源指纹</strong>：<code>package_sha256=957bc9f7c70dc094006d0c5377d2b0ea7da6633e2b2a8266e69aefb05f360912</code>（短指纹：<code>957bc9f7c70d</code>）</li></ul>
+<h3>核心结论</h3>
+<ul class="md-list"><li><strong>当前区制判定</strong>：截至 <code>2026-12-14</code>，系统处于 <strong><code>象限 A：正常震荡 / 紧平衡</code></strong>（<code>quadrant_a_normal</code>，置信度 <code>NORMAL</code>），由上一状态 <strong><code>象限 B1：纯情绪恐慌冲击</code></strong>（<code>quadrant_b1_vix_sentiment_shock</code>）切换而来，当前无任何已触发信号（<code>fired_signals</code> 为空）。</li><li><strong>四层资产负债表与流动性底色</strong>：美联储总资产维持 <code>6.743107</code> 万亿美元，商业银行准备金余额为 <code>2.992295</code> 万亿美元（仍处于充裕准备金警戒线之上），美元净流动性小幅升至 <code>5.875259</code> 万亿美元（较前值变动 <code>+4.7e-05</code> 万亿美元）；但美国剩余流动性为 <code>-0.269527</code> pct pts，显示广义货币增速扣除通胀与实际增长后仍呈偏紧约束。</li><li><strong>资金走廊与风险情绪</strong>：<code>SOFR</code>（<code>4.13%</code>）低于联邦基金目标利率上限（<code>4.25%</code>），利差稳定在 <code>-12.0</code> bp；恐慌指数 <code>VIX</code> 虽日内上行 <code>5.8495%</code> 至 <code>24.610001</code>，但仍位于情绪冲击阈值之下，四道防线整体可控。</li><li><strong>跨资产与周期配置节奏</strong>：美元指数 <code>DXY</code> 走强至 <code>105.929001</code>（近四周涨幅 <code>2.041232%</code>），压制美股大盘指数 <code>sp500</code>（<code>-1.1547%</code> 至 <code>6984.580078</code>）、黄金期货（<code>-1.365%</code> 至 <code>3692.600098</code> USD/oz）与铜期货（<code>-1.3639%</code> 至 <code>5.3155</code> USD/lb）；A 股核心指数 <code>csi300</code> 逆势微涨 <code>0.2131%</code> 至 <code>3998.255</code>。操作上对黄金维持逢跌分批布局、不追高，铜与基本金属继续等待实体需求与宽松节奏确认，美股与 A 股分别聚焦情绪回落后的结构性修复与股债性价比。</li></ul>
+<h3>区制与信号解读</h3>
+<ul class="md-list"><li><strong>当前区制状态</strong>：<code>crisis_quadrant_state</code> 为 <strong><code>quadrant_a_normal</code>（象限 A：正常震荡 / 紧平衡）</strong>，置信度 <code>NORMAL</code>，<code>as_of</code> 为 <code>2026-12-14</code>。</li><li><strong>区制切换脉络</strong>：前序状态为 <code>quadrant_b1_vix_sentiment_shock</code>（象限 B1：纯情绪恐慌冲击）。当前 <code>VIX</code> 虽从前值 <code>23.25</code> 回升至 <code>24.610001</code>，但尚未触发象限 B1 阈值，且银行间资金走廊保持宽松（<code>sofr_vs_upper_bp = -12.0</code> bp），因此维持在象限 A。</li><li><strong>信号触发情况</strong>：<code>fired_signals</code> 列表为空，无任何危机或异常信号触发。</li><li><strong>四道防线核验</strong>：</li><li><strong>第一道防线（短期资金走廊）</strong>：<code>SOFR</code> 为 <code>4.13%</code>，联邦基金目标上限为 <code>4.25%</code>，利差 <code>-12.0</code> bp；常备回购便利 <code>SRF</code> 用量仅 <code>0.002</code> 十亿美元（前值 <code>0.001</code> 十亿美元），未见融资挤兑。</li><li><strong>第二道防线（情绪冲击）</strong>：<code>VIX</code> 报 <code>24.610001</code>（日涨 <code>5.8495%</code>），接近情绪警戒区域但未越线。</li><li><strong>第三道防线（银行信用与系统压力）</strong>：贴现窗口一级信贷借款稳定在 <code>8.859</code> 十亿美元（<code>discount_window = 8859.0</code> 百万美元，日环比 <code>0.0%</code>）；高收益债信用利差 <code>HY OAS</code> 维持 <code>3.8%</code>；圣路易斯联储金融压力指数 <code>STLFSI4</code> 维持 <code>-0.4519</code>，均远未触及深层银行信贷危机（象限 C）条件。</li><li><strong>第四道防线（美元与美债背离）</strong>：<code>DXY</code> 近四周上涨 <code>2.041232%</code>，<code>10Y</code> 美债名义收益率近四周变动 <code>-0.04</code> pct pts，两者未出现“美元急跌叠加长端美债收益率飙升”的象限 D 特征。</li></ul>
+<h3>关键指标拆解</h3>
+<h4>一、利率与通胀锚（美债定价拆解）</h4>
+<ul class="md-list"><li><strong>名义与实际收益率</strong>：<code>10Y</code> 美债名义收益率（<code>dgs10</code>）维持 <code>4.88%</code>，<code>2Y</code> 美债名义收益率（<code>dgs2</code>）维持 <code>4.74%</code>，期限利差（<code>term_spread</code>）稳定在 <code>0.14%</code>，曲线保持正斜率。</li><li><strong>定价拆解（通胀预期 + 实际利率）</strong>：<code>10Y</code> 盈亏平衡通胀预期（<code>breakeven_10y</code>）微降至 <code>2.08%</code>（前值 <code>2.09%</code>，<code>delta = -0.01</code>，近四周变动 <code>-0.07</code> pct pts）；<code>10Y</code> TIPS 实际利率（<code>dfii10</code>）维持 <code>2.79%</code>（近四周变动 <code>+0.02</code> pct pts）。长端收益率主要受高企的实际利率锚定，近四周名义收益率变动为 <code>-0.04</code> pct pts（前值 <code>-0.27</code> pct pts，日内边际变动 <code>+0.23</code> pct pts）。</li><li><strong>美国宏观通胀与增长</strong>：名义 CPI 同比 <code>3.424521%</code>，核心 CPI 同比 <code>2.68765%</code>，实际 GDP 同比 <code>2.237145%</code>。</li></ul>
+<h4>二、央行资产负债表与剩余流动性</h4>
+<ul class="md-list"><li><strong>美联储资产端与准备金</strong>：总资产（<code>walcl_trillion</code>）为 <code>6.743107</code> 万亿美元，商业银行准备金（<code>reserves_trillion</code>）为 <code>2.992295</code> 万亿美元，均与前值持平。</li><li><strong>一级抽水项</strong>：财政部 <code>TGA</code> 余额为 <code>867.519</code> 十亿美元（近四周下降 <code>49.094</code> 十亿美元，前值 <code>-46.851</code> 十亿美元，带来一定流动性释放）；隔夜逆回购 <code>ON RRP</code> 降至 <code>0.329</code> 十亿美元（前值 <code>0.376</code> 十亿美元，日降 <code>12.5%</code>）。</li><li><strong>净流动性与剩余流动性</strong>：美元净流动性（<code>net_liquidity_trillion</code>）为 <code>5.875259</code> 万亿美元（前值 <code>5.875212</code> 万亿美元）；美国 <code>M2</code> 同比 <code>5.392139%</code>，扣除名义 CPI 同比与实际 GDP 同比后，剩余流动性（<code>us_excess_liquidity</code>）为 <code>-0.269527</code> pct pts，处于温和负值区间。</li></ul>
+<h4>三、跨资产表现与中美周期对照</h4>
+<ul class="md-list"><li><strong>美元与美股</strong>：美元指数 <code>DXY</code> 收报 <code>105.929001</code>（日涨 <code>0.3971%</code>，四周累计 <code>+2.041232%</code>）；美股大盘指数 <code>sp500</code> 回调 <code>-1.1547%</code> 至 <code>6984.580078</code>（前值 <code>7066.169922</code>）。</li><li><strong>商品</strong>：COMEX 黄金期货报 <code>3692.600098</code> USD/oz（<code>-1.365%</code>），COMEX 铜期货报 <code>5.3155</code> USD/lb（<code>-1.3639%</code>）。</li><li><strong>中国宏观与权益</strong>：中国 CPI 同比 <code>0.6%</code>，中国 M2 同比 <code>7.1%</code>，均保持平稳；A 股核心指数 <code>csi300</code> 报 <code>3998.255</code>（前值 <code>3989.751</code>，日涨 <code>+0.2131%</code>），延续中美周期错位下的独立韧性。</li></ul>
+<h3>风险提示与人工核查清单</h3>
+<ul class="md-list"><li><strong>主要盲区与风险提示</strong>：</li><li><code>VIX</code> 当前为 <code>24.610001</code>（日涨幅 <code>5.8495%</code>），已接近情绪冲击边缘，若继续上行且伴随资金面收紧，区制可能迅速切换至象限 B1 或 B2。</li><li><code>ON RRP</code> 余额已降至 <code>0.329</code> 十亿美元，流动性缓冲垫较薄，后续 <code>TGA</code> 回补或季末/税期扰动将直接作用于商业银行准备金（<code>2.992295</code> 万亿美元）。</li><li>周度资产负债表数据（<code>WALCL</code>、<code>TGA</code>、准备金、贴现窗口、<code>STLFSI4</code>）与月度/季度宏观数据（<code>CPI</code>、<code>M2</code>、实际 <code>GDP</code>）存在发布滞后，日内突发流动性事件需结合高频市场价格交叉验证。</li><li><strong>人工核查清单（需结合最新公告与一级市场数据实时核验）</strong>：</li><li>核查最近一期 <code>10Y</code> 与 <code>30Y</code> 美债拍卖结果（Indirect Bidders %、Primary Dealers % 及 Tail），评估外资与一级交易商承接意愿。</li><li>核查美联储 <code>SRF</code> 与贴现窗口最新日度/周度操作明细，确认 <code>8.859</code> 十亿美元贴现窗口借款及 <code>0.002</code> 十亿美元 <code>SRF</code> 用量是否受季节性或技术性因素影响。</li><li>核查中国央行公开市场净投放、买断式逆回购/国债买卖及人民币汇率稳预期信号。</li><li>核查中国最新 CPI、M2、社融存量/增量以及 A 股核心指数股息率与股债性价比变化，校验中美周期相对位置。</li></ul>
+<hr class="md-hr">
+<p>快照指纹：<code>957bc9f7c70d</code>（<code>package_sha256=957bc9f7c70dc094006d0c5377d2b0ea7da6633e2b2a8266e69aefb05f360912</code>）</p>
+      </article>
+    </section>
+
+    <details class="snapshot-details"><summary class="snapshot-summary"><span>冻结数据快照（snapshot.json）</span><span class="snapshot-meta">共 46 项指标/特征 · 当期信号 0 条 · SHA 957bc9f7c70d</span></summary><div class="snapshot-body"><div class="snapshot-provenance">数据基准日：<span class="mono">2026-12-14</span> · 包指纹：<span class="mono">957bc9f7c70dc094006d0c5377d2b0ea7da6633e2b2a8266e69aefb05f360912</span></div><div class="table-scroll"><table class="md-table snapshot-table"><thead><tr><th>指标 / 特征</th><th>类型</th><th class="num">最新值</th><th class="num">上期值</th><th class="num">变动</th><th>单位</th><th>观测日</th></tr></thead><tbody><tr><td><div class="td-main">美债 10 年期名义收益率 (%)</div><div class="td-sub">dgs10 · macro.us.dgs10</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">4.880</td><td class="num">4.880</td><td class="num">+0.00%</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美债 2 年期名义收益率 (%)</div><div class="td-sub">dgs2 · macro.us.dgs2</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">4.740</td><td class="num">4.740</td><td class="num">+0.00%</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美债 10 年期实际利率 TIPS (%)</div><div class="td-sub">dfii10 · macro.us.dfii10</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">2.790</td><td class="num">2.790</td><td class="num">+0.00%</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美债 10 年期盈亏平衡通胀预期 (%)</div><div class="td-sub">t10yie · macro.us.t10yie</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">2.080</td><td class="num">2.090</td><td class="num">-0.48%</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">联邦基金目标利率上限 (%)</div><div class="td-sub">fed_target_upper · macro.us.fed_target_upper</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">4.250</td><td class="num">4.250</td><td class="num">+0.00%</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美国名义 CPI 指数</div><div class="td-sub">cpi · macro.us.cpi</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">337.20</td><td class="num">337.20</td><td class="num">+0.00%</td><td>index (1982-84=100)</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美国核心 CPI 指数</div><div class="td-sub">core_cpi · macro.us.core_cpi</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">340.73</td><td class="num">340.73</td><td class="num">+0.00%</td><td>index (1982-84=100)</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美国 M2 货币供应量 (十亿美元)</div><div class="td-sub">us_m2 · macro.us.m2</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">23,532.80</td><td class="num">23,532.80</td><td class="num">+0.00%</td><td>Billions of USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美国季调年化实际 GDP (十亿美元，2017 年链式美元)</div><div class="td-sub">real_gdp · macro.us.real_gdp</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">24,665.20</td><td class="num">24,665.20</td><td class="num">+0.00%</td><td>Billions of Chained 2017 USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美联储总资产 (百万美元)</div><div class="td-sub">walcl · macro.us.walcl</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">6,743,107.00</td><td class="num">6,743,107.00</td><td class="num">+0.00%</td><td>Millions of USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">商业银行准备金余额 (百万美元)</div><div class="td-sub">reserves · macro.us.reserves</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">2,992,295.00</td><td class="num">2,992,295.00</td><td class="num">+0.00%</td><td>Millions of USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">财政部一般账户 TGA (百万美元)</div><div class="td-sub">tga · macro.us.tga</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">867,519.00</td><td class="num">867,519.00</td><td class="num">+0.00%</td><td>Millions of USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">隔夜逆回购 ON RRP (十亿美元)</div><div class="td-sub">rrp · macro.us.rrp</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">0.3290</td><td class="num">0.3760</td><td class="num">-12.50%</td><td>Billions of USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">隔夜有担保融资利率 SOFR (%)，2018-04 起发布</div><div class="td-sub">sofr · macro.us.sofr</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">4.130</td><td class="num">4.130</td><td class="num">+0.00%</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">CBOE 恐慌指数 VIX</div><div class="td-sub">vix · market.us.vix</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">24.61</td><td class="num">23.25</td><td class="num">+5.85%</td><td>index</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美联储贴现窗口一级信贷借款 (百万美元)</div><div class="td-sub">discount_window · macro.us.discount_window</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">8,859.00</td><td class="num">8,859.00</td><td class="num">+0.00%</td><td>Millions of USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美联储常备回购便利 SRF 用量 (十亿美元)</div><div class="td-sub">srf · macro.us.srf</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">0.0020</td><td class="num">0.0010</td><td class="num">+100.00%</td><td>Billions of USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">圣路易斯联储金融压力指数 STLFSI4</div><div class="td-sub">stlfsi · macro.us.stlfsi</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">-0.4519</td><td class="num">-0.4519</td><td class="num">+0.00%</td><td>index (0=normal)</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美国高收益债信用利差 HY OAS (%)</div><div class="td-sub">hy_oas · macro.us.hy_oas</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">3.800</td><td class="num">3.800</td><td class="num">+0.00%</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美元指数 DXY</div><div class="td-sub">dxy · market.fx.dxy</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">105.93</td><td class="num">105.51</td><td class="num">+0.40%</td><td>index</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">COMEX 黄金期货 (USD/oz)</div><div class="td-sub">gold · market.commodity.gold_futures</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">3,692.60</td><td class="num">3,743.70</td><td class="num">-1.36%</td><td>USD/oz</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">COMEX 铜期货 (USD/lb)</div><div class="td-sub">copper · market.commodity.copper_comex</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">5.316</td><td class="num">5.389</td><td class="num">-1.36%</td><td>USD/lb</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">标普 500 指数</div><div class="td-sub">sp500 · market.us.sp500</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">6,984.58</td><td class="num">7,066.17</td><td class="num">-1.15%</td><td>index</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">沪深 300 指数</div><div class="td-sub">csi300 · market.cn.csi300</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">3,998.26</td><td class="num">3,989.75</td><td class="num">+0.21%</td><td>index</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">中国 CPI 同比增速 (%)</div><div class="td-sub">cn_cpi_yoy · macro.cn.cpi_yoy</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">0.6000</td><td class="num">0.6000</td><td class="num">+0.00%</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">中国 M2 同比增速 (%)</div><div class="td-sub">cn_m2_yoy · macro.cn.m2_yoy</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">7.100</td><td class="num">7.100</td><td class="num">+0.00%</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">商业银行准备金余额 (万亿美元)</div><div class="td-sub">reserves_trillion</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">2.992</td><td class="num">2.992</td><td class="num">+0.0000</td><td>Trillion USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美联储总资产 (万亿美元)</div><div class="td-sub">walcl_trillion</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">6.743</td><td class="num">6.743</td><td class="num">+0.0000</td><td>Trillion USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">财政部 TGA 余额 (十亿美元)</div><div class="td-sub">tga_billion</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">867.52</td><td class="num">867.52</td><td class="num">+0.0000</td><td>Billion USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">TGA 4 周变动 (十亿美元)</div><div class="td-sub">tga_4w_chg_billion</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-49.09</td><td class="num">-46.85</td><td class="num">-2.2430</td><td>Billion USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">隔夜逆回购 ON RRP (十亿美元)</div><div class="td-sub">rrp_billion</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">0.3290</td><td class="num">0.3760</td><td class="num">-0.0470</td><td>Billion USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美元净流动性 (WALCL - TGA - ON RRP, 万亿美元)</div><div class="td-sub">net_liquidity_trillion</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">5.875</td><td class="num">5.875</td><td class="num">+0.0000</td><td>Trillion USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">贴现窗口一级信贷借款 (十亿美元)</div><div class="td-sub">discount_window_billion</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">8.859</td><td class="num">8.859</td><td class="num">+0.0000</td><td>Billion USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">常备回购便利 SRF 用量 (十亿美元)</div><div class="td-sub">srf_billion</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">0.0020</td><td class="num">0.0010</td><td class="num">+0.0010</td><td>Billion USD</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美国名义 CPI 同比 (%)</div><div class="td-sub">us_cpi_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">3.425</td><td class="num">3.425</td><td class="num">+0.0000</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美国核心 CPI 同比 (%)</div><div class="td-sub">us_core_cpi_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">2.688</td><td class="num">2.688</td><td class="num">+0.0000</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美国 M2 同比 (%)</div><div class="td-sub">us_m2_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">5.392</td><td class="num">5.392</td><td class="num">+0.0000</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美国实际 GDP 同比 (%)</div><div class="td-sub">us_real_gdp_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">2.237</td><td class="num">2.237</td><td class="num">+0.0000</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美国剩余流动性 (M2 YoY - CPI YoY - Real GDP YoY, pct pts)</div><div class="td-sub">us_excess_liquidity</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-0.2695</td><td class="num">-0.2695</td><td class="num">+0.0000</td><td>pct pts</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美债 10Y-2Y 期限利差 (%)</div><div class="td-sub">term_spread</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">0.1400</td><td class="num">0.1400</td><td class="num">+0.0000</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美债 10Y 盈亏平衡通胀预期 (%)</div><div class="td-sub">breakeven_10y</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">2.080</td><td class="num">2.090</td><td class="num">-0.0100</td><td>%</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">10Y 美债收益率 4 周变动 (pct pts)</div><div class="td-sub">dgs10_4w_chg</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-0.0400</td><td class="num">-0.2700</td><td class="num">+0.2300</td><td>pct pts</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">10Y 通胀预期 4 周变动 (pct pts)</div><div class="td-sub">breakeven_4w_chg</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-0.0700</td><td class="num">-0.1500</td><td class="num">+0.0800</td><td>pct pts</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">10Y TIPS 实际利率 4 周变动 (pct pts)</div><div class="td-sub">real_yield_4w_chg</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">0.0200</td><td class="num">-0.1200</td><td class="num">+0.1400</td><td>pct pts</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">SOFR 减联邦基金上限 (bp)</div><div class="td-sub">sofr_vs_upper_bp</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-12.00</td><td class="num">-12.00</td><td class="num">+0.0000</td><td>bp</td><td class="mono">2026-12-14</td></tr><tr><td><div class="td-main">美元指数 4 周涨跌幅 (%)</div><div class="td-sub">dxy_4w_pct</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">2.041</td><td class="num">2.031</td><td class="num">+0.0105</td><td>%</td><td class="mono">2026-12-14</td></tr></tbody></table></div></div></details>
+
+    <footer class="footer">
+      macro-evolution · 100% 自包含静态交互报告 · 报告编号 <span class="mono">rpt_20261215_lens_liquidity_4defenses_92942669</span>
+    </footer>
+  </main>
+
+  <script id="macro-chart-payload" type="application/json">{"framework_id":"lens_liquidity_4defenses","framework_name":"全球流动性与四道防线危机定性框架","framework_version":"1.0.0","as_of_date":"2026-12-15","eval_freq":"W","scale_mode":"raw","dates":["2016-12-16","2016-12-23","2016-12-30","2017-01-06","2017-01-13","2017-01-20","2017-01-27","2017-02-03","2017-02-10","2017-02-17","2017-02-24","2017-03-03","2017-03-10","2017-03-17","2017-03-24","2017-03-31","2017-04-07","2017-04-14","2017-04-21","2017-04-28","2017-05-05","2017-05-12","2017-05-19","2017-05-26","2017-06-02","2017-06-09","2017-06-16","2017-06-23","2017-06-30","2017-07-07","2017-07-14","2017-07-21","2017-07-28","2017-08-04","2017-08-11","2017-08-18","2017-08-25","2017-09-01","2017-09-08","2017-09-15","2017-09-22","2017-09-29","2017-10-06","2017-10-13","2017-10-20","2017-10-27","2017-11-03","2017-11-10","2017-11-17","2017-11-24","2017-12-01","2017-12-08","2017-12-15","2017-12-22","2017-12-29","2018-01-05","2018-01-12","2018-01-19","2018-01-26","2018-02-02","2018-02-09","2018-02-16","2018-02-23","2018-03-02","2018-03-09","2018-03-16","2018-03-23","2018-03-30","2018-04-06","2018-04-13","2018-04-20","2018-04-27","2018-05-04","2018-05-11","2018-05-18","2018-05-25","2018-06-01","2018-06-08","2018-06-15","2018-06-22","2018-06-29","2018-07-06","2018-07-13","2018-07-20","2018-07-27","2018-08-03","2018-08-10","2018-08-17","2018-08-24","2018-08-31","2018-09-07","2018-09-14","2018-09-21","2018-09-28","2018-10-05","2018-10-12","2018-10-19","2018-10-26","2018-11-02","2018-11-09","2018-11-16","2018-11-23","2018-11-30","2018-12-07","2018-12-14","2018-12-21","2018-12-28","2019-01-04","2019-01-11","2019-01-18","2019-01-25","2019-02-01","2019-02-08","2019-02-15","2019-02-22","2019-03-01","2019-03-08","2019-03-15","2019-03-22","2019-03-29","2019-04-05","2019-04-12","2019-04-19","2019-04-26","2019-05-03","2019-05-10","2019-05-17","2019-05-24","2019-05-31","2019-06-07","2019-06-14","2019-06-21","2019-06-28","2019-07-05","2019-07-12","2019-07-19","2019-07-26","2019-08-02","2019-08-09","2019-08-16","2019-08-23","2019-08-30","2019-09-06","2019-09-13","2019-09-20","2019-09-27","2019-10-04","2019-10-11","2019-10-18","2019-10-25","2019-11-01","2019-11-08","2019-11-15","2019-11-22","2019-11-29","2019-12-06","2019-12-13","2019-12-20","2019-12-27","2020-01-03","2020-01-10","2020-01-17","2020-01-24","2020-01-31","2020-02-07","2020-02-14","2020-02-21","2020-02-28","2020-03-06","2020-03-13","2020-03-20","2020-03-27","2020-04-03","2020-04-10","2020-04-17","2020-04-24","2020-05-01","2020-05-08","2020-05-15","2020-05-22","2020-05-29","2020-06-05","2020-06-12","2020-06-19","2020-06-26","2020-07-03","2020-07-10","2020-07-17","2020-07-24","2020-07-31","2020-08-07","2020-08-14","2020-08-21","2020-08-28","2020-09-04","2020-09-11","2020-09-18","2020-09-25","2020-10-02","2020-10-09","2020-10-16","2020-10-23","2020-10-30","2020-11-06","2020-11-13","2020-11-20","2020-11-27","2020-12-04","2020-12-11","2020-12-18","2020-12-25","2021-01-01","2021-01-08","2021-01-15","2021-01-22","2021-01-29","2021-02-05","2021-02-12","2021-02-19","2021-02-26","2021-03-05","2021-03-12","2021-03-19","2021-03-26","2021-04-02","2021-04-09","2021-04-16","2021-04-23","2021-04-30","2021-05-07","2021-05-14","2021-05-21","2021-05-28","2021-06-04","2021-06-11","2021-06-18","2021-06-25","2021-07-02","2021-07-09","2021-07-16","2021-07-23","2021-07-30","2021-08-06","2021-08-13","2021-08-20","2021-08-27","2021-09-03","2021-09-10","2021-09-17","2021-09-24","2021-10-01","2021-10-08","2021-10-15","2021-10-22","2021-10-29","2021-11-05","2021-11-12","2021-11-19","2021-11-26","2021-12-03","2021-12-10","2021-12-17","2021-12-24","2021-12-31","2022-01-07","2022-01-14","2022-01-21","2022-01-28","2022-02-04","2022-02-11","2022-02-18","2022-02-25","2022-03-04","2022-03-11","2022-03-18","2022-03-25","2022-04-01","2022-04-08","2022-04-15","2022-04-22","2022-04-29","2022-05-06","2022-05-13","2022-05-20","2022-05-27","2022-06-03","2022-06-10","2022-06-17","2022-06-24","2022-07-01","2022-07-08","2022-07-15","2022-07-22","2022-07-29","2022-08-05","2022-08-12","2022-08-19","2022-08-26","2022-09-02","2022-09-09","2022-09-16","2022-09-23","2022-09-30","2022-10-07","2022-10-14","2022-10-21","2022-10-28","2022-11-04","2022-11-11","2022-11-18","2022-11-25","2022-12-02","2022-12-09","2022-12-16","2022-12-23","2022-12-30","2023-01-06","2023-01-13","2023-01-20","2023-01-27","2023-02-03","2023-02-10","2023-02-17","2023-02-24","2023-03-03","2023-03-10","2023-03-17","2023-03-24","2023-03-31","2023-04-07","2023-04-14","2023-04-21","2023-04-28","2023-05-05","2023-05-12","2023-05-19","2023-05-26","2023-06-02","2023-06-09","2023-06-16","2023-06-23","2023-06-30","2023-07-07","2023-07-14","2023-07-21","2023-07-28","2023-08-04","2023-08-11","2023-08-18","2023-08-25","2023-09-01","2023-09-08","2023-09-15","2023-09-22","2023-09-29","2023-10-06","2023-10-13","2023-10-20","2023-10-27","2023-11-03","2023-11-10","2023-11-17","2023-11-24","2023-12-01","2023-12-08","2023-12-15","2023-12-22","2023-12-29","2024-01-05","2024-01-12","2024-01-19","2024-01-26","2024-02-02","2024-02-09","2024-02-16","2024-02-23","2024-03-01","2024-03-08","2024-03-15","2024-03-22","2024-03-29","2024-04-05","2024-04-12","2024-04-19","2024-04-26","2024-05-03","2024-05-10","2024-05-17","2024-05-24","2024-05-31","2024-06-07","2024-06-14","2024-06-21","2024-06-28","2024-07-05","2024-07-12","2024-07-19","2024-07-26","2024-08-02","2024-08-09","2024-08-16","2024-08-23","2024-08-30","2024-09-06","2024-09-13","2024-09-20","2024-09-27","2024-10-04","2024-10-11","2024-10-18","2024-10-25","2024-11-01","2024-11-08","2024-11-15","2024-11-22","2024-11-29","2024-12-06","2024-12-13","2024-12-20","2024-12-27","2025-01-03","2025-01-10","2025-01-17","2025-01-24","2025-01-31","2025-02-07","2025-02-14","2025-02-21","2025-02-28","2025-03-07","2025-03-14","2025-03-21","2025-03-28","2025-04-04","2025-04-11","2025-04-18","2025-04-25","2025-05-02","2025-05-09","2025-05-16","2025-05-23","2025-05-30","2025-06-06","2025-06-13","2025-06-20","2025-06-27","2025-07-04","2025-07-11","2025-07-18","2025-07-25","2025-08-01","2025-08-08","2025-08-15","2025-08-22","2025-08-29","2025-09-05","2025-09-12","2025-09-19","2025-09-26","2025-10-03","2025-10-10","2025-10-17","2025-10-24","2025-10-31","2025-11-07","2025-11-14","2025-11-21","2025-11-28","2025-12-05","2025-12-12","2025-12-19","2025-12-26","2026-01-02","2026-01-09","2026-01-16","2026-01-23","2026-01-30","2026-02-06","2026-02-13","2026-02-20","2026-02-27","2026-03-06","2026-03-13","2026-03-20","2026-03-27","2026-04-03","2026-04-10","2026-04-17","2026-04-24","2026-05-01","2026-05-08","2026-05-15","2026-05-22","2026-05-29","2026-06-05","2026-06-12","2026-06-19","2026-06-26","2026-07-03","2026-07-10","2026-07-17","2026-07-24","2026-07-31","2026-08-07","2026-08-14","2026-08-21","2026-08-28","2026-09-04","2026-09-11","2026-09-18","2026-09-25","2026-10-02","2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-14"],"regime_id":"crisis_quadrant_state","regime_bands":[{"start_date":"2016-12-16","end_date":"2018-01-26","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2018-01-26","end_date":"2018-02-09","state_id":"quadrant_d_dedollar_stagflation","label":"象限 D：去美元化 / 滞胀信用危机","color":"#9333ea"},{"start_date":"2018-02-09","end_date":"2018-02-16","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2018-02-16","end_date":"2018-12-21","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2018-12-21","end_date":"2019-01-04","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2019-01-04","end_date":"2020-02-28","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2020-02-28","end_date":"2020-03-13","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2020-03-13","end_date":"2020-05-15","state_id":"quadrant_c_credit_crisis","label":"象限 C：深层银行信贷危机 (数月级)","color":"#dc2626"},{"start_date":"2020-05-15","end_date":"2020-06-05","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2020-06-05","end_date":"2020-06-12","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2020-06-12","end_date":"2020-07-31","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2020-07-31","end_date":"2020-09-04","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2020-09-04","end_date":"2020-11-06","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2020-11-06","end_date":"2021-01-29","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2021-01-29","end_date":"2021-02-05","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2021-02-05","end_date":"2021-02-26","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2021-02-26","end_date":"2021-03-05","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2021-03-05","end_date":"2021-11-26","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2021-11-26","end_date":"2021-12-10","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2021-12-10","end_date":"2022-01-21","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2022-01-21","end_date":"2022-02-04","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2022-02-04","end_date":"2022-02-11","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2022-02-11","end_date":"2022-03-18","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2022-03-18","end_date":"2022-04-22","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2022-04-22","end_date":"2022-06-03","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2022-06-03","end_date":"2022-06-10","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2022-06-10","end_date":"2022-07-08","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2022-07-08","end_date":"2022-08-26","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2022-08-26","end_date":"2022-09-09","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2022-09-09","end_date":"2022-09-16","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2022-09-16","end_date":"2022-11-04","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2022-11-04","end_date":"2023-03-17","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2023-03-17","end_date":"2023-05-05","state_id":"quadrant_c_credit_crisis","label":"象限 C：深层银行信贷危机 (数月级)","color":"#dc2626"},{"start_date":"2023-05-05","end_date":"2025-04-04","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2025-04-04","end_date":"2025-04-25","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2025-04-25","end_date":"2025-05-02","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2025-05-02","end_date":"2025-05-09","state_id":"quadrant_d_dedollar_stagflation","label":"象限 D：去美元化 / 滞胀信用危机","color":"#9333ea"},{"start_date":"2025-05-09","end_date":"2026-03-06","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2026-03-06","end_date":"2026-04-03","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2026-04-03","end_date":"2026-11-06","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2026-11-06","end_date":"2026-11-13","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2026-11-13","end_date":"2026-11-20","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"},{"start_date":"2026-11-20","end_date":"2026-11-27","state_id":"quadrant_b1_vix_sentiment_shock","label":"象限 B1：纯情绪恐慌冲击（VIX ≥ 25，资金走廊可控）","color":"#fbbf24"},{"start_date":"2026-11-27","end_date":"2026-12-14","state_id":"quadrant_a_normal","label":"象限 A：正常震荡 / 紧平衡","color":"#16a34a"}],"panes":[{"pane_id":"pane_0","title":"美联储 H.4.1 资产负债表与一级抽水","scale_mode":"raw","reference_lines":[2.7,2.8],"y_axes":[{"index":0,"side":"left","unit":"Trillion USD","scale":"linear"},{"index":1,"side":"right","unit":"Billion USD","scale":"linear"},{"index":2,"side":"independent","unit":"Billion USD","scale":"linear"}],"series":[{"ref":"reserves_trillion","label":"商业银行准备金 (万亿美元)","unit":"Trillion USD","series_id":null,"kind":"feature","chart_type":"line","y_axis":"left","log_scale":false,"color":"#2563eb","values":[2.138296,2.023009,1.952555,1.845396,2.068178,2.148195,2.116497,2.155126,2.220721,2.246912,2.239022,2.261623,2.343906,2.360216,2.311413,2.308932,2.233858,2.358407,2.34334,2.239041,2.173987,2.232191,2.240327,2.222412,2.221628,2.272308,2.274716,2.20982,2.162742,2.07634,2.220769,2.254092,2.280565,2.271315,2.332293,2.336388,2.35964,2.364546,2.366129,2.358933,2.292801,2.212709,2.149215,2.264498,2.281294,2.243832,2.243215,2.311929,2.336255,2.339907,2.294895,2.32509,2.352562,2.269164,2.201425,2.04593,2.232897,2.249899,2.210944,2.20363,2.244845,2.253929,2.22338,2.232947,2.252016,2.204829,2.123587,2.113321,2.094045,2.119965,2.14139,2.05259,1.994584,2.02575,2.03627,2.021946,2.019681,2.029579,2.057269,1.971983,1.940847,1.917987,1.958085,1.967119,1.947119,1.937548,1.951389,1.922547,1.883254,1.883924,1.89501,1.920976,1.879896,1.8325,1.801576,1.865065,1.853533,1.817608,1.802252,1.826131,1.801383,1.757729,1.738659,1.738141,1.735539,1.699138,1.661223,1.621856,1.650387,1.664138,1.621876,1.617539,1.648553,1.649973,1.63258,1.64075,1.721614,1.703948,1.629731,1.622282,1.600398,1.634591,1.604479,1.50543,1.461419,1.484975,1.509867,1.518157,1.544711,1.537089,1.586963,1.567955,1.504737,1.456496,1.499806,1.515664,1.518322,1.534523,1.539244,1.550406,1.516045,1.49868,1.487555,1.456796,1.394122,1.400171,1.4692,1.506455,1.480368,1.449043,1.483702,1.523939,1.532316,1.518759,1.526697,1.573261,1.638657,1.660249,1.651927,1.615846,1.654086,1.686801,1.621689,1.616342,1.645016,1.675566,1.654118,1.626469,1.698855,1.744525,1.895588,2.186971,2.533908,2.760451,2.919041,3.103504,3.159142,3.158938,3.156929,3.273303,3.268144,3.237461,3.182228,3.078491,2.918756,2.884819,2.813967,2.777603,2.63178,2.615272,2.713287,2.788961,2.827685,2.815794,2.851916,2.857463,2.885412,2.830499,2.839316,2.84086,2.861929,2.86048,2.880781,2.966737,2.97617,3.043822,3.083636,3.117307,3.11748,3.16824,3.143041,3.122156,3.068284,3.183917,3.154624,3.163008,3.193118,3.258919,3.378907,3.36902,3.50312,3.59201,3.68103,3.826375,3.876162,3.932949,3.977813,3.825455,3.829269,3.873728,3.947565,3.919807,3.805178,3.814127,3.874371,3.940038,3.808042,3.780791,3.870568,3.903058,3.97294,3.984371,4.005578,4.090506,4.186711,4.167748,4.193981,4.250506,4.271184,4.156747,4.125348,4.13005,4.194503,4.134714,4.07717,4.086336,4.169041,4.209802,4.16281,4.224865,4.275806,4.251431,4.185009,4.116196,3.859731,3.973554,3.932521,3.796174,3.789714,3.771911,3.799973,3.769869,3.844716,3.959659,3.961721,3.801095,3.82968,3.834183,3.823644,3.652101,3.331982,3.296085,3.288552,3.356377,3.30618,3.32203,3.339405,3.283954,3.147556,3.130087,3.190627,3.273436,3.284324,3.256875,3.259011,3.348147,3.34675,3.307365,3.248654,3.285498,3.234928,3.104032,2.960598,2.972874,3.087912,3.092044,3.042838,3.062727,3.067888,3.128277,3.16073,3.168995,3.199048,3.188634,3.088621,3.017889,2.830144,3.081237,3.147332,3.031889,3.015506,3.037584,3.041038,3.016577,2.998303,2.99972,3.251482,3.425075,3.437592,3.292058,3.413989,3.303152,3.135655,3.089706,3.196429,3.248878,3.240172,3.309447,3.349751,3.325261,3.251558,3.171567,3.114989,3.166607,3.230457,3.172244,3.189533,3.222856,3.245971,3.186789,3.238345,3.307291,3.335459,3.231649,3.170324,3.14572,3.288945,3.353881,3.261886,3.267216,3.328908,3.391713,3.453853,3.441581,3.513374,3.540619,3.536105,3.446459,3.262895,3.498748,3.611719,3.526683,3.52623,3.599323,3.540945,3.565999,3.567552,3.626176,3.624633,3.553424,3.496121,3.414288,3.586845,3.522717,3.324363,3.252733,3.331156,3.369747,3.390794,3.409342,3.40831,3.455134,3.434274,3.302647,3.18418,3.341977,3.331425,3.30858,3.293519,3.351662,3.346138,3.355586,3.313566,3.243002,3.320818,3.313281,3.169149,3.089598,3.186207,3.209877,3.230145,3.236958,3.27412,3.244149,3.286885,3.227674,3.225075,3.264559,3.282229,3.247382,3.095997,3.254743,3.340816,3.332278,3.224785,3.177065,3.220027,3.270082,3.327249,3.312625,3.400235,3.467789,3.450933,3.379339,3.474682,3.45203,3.256734,3.219214,3.218636,3.235723,3.289469,3.270661,3.294381,3.407108,3.406366,3.369328,3.22598,3.330249,3.398822,3.362277,3.347414,3.332492,3.32005,3.317292,3.224967,3.181701,3.160774,3.073355,3.002218,2.966094,2.998471,3.019028,2.933037,2.848021,2.862569,2.85503,2.888643,2.896586,2.858284,2.932112,2.959044,2.955581,2.95741,2.996379,3.04963,2.954903,2.9016,2.92517,2.939557,2.949804,2.965765,3.015531,3.037665,3.019995,2.993955,3.026708,3.116247,3.129588,2.901825,2.918599,3.032588,3.10281,3.129562,3.06656,3.013902,3.080723,3.033444,2.951416,2.966897,3.098911,3.142721,3.062149,2.98457,2.993349,2.944059,2.935287,2.924936,2.894531,2.99131,3.013794,2.930193,2.94809,3.029659,3.02214,2.962607,2.89377,2.930088,2.960603,2.979656,2.963667,2.905422,2.992295,2.992295],"y_axis_index":0},{"ref":"tga_billion","label":"财政部 TGA 余额 (十亿美元)","unit":"Billion USD","series_id":null,"kind":"feature","chart_type":"line","y_axis":"right","log_scale":false,"color":"#ea580c","values":[324.525,388.497,380.679,387.989,372.492,366.09,390.842,374.841,305.735,309.919,258.292,175.496,88.22,38.579,70.827,65.187,89.21,122.218,164.543,234.219,244.655,199.013,186.08,167.165,170.984,152.444,153.646,212.275,208.365,177.006,171.033,180.4,191.404,180.348,149.862,130.954,82.077,61.057,37.563,70.232,127.782,164.652,160.433,169.766,178.974,196.332,193.546,177.78,174.631,163.579,172.282,127.586,76.208,155.612,190.283,211.566,206.215,227.665,269.118,270.244,203.936,197.681,214.677,202.62,195.071,249.929,316.454,318.858,303.916,294.083,275.246,359.599,399.984,353.741,337.258,326.445,325.351,294.069,281.188,352.777,373.94,336.026,326.476,324.457,348.886,351.523,326.471,342.799,348.393,342.543,323.764,303.654,335.878,370.031,368.007,324.721,332.923,369.576,373.368,319.984,341.094,330.202,340.596,337.564,334.967,350.714,374.085,379.902,356.698,351.18,389.626,403.276,352.375,359.109,333.896,310.574,220.045,245.972,303.623,310.868,310.188,262.617,285.264,378.602,400.498,348.357,323.786,282.864,247.777,223.638,187.56,198.398,248.302,245.306,211.115,197.005,193.362,163.763,131.704,129.957,125.725,145.957,148.74,185.342,250.226,314.189,335.171,318.191,324.604,377.985,389.872,377.029,381.955,368.813,360.941,346.971,326.865,332.592,367.82,382.553,367.002,350.987,403.941,432.061,413.322,411.237,428.805,439.365,374.515,380.556,362.576,390.252,429.267,698.578,889.815,901.331,997.507,1127.49,1177.494,1194.41,1310.491,1434.823,1506.558,1560.85,1623.942,1657.62,1653.098,1655.32,1804.944,1816.687,1745.228,1669.733,1643.505,1622.69,1639.159,1611.083,1614.855,1680.688,1679.152,1697.074,1680.998,1724.792,1680.933,1621.346,1600.837,1556.892,1517.215,1531.053,1534.243,1529.698,1602.407,1591.055,1669.327,1589.421,1626.906,1633.54,1625.325,1608.906,1567.041,1529.977,1429.549,1360.064,1272.583,1061.138,1025.727,1010.103,925.094,1015.902,967.689,953.689,898.779,866.119,812.473,783.235,730.235,653.889,734.689,745.962,753.364,704.918,678.103,578.204,492.668,434.919,338.808,301.43,277.65,253.496,230.328,308.022,197.744,135.582,77.858,83.386,213.291,280.205,259.293,211.453,164.087,152.651,115.117,104.798,84.954,211.849,389.751,456.401,488.697,614.877,675.773,686.384,692.541,697.838,682.903,652.039,570.606,614.616,575.065,574.451,547.308,711.406,944.328,945.478,945.658,886.964,821.535,789.532,723.384,656.87,758.283,756.627,700.457,652.572,613.878,602.945,594.115,557.265,545.321,535.267,612.536,581.295,593.808,692.496,689.569,633.939,608.302,607.199,634.548,598.544,527.479,502.982,479.474,511.474,432.335,355.517,459.78,427.926,423.625,372.34,339.018,491.848,560.089,493.277,490.379,477.333,381.245,333.35,232.866,259.587,183.577,168.793,109.208,166.555,291.702,269.216,197.666,116.22,61.952,48.954,44.756,102.118,276.85,390.571,415.441,514.337,531.135,543.597,517.459,444.594,435.795,413.787,470.8,470.881,521.507,640.296,681.143,668.009,709.16,759.878,834.418,820.487,772.686,738.562,706.017,739.209,682.509,658.44,732.196,731.405,758.448,747.565,748.883,799.358,841.55,802.135,838.005,785.465,785.821,767.733,768.369,809.298,802.233,768.651,704.971,796.535,941.43,917.177,851.591,787.133,725.376,704.335,710.309,673.573,723.41,765.417,761.373,736.402,751.593,774.315,786.486,770.931,794.12,736.494,745.851,733.959,755.958,771.194,806.771,798.277,802.115,791.792,829.991,835.237,842.051,832.186,751.873,775.25,789.516,775.067,767.932,764.77,719.873,652.636,641.225,677.282,784.206,805.593,828.102,790.062,681.161,548.331,512.581,435.936,360.177,313.326,306.049,422.983,606.632,595.741,583.727,575.846,503.055,467.204,378.947,332.907,337.762,364.375,359.516,319.889,296.247,323.176,370.507,421.043,504.304,519.534,589.998,597.513,672.274,756.376,804.856,805.139,807.428,809.593,908.001,957.99,940.979,953.816,941.926,903.394,937.167,858.946,833.093,837.12,837.306,796.148,779.175,869.261,923.042,908.773,915.306,912.727,887.612,832.053,838.186,853.052,874.077,847.718,748.376,751.354,1005.968,981.929,877.761,838.584,781.293,830.296,875.713,828.122,880.713,918.696,880.237,774.062,756.218,829.623,910.776,907.324,963.95,953.612,950.736,967.935,883.335,877.028,977.084,948.674,880.253,883.373,952.002,999.727,957.175,914.37,916.613,902.038,962.7,867.519,867.519],"y_axis_index":1},{"ref":"rrp_billion","label":"隔夜逆回购 ON RRP (十亿美元)","unit":"Billion USD","series_id":null,"kind":"feature","chart_type":"area","y_axis":"independent","log_scale":false,"color":"#059669","values":[213.706,280.643,468.355,209.205,88.201,148.785,108.772,117.361,74.169,147.243,160.882,193.272,233.046,240.669,200.237,346.853,117.774,105.528,136.521,181.976,156.789,167.696,182.273,168.041,170.496,155.344,158.566,201.475,398.875,189.214,136.231,122.712,108.479,93.778,95.534,129.105,122.167,124.952,113.842,109.645,157.33,316.09,119.529,99.961,102.488,105.903,60.915,39.671,38.838,40.488,59.03,82.714,80.206,113.852,319.595,63.804,21.59,22.196,21.427,43.931,36.567,29.615,15.875,15.642,3.247,10.28,10.45,17.898,4.895,3.471,12.02,2.92,5.415,3.222,9.12,0.02,12.546,2.771,0.27,1.43,96.97,4.195,0.871,1.17,1.47,1.673,2.47,4.016,4.665,0.39,0.015,1.315,17.465,48.43,1.565,0.96,3.916,2.004,1.51,0.401,18.565,13.105,2.49,5.635,0.315,8.805,3.21,2.86,2.016,13.165,1.515,0.665,2.016,5.271,6.665,2.015,0.015,0.015,5.016,0.731,0.015,0.016,0.015,0.915,0.01,0.271,9.7,5.956,0.855,1.91,1.657,21.355,44.307,6.155,5.15,14.255,3.25,3.335,2.72,11.843,9.046,12.089,0.88,2.675,7.552,5.33,5.325,2.95,20.1,0.005,2.1,0.805,0.002,0.375,0.75,1.0,0.0,13.051,0.825,4.251,0.627,16.15,0.0,4.5,1.1,0.0,4.532,2.187,2.93,15.1,12.203,210.794,148.117,5.525,1.726,1.5,0.251,0.68,1.15,0.001,1.325,0.0,0.0,0.001,0.2,0.0,0.0,0.0,0.0,0.15,0.0,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.002,0.0,0.001,0.0,0.003,0.0,0.0,0.0,0.0,0.032,0.01,9.651,0.0,0.0,0.0,7.1,0.01,0.001,0.002,11.2,1.0,6.8,18.908,11.45,9.575,31.265,39.94,73.794,183.234,161.856,241.185,369.046,479.498,483.349,547.808,747.121,770.83,731.504,780.596,817.566,877.251,1039.394,952.134,1050.941,1111.905,1120.015,1074.707,1099.323,1218.303,1313.657,1385.991,1371.958,1462.297,1403.02,1502.296,1354.059,1417.643,1575.384,1451.108,1475.464,1507.147,1704.586,1577.78,1904.582,1530.096,1598.887,1706.127,1615.021,1642.892,1635.826,1674.929,1603.349,1483.061,1557.823,1715.148,1676.974,1666.063,1750.498,1706.935,1765.031,1906.802,1861.866,1865.287,1987.987,2006.688,2031.228,2162.885,2229.279,2180.984,2167.085,2144.921,2153.75,2228.959,2300.2,2194.927,2213.193,2221.68,2182.452,2173.413,2209.714,2186.833,2319.361,2425.91,2226.95,2222.052,2265.809,2183.29,2230.84,2200.586,2113.413,2031.066,2049.763,2146.748,2126.54,2216.348,2553.716,2208.265,2179.781,2090.523,2003.634,2041.217,2042.893,2059.662,2142.141,2186.15,2188.375,2106.166,2218.458,2375.171,2173.663,2253.786,2290.023,2325.479,2207.415,2229.199,2276.72,2189.681,2142.102,2127.652,2011.556,1969.38,2034.319,1822.303,1740.777,1770.752,1730.227,1793.804,1773.236,1819.201,1687.379,1574.065,1525.403,1401.403,1427.575,1557.569,1283.461,1151.818,1138.756,1091.858,1071.139,1032.72,935.803,865.907,768.543,821.408,683.254,772.258,1018.483,694.478,603.116,625.182,570.828,513.422,569.175,532.125,520.107,441.265,444.803,413.877,478.531,594.428,438.319,407.322,397.234,464.912,450.165,486.434,449.373,431.239,439.806,395.462,386.885,421.04,664.57,390.632,406.59,379.801,381.257,338.473,312.198,330.317,312.896,433.13,299.271,284.951,339.316,436.518,330.012,331.735,259.892,227.0,155.476,163.621,172.4,204.254,197.627,130.014,135.777,98.356,268.739,237.377,178.8,118.327,104.972,187.913,95.248,58.77,68.983,234.422,136.305,126.234,200.85,286.575,184.499,98.531,58.6,94.021,147.882,142.272,136.799,154.841,315.657,149.284,168.645,138.283,285.742,214.665,181.637,199.298,150.509,97.426,80.303,33.757,36.275,77.898,20.997,17.331,11.363,48.073,25.392,4.124,4.102,2.435,51.802,4.903,1.559,2.503,7.561,1.485,0.838,3.047,20.339,5.667,3.28,1.222,0.927,9.629,3.111,0.377,0.496,16.318,1.512,0.427,0.822,0.992,0.327,0.507,0.137,0.082,0.607,0.787,0.647,0.965,11.677,0.761,0.454,0.251,6.426,2.175,0.545,0.1,0.675,2.151,1.45,0.25,0.2,0.175,0.675,5.255,0.576,0.576,1.501,0.3,0.1,0.2,4.375,0.15,0.325,0.401,0.35,0.504,0.376,0.329],"y_axis_index":2}]},{"pane_id":"pane_1","title":"资金面与恐慌情绪 (SOFR & VIX)","scale_mode":"raw","reference_lines":[20.0,25.0,30.0],"y_axes":[{"index":0,"side":"left","unit":"%","scale":"linear"},{"index":1,"side":"right","unit":"index","scale":"linear"}],"series":[{"ref":"sofr","label":"SOFR (%)","unit":"%","series_id":"macro.us.sofr","kind":"indicator","chart_type":"line","y_axis":"left","log_scale":false,"color":"#2563eb","values":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1.75,1.72,1.72,1.72,1.72,1.73,1.73,1.73,1.81,1.69,1.91,1.92,2.12,1.93,1.9,1.88,1.88,1.86,1.9,1.9,1.95,1.97,1.94,1.95,1.92,2.25,2.16,2.18,2.19,2.19,2.25,2.2,2.26,2.23,2.28,2.3,2.21,2.4,2.46,2.45,2.41,2.42,2.4,2.47,2.37,2.43,2.4,2.38,2.39,2.46,2.4,2.65,2.46,2.44,2.5,2.46,2.43,2.4,2.42,2.37,2.49,2.39,2.35,2.37,2.5,2.59,2.36,2.41,2.41,2.19,2.11,2.13,2.1,2.16,2.15,2.2,1.86,1.82,1.82,1.85,1.88,1.84,1.58,1.56,1.59,1.58,1.65,1.55,1.54,1.53,1.53,1.55,1.55,1.54,1.53,1.6,1.58,1.58,1.58,1.6,1.1,1.1,0.04,0.01,0.01,0.01,0.03,0.03,0.03,0.06,0.05,0.04,0.06,0.07,0.08,0.09,0.08,0.11,0.1,0.12,0.1,0.1,0.09,0.09,0.07,0.07,0.09,0.09,0.09,0.08,0.1,0.09,0.09,0.08,0.09,0.1,0.09,0.05,0.08,0.09,0.08,0.09,0.08,0.07,0.09,0.08,0.05,0.06,0.02,0.05,0.02,0.01,0.02,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.3,0.28,0.3,0.3,0.29,0.27,0.28,0.78,0.79,0.78,0.78,0.78,0.75,1.45,1.46,1.52,1.53,1.54,1.52,2.27,2.28,2.28,2.28,2.28,2.29,2.28,2.27,2.99,2.98,3.05,3.04,3.02,3.05,3.8,3.78,3.8,3.8,3.81,3.8,4.32,4.3,4.3,4.31,4.3,4.3,4.3,4.55,4.55,4.55,4.55,4.55,4.55,4.55,4.8,4.87,4.81,4.8,4.8,4.81,5.06,5.05,5.05,5.06,5.07,5.05,5.05,5.05,5.09,5.06,5.05,5.05,5.3,5.3,5.3,5.3,5.3,5.31,5.3,5.31,5.3,5.31,5.31,5.31,5.3,5.31,5.32,5.32,5.32,5.32,5.39,5.32,5.32,5.32,5.38,5.31,5.31,5.31,5.32,5.32,5.31,5.3,5.31,5.31,5.31,5.31,5.31,5.34,5.32,5.31,5.31,5.32,5.31,5.31,5.31,5.32,5.34,5.33,5.31,5.31,5.33,5.32,5.34,5.34,5.35,5.35,5.34,5.32,5.33,5.32,5.34,5.33,4.83,4.84,4.83,4.81,4.84,4.83,4.86,4.6,4.57,4.57,4.59,4.6,4.6,4.3,4.46,4.31,4.3,4.29,4.34,4.38,4.35,4.33,4.34,4.39,4.34,4.3,4.3,4.34,4.35,4.33,4.32,4.33,4.36,4.28,4.3,4.26,4.35,4.29,4.28,4.29,4.39,4.35,4.31,4.3,4.36,4.34,4.35,4.36,4.36,4.34,4.42,4.42,4.14,4.16,4.18,4.15,4.18,4.24,4.22,3.93,3.95,3.93,4.12,3.93,3.67,3.66,3.76,3.75,3.64,3.65,3.65,3.68,3.64,3.66,3.66,3.68,3.65,3.65,3.62,3.63,3.66,3.61,3.65,3.66,3.64,3.6,3.55,3.55,3.63,3.63,3.65,3.62,3.62,3.64,3.55,3.59,3.64,3.66,3.62,3.62,3.65,3.65,3.65,3.62,3.85,3.9,3.88,3.87,3.88,3.92,3.95,3.89,3.9,3.92,3.98,3.91,4.13,4.13],"y_axis_index":0},{"ref":"fed_target_upper","label":"联邦基金目标上限 (%)","unit":"%","series_id":"macro.us.fed_target_upper","kind":"indicator","chart_type":"line","y_axis":"left","log_scale":false,"color":"#ea580c","values":[0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.0,2.0,2.0,2.0,2.0,2.0,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.75,1.25,1.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1.0,1.0,1.0,1.0,1.0,1.0,1.75,1.75,1.75,1.75,1.75,1.75,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,3.25,3.25,3.25,3.25,3.25,3.25,4.0,4.0,4.0,4.0,4.0,4.0,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.75,4.75,4.75,4.75,4.75,4.75,4.75,5.0,5.0,5.0,5.0,5.0,5.0,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.0,5.0,5.0,5.0,5.0,5.0,5.0,4.75,4.75,4.75,4.75,4.75,4.75,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.25,4.25,4.25,4.25,4.25,4.25,4.0,4.0,4.0,4.0,4.0,4.0,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.25,4.25],"y_axis_index":0},{"ref":"vix","label":"VIX 恐慌指数","unit":"index","series_id":"market.us.vix","kind":"indicator","chart_type":"line","y_axis":"right","log_scale":false,"color":"#059669","values":[12.2,11.44,14.04,11.32,11.23,11.54,10.58,10.97,10.85,11.49,11.47,10.96,11.66,11.28,12.96,12.37,12.87,15.96,14.63,10.82,10.57,10.4,12.04,9.81,9.75,10.7,10.38,10.02,11.18,11.19,9.51,9.36,10.29,10.03,15.51,14.26,11.28,10.13,12.12,10.17,9.59,9.51,9.65,9.61,9.97,9.8,9.14,11.29,11.43,9.67,11.43,9.58,9.42,9.9,11.04,9.22,10.16,11.27,11.08,17.309999,29.059999,19.459999,16.49,19.59,14.64,15.8,24.870001,19.969999,21.49,17.41,16.879999,15.41,14.77,12.65,13.42,13.22,13.46,12.18,11.98,13.77,16.09,13.37,12.18,12.86,13.03,11.64,13.16,12.64,11.99,12.86,14.88,12.07,11.68,12.12,14.82,21.309999,19.889999,24.16,19.51,17.360001,18.139999,21.52,18.07,23.23,21.629999,30.110001,28.34,21.379999,18.190001,17.799999,17.42,16.139999,15.72,14.91,13.51,13.57,16.049999,12.88,16.48,13.71,12.82,12.01,12.09,12.73,12.87,16.040001,15.96,15.85,18.709999,16.299999,15.28,15.4,15.08,13.28,12.39,14.45,12.16,17.610001,17.969999,18.469999,19.870001,18.98,15.0,13.74,15.32,17.219999,17.040001,15.58,14.25,12.65,12.3,12.07,12.05,12.34,12.62,13.62,12.63,12.51,13.43,14.02,12.56,12.1,14.56,18.84,15.47,13.68,17.08,40.110001,41.939999,57.830002,66.040001,65.540001,46.799999,41.669998,38.150002,35.93,37.189999,27.98,31.889999,28.16,27.51,24.52,36.09,35.119999,34.73,27.68,27.290001,25.68,25.84,24.459999,22.209999,22.049999,22.540001,22.959999,30.75,26.870001,25.83,26.379999,27.629999,25.0,27.41,27.549999,38.02,24.860001,23.1,23.700001,20.84,20.790001,23.309999,21.57,21.530001,22.75,21.559999,24.34,21.91,33.09,20.870001,19.969999,22.049999,27.950001,24.66,20.690001,20.950001,18.860001,17.33,16.690001,16.25,17.33,18.610001,16.690001,18.809999,20.15,16.76,16.42,15.65,20.700001,15.62,15.07,16.18,18.450001,17.200001,18.24,16.15,15.45,18.559999,16.389999,16.41,20.950001,20.809999,17.75,21.1,18.77,16.299999,15.43,16.26,16.48,16.290001,17.91,28.620001,30.67,18.690001,21.57,17.959999,17.219999,18.76,19.190001,28.85,27.66,23.219999,27.360001,27.75,27.59,31.98,30.75,23.870001,20.809999,19.629999,21.16,22.700001,28.209999,33.400002,30.190001,28.870001,29.43,25.719999,24.790001,27.75,31.129999,27.23,26.700001,24.639999,24.23,23.030001,21.33,21.15,19.530001,20.6,25.559999,25.469999,22.790001,26.299999,29.92,31.620001,31.360001,32.02,29.690001,25.75,24.549999,22.52,23.120001,20.5,19.059999,22.83,22.620001,20.870001,21.67,21.129999,18.35,19.85,18.51,18.33,20.530001,20.02,21.67,18.49,24.799999,25.51,21.74,18.700001,18.4,17.07,16.77,15.78,17.190001,17.030001,16.809999,17.950001,14.6,13.83,13.54,13.44,13.59,14.83,13.34,13.6,13.33,17.1,14.84,17.299999,15.68,13.09,13.84,13.79,17.200001,17.52,17.450001,19.32,21.709999,21.27,14.91,14.17,13.8,12.46,12.63,12.35,12.28,13.03,12.45,13.35,12.7,13.3,13.26,13.85,12.93,14.24,13.75,13.11,14.74,14.41,13.06,13.01,16.030001,17.309999,18.709999,15.03,13.49,12.55,11.99,11.93,12.92,12.22,12.66,13.2,12.44,12.48,12.46,16.52,16.389999,23.389999,20.370001,14.8,15.86,15.0,22.379999,16.559999,16.15,16.959999,19.209999,20.459999,18.030001,20.33,21.879999,14.94,16.139999,15.24,13.51,12.77,13.81,18.360001,15.95,16.129999,19.540001,15.97,14.85,16.43,16.540001,14.77,18.209999,19.629999,23.370001,21.77,19.280001,21.65,45.310001,37.560001,29.65,24.84,22.68,21.9,17.24,22.290001,18.57,16.77,20.82,20.620001,16.32,16.379999,16.4,16.41,14.93,20.379999,15.15,15.09,14.22,15.36,15.18,14.76,15.45,15.29,16.65,21.66,20.780001,16.370001,17.440001,19.08,19.83,23.43,16.35,15.41,15.74,14.91,13.6,14.51,14.49,15.86,16.09,17.440001,20.370001,20.6,19.09,19.860001,29.49,27.190001,26.780001,31.049999,23.870001,19.23,17.48,18.709999,16.99,17.190001,18.43,16.700001,15.32,21.51,17.68,16.4,18.41,16.15,15.03,18.77,18.58,15.99,14.9,14.25,15.13,14.43,14.53,15.84,14.81,14.87,15.31,14.84,19.99,19.450001,19.42,25.639999,19.299999,35.889999,23.809999,21.67,23.25,24.610001],"y_axis_index":1}]},{"pane_id":"pane_2","title":"危机定性窗口 (贴现窗口 & 金融/信贷压力)","scale_mode":"raw","reference_lines":[0.0,1.5,5.5,10.0],"y_axes":[{"index":0,"side":"left","unit":"Billion USD","scale":"linear"},{"index":1,"side":"right","unit":"index (0=normal)","scale":"linear"},{"index":2,"side":"independent","unit":"%","scale":"linear"}],"series":[{"ref":"discount_window_billion","label":"贴现窗口一级信贷 (十亿美元)","unit":"Billion USD","series_id":null,"kind":"feature","chart_type":"bar","y_axis":"left","log_scale":false,"color":"#2563eb","values":[0.026,0.013,0.017,0.035,0.004,0.046,0.0,0.01,0.007,0.011,0.0,0.001,0.013,0.01,0.001,0.0,0.0,0.001,0.043,0.011,0.024,0.0,0.023,0.011,0.016,0.003,0.01,0.009,0.084,0.001,0.001,0.051,0.013,0.003,0.001,0.002,0.005,0.004,0.001,0.002,0.002,0.012,0.0,0.0,0.009,0.015,0.001,0.004,0.003,0.01,0.024,0.005,0.004,0.077,0.108,0.038,0.107,0.096,0.048,0.046,0.019,0.002,0.018,0.013,0.003,0.004,0.0,0.002,0.002,0.0,0.01,0.034,0.16,0.0,0.009,0.028,0.038,0.016,0.054,0.021,0.007,0.005,0.006,0.013,0.002,0.003,0.003,0.007,0.01,0.039,0.001,0.065,0.152,0.064,0.151,0.013,0.01,0.048,0.061,0.016,0.11,0.015,0.004,0.01,0.009,0.018,0.012,0.005,0.007,0.012,0.013,0.027,0.002,0.003,0.009,0.003,0.0,0.0,0.005,0.021,0.003,0.01,0.005,0.014,0.0,0.03,0.022,0.001,0.011,0.001,0.005,0.095,0.102,0.008,0.01,0.006,0.002,0.006,0.003,0.0,0.075,0.005,0.001,0.002,0.004,0.004,0.031,0.001,0.0,0.005,0.028,0.002,0.016,0.007,0.02,0.001,0.01,0.039,0.001,0.032,0.0,0.009,0.0,0.034,0.0,0.0,0.005,0.013,0.001,0.011,28.224,50.768,43.744,43.449,36.284,33.742,31.759,26.494,24.239,19.535,18.198,11.011,8.427,7.479,6.237,5.86,4.846,5.058,4.578,3.611,2.809,2.69,2.818,2.704,2.956,2.71,3.036,3.359,3.437,2.939,2.769,3.146,2.79,2.372,2.317,2.167,2.428,1.992,1.952,1.871,2.134,1.735,1.485,1.514,2.049,1.989,1.675,1.63,1.755,2.092,1.738,1.355,0.851,1.054,0.828,0.709,0.743,1.084,0.731,0.545,0.581,0.661,0.633,0.578,0.502,0.584,0.461,0.477,0.406,0.386,0.554,0.472,0.268,0.289,0.291,0.278,0.338,0.245,0.243,0.382,0.606,0.389,0.418,0.606,0.605,0.259,0.449,0.355,0.315,0.429,0.378,0.469,0.733,0.64,0.37,0.411,0.469,0.345,0.268,0.394,1.112,1.584,1.827,2.306,2.215,0.599,0.354,0.379,0.579,2.181,2.917,2.606,0.834,0.856,0.913,0.87,1.191,3.706,3.147,3.604,1.765,2.57,3.064,3.71,2.731,2.934,2.657,3.57,5.251,3.677,6.158,6.913,6.47,7.511,7.669,5.139,5.585,4.407,3.734,7.851,9.14,10.085,7.158,5.897,4.571,4.638,3.932,3.86,4.603,5.106,4.7,4.486,4.778,4.558,4.362,4.581,152.853,110.248,88.157,69.705,67.633,69.925,73.855,5.345,9.323,9.048,4.211,3.971,3.167,3.618,3.208,3.209,3.356,2.692,2.633,2.249,1.898,1.911,1.966,2.19,2.907,2.051,2.698,3.078,3.193,2.773,2.58,2.962,3.17,2.951,2.229,2.241,2.442,2.242,1.96,2.173,2.4,2.492,2.159,2.106,2.295,2.785,3.189,2.334,2.419,2.405,2.105,1.882,1.825,2.672,6.27,5.451,5.053,8.559,7.018,6.791,6.198,6.364,6.664,6.574,6.188,6.461,6.683,7.026,6.404,6.803,6.634,6.751,6.925,2.232,2.41,2.061,1.679,1.517,1.568,1.376,1.365,1.66,1.745,1.879,1.768,1.505,1.6,2.83,2.747,2.498,2.43,2.607,2.076,2.056,3.227,2.405,2.665,3.092,3.2,3.095,3.033,3.234,3.342,3.092,2.417,2.136,2.234,2.154,2.726,2.713,3.112,3.485,2.462,2.194,1.853,2.014,2.885,3.989,5.383,6.308,6.354,6.131,5.23,5.242,5.595,4.856,4.623,4.414,4.191,4.374,5.374,5.533,7.821,7.17,6.243,6.018,7.349,7.894,7.138,5.818,6.101,7.792,7.833,8.339,8.87,9.874,9.664,7.225,5.37,3.498,4.516,4.515,4.418,4.775,4.483,4.713,4.664,4.884,5.216,6.012,5.873,5.306,6.032,6.105,5.735,6.002,5.599,6.362,6.072,6.606,7.572,7.894,7.778,5.771,4.755,4.885,6.506,5.257,5.644,5.038,4.89,5.282,5.838,6.879,6.235,8.738,9.965,11.044,9.169,9.538,9.219,9.268,9.055,8.886,9.125,8.859,8.859],"y_axis_index":0},{"ref":"stlfsi","label":"圣路易斯联储金融压力指数 (STLFSI4)","unit":"index (0=normal)","series_id":"macro.us.stlfsi","kind":"indicator","chart_type":"line","y_axis":"right","log_scale":false,"color":"#ea580c","values":[-0.146,-0.0839,-0.0382,-0.0779,-0.0922,-0.0755,-0.1899,-0.1235,-0.1569,-0.2898,-0.2068,-0.3846,-0.4064,-0.3576,-0.2202,-0.3975,-0.3689,-0.2397,-0.237,-0.576,-0.4952,-0.6027,-0.4558,-0.6456,-0.611,-0.7031,-0.6996,-0.4682,-0.5525,-0.5901,-0.5567,-0.6728,-0.7139,-0.6114,-0.4519,-0.4289,-0.4507,-0.4985,-0.412,-0.6688,-0.708,-0.6551,-0.7022,-0.6614,-0.7299,-0.7392,-0.6936,-0.6691,-0.6679,-0.8173,-0.7755,-0.7035,-0.6409,-0.608,-0.4984,-0.6222,-0.704,-0.6434,-0.6551,-0.502,0.1037,-0.2577,-0.3364,-0.0615,-0.0909,-0.0163,0.2614,0.3498,0.3456,0.1445,-0.0624,-0.0306,0.0129,-0.2329,-0.2963,-0.2221,0.0784,-0.3918,-0.3353,-0.2663,-0.0526,-0.1845,-0.4128,-0.4513,-0.5395,-0.4406,-0.5446,-0.4371,-0.6202,-0.6709,-0.598,-0.7116,-0.8123,-0.7458,-0.7859,-0.4399,-0.4985,-0.2028,-0.218,-0.4662,-0.0125,0.0658,-0.1364,0.2225,0.2767,0.5585,0.6834,0.3313,-0.1527,-0.1309,-0.0985,-0.1223,-0.268,-0.3572,-0.5157,-0.5717,-0.4667,-0.5498,-0.5589,-0.2997,-0.6672,-0.6547,-0.7742,-0.6301,-0.6624,-0.3684,-0.3435,-0.4601,-0.1633,-0.1722,-0.4015,-0.3067,-0.3185,-0.5078,-0.4628,-0.3489,-0.4741,-0.25,0.2754,0.173,-0.0819,-0.0375,-0.0777,-0.3649,-0.1512,0.1217,0.38,0.1554,-0.1381,-0.125,-0.0593,-0.1032,-0.1013,-0.0298,-0.1777,-0.0929,-0.2449,-0.3497,-0.1691,-0.2189,-0.3467,-0.514,-0.3988,-0.1074,-0.4556,-0.5613,-0.4338,0.6874,1.3686,3.5164,5.6396,5.3927,3.2219,2.6407,1.9267,2.4369,1.2665,0.9658,0.9383,0.4575,0.2298,-0.0658,0.3003,0.5028,0.5273,0.4379,0.1413,0.0936,-0.196,-0.051,-0.1816,-0.2537,-0.0493,-0.2499,-0.0957,0.0722,-0.111,0.2706,-0.0563,-0.2192,-0.0659,0.0258,0.4082,-0.051,-0.4627,-0.1375,-0.3776,-0.428,-0.401,-0.3589,-0.4014,-0.4563,-0.4746,-0.5164,-0.497,-0.2474,-0.5638,-0.7472,-0.6432,-0.4355,-0.3924,-0.4879,-0.5327,-0.6049,-0.7027,-0.7953,-0.7492,-0.7005,-0.7922,-0.7891,-0.7365,-0.6979,-0.7928,-0.8339,-0.7739,-0.7576,-0.7893,-0.8275,-0.6905,-0.789,-0.5501,-0.751,-0.6613,-0.856,-0.6009,-0.7552,-0.7458,-0.7011,-0.6627,-0.5333,-0.6271,-0.6283,-0.7195,-0.8969,-0.7968,-0.6683,-0.7748,-0.6842,-0.4792,-0.1476,-0.6959,-0.4859,-0.5715,-0.7599,-0.7014,-0.6544,-0.3769,-0.1905,-0.5059,-0.5853,-0.1603,0.0034,0.3116,0.1481,-0.3105,-0.6089,-0.4635,-0.37,-0.2819,-0.3845,0.1935,0.2091,0.5744,0.3185,0.3031,-0.1523,-0.0466,0.0174,0.4006,0.6306,0.4454,0.0802,-0.2567,-0.1683,-0.4693,-0.3984,-0.3609,-0.2056,-0.1334,-0.3069,-0.4339,0.1317,0.5143,0.1842,0.2861,-0.1472,-0.2772,-0.3793,-0.3118,-0.1896,-0.2099,-0.0969,0.1454,0.0235,0.0255,-0.0412,-0.1448,-0.3961,-0.3727,-0.5043,-0.5388,-0.616,-0.4713,-0.2311,-0.4422,-0.0764,1.1383,0.286,-0.2663,-0.0683,-0.4808,-0.6596,-0.2736,-0.3227,-0.506,-0.4464,-0.3257,-0.4569,-0.6915,-0.6048,-0.5784,-0.6901,-0.7528,-0.6779,-0.7235,-0.7578,-0.7196,-0.6518,-0.6242,-0.6722,-0.6744,-0.7152,-0.7054,-0.7165,-0.5021,-0.4308,-0.5229,-0.3347,-0.3359,-0.589,-0.7103,-0.6058,-0.7187,-0.5132,-0.4786,-0.5894,-0.4163,-0.4059,-0.5607,-0.7018,-0.8067,-0.8262,-0.7391,-0.6018,-0.6454,-0.6678,-0.781,-0.7751,-0.9209,-0.9383,-0.922,-0.8465,-0.7954,-0.4219,-0.8322,-0.8189,-0.9054,-0.898,-0.9552,-0.8506,-0.8221,-0.8602,-0.819,-0.8309,-0.8267,-0.8125,-0.6525,-0.6173,-0.318,-0.1437,-0.7247,-0.633,-0.6409,-0.3758,-0.298,-0.4323,-0.2653,-0.6072,-0.595,-0.523,-0.3862,-0.2883,-0.5562,-0.7973,-0.6033,-0.5981,-0.5147,-0.5766,-0.4996,-0.6209,-0.6098,-0.7976,-0.8162,-0.9597,-0.7473,-0.7715,-0.8241,-0.7496,-0.4305,-0.3414,-0.2061,-0.6328,-0.6173,0.121,0.5809,-0.1831,-0.2525,-0.3206,-0.4641,-0.8932,-0.4929,-0.5205,-0.7957,-0.7718,-0.6409,-0.6857,-0.8681,-0.7508,-0.7132,-0.7878,-0.6708,-0.5556,-0.8148,-0.7482,-0.5988,-0.4138,-0.549,-0.5872,-0.5348,-0.488,-0.4798,-0.3539,-0.5002,-0.4586,-0.3115,-0.5002,-0.1236,-0.3791,-0.4209,-0.3529,-0.3278,-0.5697,-0.5544,-0.654,-0.6408,-0.7057,-0.666,-0.6482,-0.6015,-0.4753,-0.4306,-0.4262,-0.2984,-0.3628,-0.1771,-0.2245,-0.6333,-0.7439,-0.6697,-0.6675,-0.7551,-0.7372,-0.7582,-0.6717,-0.8626,-0.7649,-0.9466,-0.6396,-0.7205,-0.8823,-0.698,-0.8261,-0.5024,-0.7658,-0.826,-0.8084,-0.8484,-0.7898,-0.8483,-0.7008,-0.8065,-0.4632,-0.7197,-0.6321,-0.5826,-0.5206,-0.4898,-0.8661,-0.0694,-0.1419,-0.4519,-0.4519,-0.4519],"y_axis_index":1},{"ref":"hy_oas","label":"美国高收益债信用利差 HY OAS (%)","unit":"%","series_id":"macro.us.hy_oas","kind":"indicator","chart_type":"line","y_axis":"independent","log_scale":false,"color":"#059669","values":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3.51,3.39,3.34,3.68,3.56,3.54,3.39,3.47,3.33,3.34,3.23,3.32,3.26,3.16,3.08,3.12,3.18,3.25,3.37,3.16,3.08,3.12,3.09,3.11,3.2,3.15,3.29,3.21,3.18,3.27,3.19,3.09,3.1,3.72,3.49,3.29,3.19,3.13,3.39,3.37,3.15,3.14,2.89,2.98,2.88,2.89,2.83,2.63,2.72,2.61,2.72,2.67,2.68,2.86,2.84,2.81,2.81,2.64,2.6,2.68,2.67,2.62,2.78,2.87,2.97,3.25,3.21,3.47,4.45,4.26,4.02,3.67,3.6,3.53,3.16,3.4,3.31,3.09,3.18,3.13,3.02,2.8,2.97,2.93,2.84,3.13,2.94,2.88,2.88,2.82,2.83,2.79,2.72,2.75,2.8,3.18,3.04,2.88,2.94,3.15,3.07,3.19,2.95,2.85,2.91,2.9,2.86,2.83,2.74,2.65,2.68,2.8,2.87,2.95,2.86,3.1,3.13,3.28,3.24,3.42,3.13,2.94,2.83,2.86,2.77,2.81,2.8,2.74,2.72,2.76,2.71,2.66,2.83,2.74,2.69,2.73,2.79,2.85,2.7,2.67,2.7,2.6,2.68,2.65,2.68,2.93,3.1,3.11,3.31,3.38,3.44,3.42,3.23,3.76,3.68,3.55,3.8,3.8],"y_axis_index":2}]},{"pane_id":"pane_3","title":"美债定价拆解与利率周期","scale_mode":"raw","reference_lines":[0.0],"y_axes":[{"index":0,"side":"left","unit":"%","scale":"linear"},{"index":1,"side":"right","unit":"%","scale":"linear"}],"series":[{"ref":"dgs10","label":"10Y 名义美债 (%)","unit":"%","series_id":"macro.us.dgs10","kind":"indicator","chart_type":"line","y_axis":"left","log_scale":false,"color":"#2563eb","values":[2.6,2.55,2.45,2.42,2.4,2.48,2.49,2.49,2.41,2.42,2.31,2.49,2.58,2.5,2.4,2.4,2.38,2.24,2.24,2.29,2.36,2.33,2.23,2.25,2.15,2.21,2.16,2.15,2.31,2.39,2.33,2.24,2.3,2.27,2.19,2.19,2.17,2.16,2.06,2.2,2.26,2.33,2.37,2.28,2.39,2.42,2.34,2.4,2.35,2.34,2.37,2.38,2.35,2.48,2.4,2.47,2.55,2.64,2.66,2.84,2.83,2.87,2.88,2.86,2.9,2.85,2.82,2.74,2.77,2.82,2.96,2.96,2.95,2.97,3.06,2.93,2.89,2.93,2.93,2.9,2.85,2.82,2.83,2.89,2.96,2.95,2.87,2.87,2.82,2.86,2.94,2.99,3.07,3.05,3.23,3.15,3.2,3.08,3.22,3.19,3.08,3.05,3.01,2.85,2.89,2.79,2.72,2.67,2.71,2.79,2.76,2.7,2.63,2.66,2.65,2.76,2.62,2.59,2.44,2.41,2.5,2.56,2.57,2.51,2.54,2.47,2.39,2.32,2.14,2.09,2.09,2.07,2.0,2.04,2.12,2.05,2.08,1.86,1.74,1.55,1.52,1.5,1.55,1.9,1.74,1.69,1.52,1.76,1.76,1.8,1.73,1.94,1.84,1.77,1.78,1.84,1.82,1.92,1.88,1.8,1.83,1.84,1.7,1.51,1.59,1.59,1.46,1.13,0.74,0.94,0.92,0.72,0.62,0.73,0.65,0.6,0.64,0.69,0.64,0.66,0.65,0.91,0.71,0.7,0.64,0.68,0.65,0.64,0.59,0.55,0.57,0.71,0.64,0.74,0.72,0.67,0.7,0.66,0.7,0.79,0.76,0.85,0.88,0.83,0.89,0.83,0.84,0.97,0.9,0.95,0.94,0.93,1.13,1.11,1.1,1.11,1.19,1.2,1.34,1.44,1.56,1.64,1.74,1.67,1.72,1.67,1.59,1.58,1.65,1.6,1.63,1.63,1.58,1.56,1.47,1.45,1.54,1.44,1.37,1.31,1.3,1.24,1.31,1.29,1.26,1.31,1.33,1.35,1.37,1.47,1.48,1.61,1.59,1.66,1.55,1.45,1.58,1.54,1.48,1.35,1.48,1.41,1.5,1.52,1.76,1.78,1.75,1.78,1.93,1.92,1.92,1.97,1.74,2.0,2.14,2.48,2.39,2.72,2.83,2.9,2.89,3.12,2.93,2.78,2.74,2.96,3.15,3.25,3.13,2.88,3.09,2.93,2.77,2.67,2.83,2.84,2.98,3.04,3.2,3.33,3.45,3.69,3.83,3.89,4.0,4.21,4.02,4.17,3.82,3.82,3.68,3.51,3.57,3.48,3.75,3.88,3.55,3.49,3.48,3.52,3.53,3.74,3.82,3.95,3.97,3.7,3.39,3.38,3.48,3.39,3.52,3.57,3.44,3.44,3.46,3.7,3.8,3.69,3.75,3.77,3.74,3.81,4.06,3.83,3.84,3.96,4.05,4.16,4.26,4.25,4.18,4.26,4.33,4.44,4.59,4.78,4.63,4.93,4.84,4.57,4.61,4.44,4.47,4.22,4.23,3.91,3.9,3.88,4.05,3.96,4.15,4.15,4.03,4.17,4.3,4.26,4.19,4.09,4.31,4.22,4.2,4.39,4.5,4.62,4.67,4.5,4.5,4.42,4.46,4.51,4.43,4.2,4.25,4.36,4.28,4.18,4.25,4.2,3.8,3.94,3.89,3.81,3.91,3.72,3.66,3.73,3.75,3.98,4.08,4.08,4.25,4.37,4.3,4.43,4.41,4.18,4.15,4.4,4.52,4.62,4.6,4.77,4.61,4.63,4.58,4.49,4.47,4.42,4.24,4.32,4.31,4.25,4.27,4.01,4.48,4.34,4.29,4.33,4.37,4.43,4.51,4.41,4.51,4.41,4.38,4.29,4.35,4.43,4.44,4.4,4.23,4.27,4.33,4.26,4.23,4.1,4.06,4.14,4.2,4.13,4.05,4.02,4.02,4.11,4.11,4.14,4.06,4.02,4.14,4.19,4.16,4.14,4.19,4.18,4.24,4.24,4.26,4.22,4.04,4.08,3.97,4.15,4.28,4.39,4.44,4.35,4.31,4.26,4.31,4.39,4.38,4.59,4.56,4.45,4.55,4.48,4.46,4.38,4.49,4.56,4.55,4.69,4.75,4.65,4.68,4.74,4.73,4.78,4.96,5.01,5.17,5.28,5.24,5.09,5.0,4.94,4.86,5.15,4.92,4.94,5.01,4.88,4.88],"y_axis_index":0},{"ref":"dgs2","label":"2Y 名义美债 (%)","unit":"%","series_id":"macro.us.dgs2","kind":"indicator","chart_type":"line","y_axis":"left","log_scale":false,"color":"#ea580c","values":[1.28,1.22,1.2,1.22,1.21,1.2,1.22,1.21,1.2,1.21,1.12,1.32,1.36,1.33,1.26,1.27,1.29,1.21,1.2,1.28,1.32,1.29,1.28,1.3,1.28,1.35,1.32,1.34,1.38,1.4,1.35,1.36,1.34,1.36,1.3,1.33,1.35,1.35,1.27,1.39,1.46,1.47,1.54,1.51,1.6,1.59,1.63,1.67,1.73,1.75,1.78,1.8,1.84,1.91,1.89,1.96,1.99,2.06,2.13,2.15,2.05,2.21,2.25,2.25,2.27,2.31,2.28,2.27,2.27,2.37,2.46,2.49,2.51,2.54,2.55,2.48,2.47,2.5,2.55,2.56,2.52,2.53,2.59,2.6,2.67,2.63,2.61,2.61,2.63,2.62,2.71,2.78,2.81,2.81,2.88,2.85,2.92,2.81,2.91,2.94,2.81,2.81,2.8,2.72,2.73,2.63,2.52,2.5,2.55,2.62,2.6,2.52,2.45,2.52,2.48,2.55,2.45,2.43,2.31,2.27,2.35,2.4,2.38,2.28,2.33,2.26,2.2,2.16,1.95,1.85,1.84,1.77,1.75,1.87,1.84,1.8,1.86,1.72,1.63,1.48,1.51,1.5,1.53,1.79,1.69,1.63,1.4,1.63,1.58,1.63,1.56,1.68,1.61,1.61,1.61,1.61,1.61,1.63,1.59,1.53,1.56,1.58,1.49,1.33,1.41,1.42,1.34,0.86,0.49,0.49,0.37,0.25,0.23,0.23,0.2,0.22,0.2,0.16,0.16,0.17,0.16,0.22,0.19,0.19,0.17,0.16,0.16,0.14,0.14,0.11,0.13,0.14,0.16,0.14,0.14,0.13,0.14,0.12,0.13,0.16,0.14,0.18,0.14,0.16,0.17,0.16,0.16,0.16,0.11,0.13,0.13,0.13,0.14,0.13,0.13,0.11,0.09,0.11,0.11,0.14,0.14,0.14,0.16,0.14,0.19,0.16,0.16,0.16,0.16,0.14,0.16,0.17,0.14,0.14,0.16,0.26,0.28,0.24,0.23,0.25,0.22,0.19,0.21,0.23,0.23,0.22,0.21,0.23,0.23,0.29,0.27,0.32,0.41,0.48,0.48,0.39,0.53,0.52,0.5,0.6,0.67,0.66,0.71,0.73,0.87,0.99,1.01,1.15,1.31,1.5,1.47,1.55,1.5,1.75,1.97,2.3,2.44,2.53,2.47,2.72,2.7,2.72,2.61,2.6,2.47,2.66,3.06,3.17,3.04,2.84,3.12,3.13,2.98,2.89,3.24,3.25,3.25,3.37,3.4,3.56,3.85,4.2,4.22,4.3,4.48,4.49,4.41,4.66,4.34,4.51,4.42,4.28,4.33,4.17,4.31,4.41,4.24,4.22,4.14,4.19,4.3,4.5,4.6,4.78,4.86,4.6,3.81,3.76,4.06,3.97,4.08,4.17,4.04,3.92,3.98,4.28,4.54,4.5,4.59,4.7,4.71,4.87,4.94,4.74,4.82,4.87,4.78,4.89,4.92,5.03,4.87,4.98,5.02,5.1,5.03,5.08,5.04,5.07,4.99,4.83,5.04,4.88,4.92,4.56,4.71,4.44,4.31,4.23,4.4,4.14,4.39,4.34,4.36,4.48,4.64,4.67,4.54,4.48,4.72,4.59,4.59,4.73,4.88,4.97,4.96,4.81,4.87,4.83,4.93,4.89,4.87,4.67,4.7,4.71,4.6,4.45,4.49,4.36,3.88,4.05,4.06,3.9,3.91,3.66,3.57,3.55,3.55,3.93,3.95,3.95,4.11,4.21,4.26,4.31,4.37,4.13,4.1,4.25,4.3,4.31,4.28,4.4,4.27,4.27,4.22,4.29,4.26,4.19,3.99,3.99,4.02,3.94,3.89,3.68,3.96,3.81,3.74,3.83,3.88,3.98,4.0,3.89,4.04,3.96,3.9,3.73,3.88,3.9,3.88,3.91,3.69,3.76,3.75,3.68,3.59,3.51,3.56,3.57,3.63,3.58,3.52,3.46,3.48,3.6,3.55,3.62,3.51,3.47,3.56,3.52,3.48,3.46,3.47,3.54,3.59,3.6,3.52,3.5,3.4,3.48,3.38,3.56,3.73,3.88,3.88,3.84,3.81,3.71,3.78,3.88,3.9,4.09,4.13,3.98,4.17,4.09,4.19,4.07,4.14,4.21,4.18,4.33,4.28,4.19,4.17,4.24,4.34,4.37,4.63,4.76,4.81,4.83,4.8,4.74,4.69,4.56,4.51,4.88,4.63,4.69,4.79,4.74,4.74],"y_axis_index":0},{"ref":"dfii10","label":"10Y TIPS 实际利率 (%)","unit":"%","series_id":"macro.us.dfii10","kind":"indicator","chart_type":"line","y_axis":"left","log_scale":false,"color":"#059669","values":[0.74,0.58,0.5,0.46,0.41,0.44,0.41,0.44,0.4,0.41,0.31,0.45,0.57,0.49,0.42,0.43,0.44,0.32,0.4,0.37,0.5,0.49,0.41,0.44,0.36,0.43,0.49,0.45,0.58,0.66,0.57,0.48,0.47,0.47,0.4,0.43,0.42,0.37,0.25,0.35,0.42,0.49,0.5,0.43,0.52,0.54,0.48,0.52,0.49,0.5,0.51,0.5,0.47,0.54,0.44,0.46,0.54,0.58,0.57,0.7,0.78,0.78,0.76,0.74,0.78,0.77,0.75,0.69,0.7,0.69,0.79,0.79,0.79,0.82,0.91,0.84,0.8,0.82,0.81,0.78,0.74,0.7,0.72,0.78,0.84,0.83,0.78,0.79,0.73,0.78,0.84,0.89,0.92,0.91,1.07,1.03,1.09,1.02,1.16,1.15,1.06,1.09,1.04,0.96,1.07,1.02,0.99,0.91,0.88,0.96,0.97,0.82,0.81,0.8,0.74,0.8,0.72,0.65,0.54,0.53,0.6,0.61,0.62,0.54,0.63,0.59,0.58,0.56,0.4,0.35,0.46,0.34,0.31,0.35,0.35,0.25,0.3,0.2,0.08,0.01,-0.02,-0.05,0.01,0.23,0.13,0.16,0.02,0.2,0.16,0.15,0.14,0.23,0.21,0.15,0.17,0.15,0.12,0.15,0.15,0.03,0.07,0.09,0.02,-0.14,-0.07,-0.07,-0.15,-0.28,-0.57,0.04,0.17,-0.22,-0.46,-0.5,-0.36,-0.51,-0.42,-0.43,-0.45,-0.46,-0.5,-0.36,-0.5,-0.6,-0.68,-0.73,-0.76,-0.82,-0.92,-1.0,-1.04,-0.94,-1.0,-1.03,-0.98,-0.98,-0.97,-0.92,-0.94,-0.94,-0.95,-0.9,-0.82,-0.82,-0.83,-0.86,-0.91,-0.92,-0.97,-1.0,-1.03,-1.06,-0.93,-0.99,-0.99,-1.02,-1.02,-1.01,-0.8,-0.71,-0.66,-0.62,-0.57,-0.67,-0.64,-0.64,-0.77,-0.76,-0.76,-0.89,-0.88,-0.8,-0.84,-0.84,-0.85,-0.79,-0.8,-0.89,-0.91,-1.02,-1.05,-1.16,-1.06,-1.08,-1.01,-1.08,-1.01,-1.05,-0.96,-0.87,-0.9,-0.89,-0.97,-0.98,-0.96,-1.09,-1.15,-1.11,-1.07,-1.08,-0.96,-0.97,-0.97,-1.04,-0.72,-0.66,-0.59,-0.66,-0.48,-0.51,-0.49,-0.57,-0.93,-0.94,-0.72,-0.47,-0.41,-0.15,-0.06,-0.08,0.01,0.26,0.24,0.23,0.11,0.22,0.39,0.67,0.57,0.54,0.72,0.57,0.43,0.14,0.37,0.37,0.43,0.47,0.73,0.91,1.07,1.32,1.68,1.62,1.59,1.69,1.51,1.69,1.43,1.57,1.36,1.08,1.31,1.35,1.55,1.58,1.34,1.31,1.25,1.19,1.31,1.41,1.46,1.57,1.45,1.44,1.29,1.16,1.16,1.14,1.22,1.29,1.26,1.23,1.28,1.46,1.57,1.51,1.55,1.55,1.53,1.59,1.79,1.59,1.49,1.58,1.67,1.8,1.94,1.92,1.92,1.93,1.98,2.07,2.24,2.47,2.29,2.46,2.42,2.18,2.29,2.16,2.21,2.0,2.02,1.69,1.71,1.72,1.83,1.69,1.81,1.85,1.82,1.92,1.97,1.96,1.87,1.81,1.99,1.87,1.88,2.02,2.11,2.21,2.24,2.15,2.16,2.1,2.14,2.16,2.13,2.03,2.02,2.08,2.0,1.94,1.93,1.93,1.76,1.84,1.81,1.68,1.76,1.69,1.58,1.58,1.6,1.75,1.75,1.77,1.96,2.04,1.95,2.1,2.07,1.92,1.91,2.07,2.23,2.28,2.26,2.34,2.2,2.2,2.16,2.07,2.04,2.0,1.86,1.99,2.01,1.92,1.9,1.83,2.28,2.11,2.02,2.06,2.08,2.09,2.18,2.07,2.2,2.13,2.05,2.0,2.02,2.06,2.03,1.96,1.9,1.88,1.95,1.85,1.82,1.73,1.7,1.75,1.82,1.8,1.75,1.75,1.73,1.81,1.83,1.86,1.82,1.79,1.88,1.93,1.92,1.91,1.94,1.9,1.91,1.92,1.9,1.88,1.77,1.8,1.72,1.8,1.92,2.01,2.13,1.99,1.95,1.9,1.89,1.91,1.93,2.1,2.16,2.07,2.19,2.17,2.21,2.18,2.26,2.32,2.31,2.43,2.47,2.4,2.41,2.4,2.42,2.43,2.6,2.68,2.83,2.92,2.91,2.74,2.66,2.6,2.63,2.91,2.77,2.79,2.9,2.79,2.79],"y_axis_index":0},{"ref":"t10yie","label":"10Y 盈亏平衡通胀预期 (%)","unit":"%","series_id":"macro.us.t10yie","kind":"indicator","chart_type":"line","y_axis":"left","log_scale":false,"color":"#7c3aed","values":[1.86,1.97,1.95,1.96,1.99,2.04,2.08,2.05,2.01,2.01,2.0,2.04,2.01,2.01,1.98,1.97,1.94,1.92,1.84,1.92,1.86,1.84,1.82,1.81,1.79,1.78,1.67,1.7,1.73,1.73,1.76,1.76,1.83,1.8,1.79,1.76,1.75,1.79,1.81,1.85,1.84,1.84,1.87,1.85,1.87,1.88,1.86,1.88,1.86,1.84,1.86,1.88,1.88,1.94,1.96,2.01,2.01,2.06,2.09,2.14,2.05,2.09,2.12,2.12,2.12,2.08,2.07,2.05,2.07,2.13,2.17,2.17,2.16,2.15,2.15,2.09,2.09,2.11,2.12,2.12,2.11,2.12,2.11,2.11,2.12,2.12,2.09,2.08,2.09,2.08,2.1,2.1,2.15,2.14,2.16,2.12,2.11,2.06,2.06,2.04,2.02,1.96,1.97,1.89,1.82,1.77,1.73,1.76,1.83,1.83,1.79,1.88,1.82,1.86,1.91,1.96,1.9,1.94,1.9,1.88,1.9,1.95,1.95,1.97,1.91,1.88,1.81,1.76,1.74,1.74,1.63,1.73,1.69,1.69,1.77,1.8,1.78,1.66,1.66,1.54,1.54,1.55,1.54,1.67,1.61,1.53,1.5,1.56,1.6,1.65,1.59,1.71,1.63,1.62,1.61,1.69,1.7,1.77,1.73,1.77,1.76,1.75,1.68,1.65,1.66,1.66,1.61,1.41,1.31,0.9,0.75,0.94,1.08,1.23,1.01,1.11,1.06,1.12,1.09,1.12,1.15,1.27,1.21,1.3,1.32,1.41,1.41,1.46,1.51,1.55,1.61,1.65,1.64,1.77,1.7,1.65,1.67,1.58,1.64,1.73,1.71,1.75,1.7,1.65,1.72,1.69,1.75,1.89,1.87,1.95,1.97,1.99,2.06,2.1,2.09,2.13,2.21,2.21,2.14,2.15,2.22,2.26,2.31,2.34,2.36,2.31,2.36,2.34,2.41,2.49,2.51,2.43,2.42,2.4,2.32,2.24,2.34,2.33,2.28,2.33,2.35,2.4,2.37,2.37,2.27,2.39,2.34,2.4,2.33,2.34,2.38,2.5,2.56,2.64,2.51,2.54,2.73,2.65,2.55,2.43,2.44,2.38,2.47,2.56,2.48,2.44,2.34,2.44,2.41,2.43,2.41,2.54,2.67,2.94,2.86,2.95,2.8,2.87,2.89,2.98,2.88,2.86,2.69,2.55,2.63,2.74,2.76,2.58,2.56,2.34,2.37,2.36,2.34,2.53,2.46,2.47,2.55,2.57,2.47,2.42,2.38,2.37,2.15,2.27,2.41,2.52,2.51,2.48,2.39,2.25,2.32,2.43,2.26,2.13,2.2,2.3,2.21,2.18,2.23,2.33,2.22,2.33,2.36,2.38,2.52,2.26,2.1,2.22,2.32,2.25,2.3,2.28,2.18,2.21,2.18,2.24,2.23,2.18,2.2,2.22,2.21,2.22,2.27,2.24,2.35,2.38,2.38,2.36,2.32,2.33,2.26,2.33,2.35,2.37,2.35,2.31,2.34,2.47,2.42,2.39,2.32,2.28,2.26,2.22,2.21,2.22,2.19,2.16,2.22,2.27,2.34,2.3,2.21,2.25,2.33,2.3,2.32,2.28,2.32,2.35,2.32,2.37,2.39,2.41,2.43,2.35,2.34,2.32,2.32,2.35,2.3,2.17,2.23,2.28,2.28,2.24,2.32,2.27,2.04,2.1,2.08,2.13,2.15,2.03,2.08,2.15,2.15,2.23,2.33,2.31,2.29,2.33,2.35,2.33,2.34,2.26,2.24,2.33,2.29,2.34,2.34,2.43,2.41,2.43,2.42,2.42,2.43,2.42,2.38,2.33,2.3,2.33,2.37,2.18,2.2,2.23,2.27,2.27,2.29,2.34,2.33,2.34,2.31,2.28,2.33,2.29,2.33,2.37,2.41,2.44,2.33,2.39,2.38,2.41,2.41,2.37,2.36,2.39,2.38,2.33,2.3,2.27,2.29,2.3,2.28,2.28,2.24,2.23,2.26,2.26,2.24,2.23,2.25,2.28,2.33,2.32,2.36,2.34,2.27,2.28,2.25,2.35,2.36,2.38,2.31,2.36,2.36,2.36,2.42,2.48,2.45,2.49,2.4,2.38,2.36,2.31,2.25,2.2,2.23,2.24,2.24,2.26,2.28,2.25,2.27,2.34,2.31,2.35,2.36,2.33,2.34,2.36,2.33,2.35,2.34,2.34,2.23,2.24,2.15,2.15,2.11,2.09,2.08],"y_axis_index":0},{"ref":"term_spread","label":"10Y-2Y 期限利差 (%)","unit":"%","series_id":null,"kind":"feature","chart_type":"area","y_axis":"right","log_scale":false,"color":"#dc2626","values":[1.32,1.33,1.25,1.2,1.19,1.28,1.27,1.28,1.21,1.21,1.19,1.17,1.22,1.17,1.14,1.13,1.09,1.03,1.04,1.01,1.04,1.04,0.95,0.95,0.87,0.86,0.84,0.81,0.93,0.99,0.98,0.88,0.96,0.91,0.89,0.86,0.82,0.81,0.79,0.81,0.8,0.86,0.83,0.77,0.79,0.83,0.71,0.73,0.62,0.59,0.59,0.58,0.51,0.57,0.51,0.51,0.56,0.58,0.53,0.69,0.78,0.66,0.63,0.61,0.63,0.54,0.54,0.47,0.5,0.45,0.5,0.47,0.44,0.43,0.51,0.45,0.42,0.43,0.38,0.34,0.33,0.29,0.24,0.29,0.29,0.32,0.26,0.26,0.19,0.24,0.23,0.21,0.26,0.24,0.35,0.3,0.28,0.27,0.31,0.25,0.27,0.24,0.21,0.13,0.16,0.16,0.2,0.17,0.16,0.17,0.16,0.18,0.18,0.14,0.17,0.21,0.17,0.16,0.13,0.14,0.15,0.16,0.19,0.23,0.21,0.21,0.19,0.16,0.19,0.24,0.25,0.3,0.25,0.17,0.28,0.25,0.22,0.14,0.11,0.07,0.01,0.0,0.02,0.11,0.05,0.06,0.12,0.13,0.18,0.17,0.17,0.26,0.23,0.16,0.17,0.23,0.21,0.29,0.29,0.27,0.27,0.26,0.21,0.18,0.18,0.17,0.12,0.27,0.25,0.45,0.55,0.47,0.39,0.5,0.45,0.38,0.44,0.53,0.48,0.49,0.49,0.69,0.52,0.51,0.47,0.52,0.49,0.5,0.45,0.44,0.44,0.57,0.48,0.6,0.58,0.54,0.56,0.54,0.57,0.63,0.62,0.67,0.74,0.67,0.72,0.67,0.68,0.81,0.79,0.82,0.81,0.8,0.99,0.98,0.97,1.0,1.1,1.09,1.23,1.3,1.42,1.5,1.58,1.53,1.53,1.51,1.43,1.42,1.49,1.46,1.47,1.46,1.44,1.42,1.31,1.19,1.26,1.2,1.14,1.06,1.08,1.05,1.1,1.06,1.03,1.09,1.12,1.12,1.14,1.18,1.21,1.29,1.18,1.18,1.07,1.06,1.05,1.02,0.98,0.75,0.81,0.75,0.79,0.79,0.89,0.79,0.74,0.63,0.62,0.42,0.45,0.42,0.24,0.25,0.17,0.18,-0.05,0.19,0.36,0.18,0.19,0.4,0.32,0.18,0.27,0.3,0.09,0.08,0.09,0.04,-0.03,-0.2,-0.21,-0.22,-0.41,-0.41,-0.27,-0.33,-0.2,-0.23,-0.4,-0.51,-0.39,-0.41,-0.48,-0.28,-0.39,-0.49,-0.52,-0.69,-0.74,-0.77,-0.76,-0.69,-0.56,-0.53,-0.69,-0.73,-0.66,-0.67,-0.77,-0.76,-0.78,-0.83,-0.89,-0.9,-0.42,-0.38,-0.58,-0.58,-0.56,-0.6,-0.6,-0.48,-0.52,-0.58,-0.74,-0.81,-0.84,-0.93,-0.97,-1.06,-0.88,-0.91,-0.98,-0.91,-0.73,-0.73,-0.66,-0.78,-0.69,-0.72,-0.69,-0.66,-0.44,-0.3,-0.41,-0.14,-0.15,-0.26,-0.43,-0.44,-0.45,-0.34,-0.48,-0.53,-0.41,-0.35,-0.35,-0.18,-0.24,-0.19,-0.33,-0.31,-0.34,-0.41,-0.35,-0.39,-0.41,-0.37,-0.39,-0.34,-0.38,-0.35,-0.29,-0.31,-0.37,-0.41,-0.47,-0.38,-0.44,-0.47,-0.45,-0.35,-0.32,-0.27,-0.24,-0.16,-0.08,-0.11,-0.17,-0.09,0.0,0.06,0.09,0.18,0.2,0.05,0.13,0.13,0.14,0.16,0.04,0.12,0.04,0.05,0.05,0.15,0.22,0.31,0.32,0.37,0.34,0.36,0.36,0.2,0.21,0.23,0.25,0.33,0.29,0.31,0.38,0.33,0.52,0.53,0.55,0.5,0.49,0.45,0.51,0.52,0.47,0.45,0.48,0.56,0.47,0.53,0.56,0.49,0.54,0.51,0.58,0.58,0.64,0.59,0.5,0.57,0.57,0.55,0.53,0.56,0.54,0.51,0.56,0.52,0.55,0.55,0.58,0.67,0.68,0.68,0.72,0.64,0.65,0.64,0.74,0.72,0.64,0.6,0.59,0.59,0.55,0.51,0.56,0.51,0.5,0.55,0.53,0.51,0.48,0.5,0.43,0.47,0.38,0.39,0.27,0.31,0.35,0.35,0.37,0.36,0.47,0.46,0.51,0.5,0.39,0.41,0.33,0.25,0.36,0.45,0.44,0.35,0.31,0.38,0.35,0.27,0.29,0.25,0.22,0.14,0.14],"y_axis_index":1}]},{"pane_id":"pane_4","title":"跨资产真实价格与去美元化检验","scale_mode":"raw","reference_lines":[],"y_axes":[{"index":0,"side":"left","unit":"index","scale":"linear"},{"index":1,"side":"right","unit":"USD/oz","scale":"linear"},{"index":2,"side":"independent","unit":"index","scale":"linear"},{"index":3,"side":"independent","unit":"USD/lb","scale":"linear"},{"index":4,"side":"independent","unit":"index","scale":"linear"}],"series":[{"ref":"dxy","label":"美元指数 DXY","unit":"index","series_id":"market.fx.dxy","kind":"indicator","chart_type":"line","y_axis":"left","log_scale":false,"color":"#2563eb","values":[102.949997,103.010002,102.389999,102.220001,101.18,100.739998,100.529999,99.870003,100.800003,100.949997,101.089996,101.540001,101.25,100.300003,99.629997,100.349998,101.18,100.559998,99.980003,99.050003,98.650002,99.25,97.150002,97.400002,96.720001,97.269997,97.160004,97.300003,95.660004,96.010002,95.110001,93.940002,93.260002,93.540001,93.07,93.43,92.739998,92.809998,91.330002,91.870003,92.169998,93.080002,93.800003,93.089996,93.699997,94.919998,94.940002,94.389999,93.660004,92.760002,92.900002,93.900002,93.93,93.349998,92.120003,91.949997,90.970001,90.57,89.07,89.199997,90.440002,89.099998,89.879997,89.940002,90.089996,90.230003,89.440002,90.150002,90.110001,89.800003,90.32,91.540001,92.57,92.540001,93.639999,94.190002,94.190002,93.550003,94.790001,94.519997,94.629997,94.040001,94.75,94.459999,94.68,95.139999,96.360001,96.099998,95.150002,95.139999,95.370003,94.980003,94.220001,95.190002,95.620003,95.220001,95.709999,96.360001,96.540001,96.910004,96.470001,96.919998,97.269997,96.510002,97.440002,96.959999,96.389999,96.190002,95.669998,96.339996,95.790001,95.580002,96.639999,96.919998,96.510002,96.529999,97.370003,96.599998,96.650002,97.279999,97.400002,96.970001,97.470001,98.010002,97.519997,97.330002,98.0,97.610001,97.75,96.610001,97.57,96.220001,96.129997,97.25,96.809998,97.150002,98.010002,98.099998,97.489998,98.139999,97.639999,98.919998,98.389999,98.260002,98.510002,99.110001,98.809998,98.300003,97.279999,97.830002,97.239998,98.349998,98.0,98.269997,98.269997,97.699997,97.169998,97.709999,96.919998,96.839996,97.360001,97.610001,97.849998,97.389999,98.68,99.120003,99.260002,98.129997,95.949997,98.75,102.82,98.370003,100.580002,99.519997,99.779999,100.379997,98.800003,99.730003,100.400002,99.860001,98.339996,96.940002,97.32,97.620003,97.5,97.32,96.650002,95.940002,94.440002,93.489998,93.440002,93.099998,93.25,92.370003,92.720001,93.330002,92.93,94.580002,93.839996,93.059998,93.68,92.769997,94.040001,92.230003,92.760002,92.389999,91.790001,90.699997,90.980003,90.019997,90.330002,89.940002,90.099998,90.779999,90.239998,90.580002,91.040001,90.480003,90.360001,90.93,91.980003,91.68,91.919998,92.769997,92.93,92.160004,91.559998,90.860001,91.279999,90.230003,90.32,90.019997,90.029999,90.139999,90.559998,92.230003,91.809998,92.230003,92.129997,92.690002,92.910004,92.169998,92.800003,92.519997,93.5,92.690002,92.040001,92.580002,93.199997,93.330002,94.040001,94.07,93.940002,93.610001,94.120003,94.32,95.129997,96.07,96.089996,96.120003,96.050003,96.57,96.019997,95.669998,95.739998,95.169998,95.639999,97.269997,95.480003,96.080002,96.040001,96.620003,98.650002,99.120003,98.230003,98.809998,98.629997,99.800003,100.32,101.220001,102.959999,103.660004,104.559998,103.150002,101.669998,102.139999,104.150002,104.699997,104.190002,105.139999,107.010002,108.059998,106.730003,105.900002,106.620003,105.629997,108.169998,108.800003,109.529999,109.0,109.760002,113.190002,112.120003,112.800003,113.309998,112.010002,110.669998,110.879997,106.290001,106.93,105.959999,104.550003,104.809998,104.699997,104.309998,103.519997,103.879997,102.199997,102.010002,101.93,102.919998,103.629997,103.860001,105.209999,104.519997,104.580002,103.709999,103.120003,102.510002,101.82,101.550003,101.82,101.669998,101.209999,102.68,103.199997,104.209999,104.019997,103.559998,102.300003,102.900002,102.910004,102.269997,99.910004,101.07,101.620003,102.019997,102.839996,103.379997,104.080002,104.239998,105.089996,105.32,105.580002,106.169998,106.040001,106.650002,106.160004,106.559998,105.019997,105.860001,103.82,103.400002,103.269997,104.010002,102.550003,101.699997,101.330002,102.410004,102.400002,103.290001,103.470001,103.919998,104.080002,104.279999,103.940002,103.860001,102.739998,103.43,104.43,104.550003,104.300003,106.040001,106.150002,105.940002,105.029999,105.309998,104.449997,104.720001,104.669998,104.889999,105.550003,105.800003,105.870003,104.879997,104.089996,104.400002,104.32,103.209999,103.139999,102.459999,100.720001,101.699997,101.18,101.110001,100.720001,100.419998,102.519997,102.889999,103.489998,104.260002,104.279999,105.0,106.690002,107.489998,105.739998,105.970001,107.0,107.620003,108.0,108.949997,109.650002,109.349998,107.440002,108.370003,108.040001,106.57,106.610001,107.610001,103.839996,103.720001,104.089996,104.040001,103.019997,99.779999,99.379997,99.470001,100.0,100.339996,101.089996,99.110001,99.330002,99.190002,98.18,98.709999,97.400002,97.18,97.849998,98.480003,97.650002,98.690002,98.18,97.849998,97.720001,97.769997,97.769997,97.550003,97.639999,98.150002,97.720001,98.980003,98.43,98.949997,99.800003,99.599998,99.269997,100.18,99.459999,98.989998,98.400002,98.599998,98.019997,98.419998,99.129997,99.389999,97.599998,96.989998,97.629997,96.879997,97.800003,97.610001,98.989998,100.360001,99.650002,100.150002,100.029999,98.650002,98.099998,98.510002,98.209999,97.839996,99.269997,99.32,98.910004,100.07,99.75,100.849998,101.360001,100.860001,100.970001,100.75,101.470001,99.800003,99.599998,99.669998,98.800003,99.699997,99.160004,99.120003,100.220001,100.970001,101.93,102.209999,101.839996,101.809998,101.879997,102.300003,103.410004,103.809998,104.010002,104.900002,105.510002,105.929001],"y_axis_index":0},{"ref":"gold","label":"COMEX 黄金 (USD/oz)","unit":"USD/oz","series_id":"market.commodity.gold_futures","kind":"indicator","chart_type":"line","y_axis":"right","log_scale":false,"color":"#ea580c","values":[1135.300049,1131.900024,1150.0,1171.900024,1195.300049,1204.300049,1188.099976,1218.5,1234.400024,1237.599976,1256.900024,1225.5,1200.699951,1229.800049,1248.199951,1247.300049,1254.300049,1285.900024,1287.400024,1266.099976,1224.800049,1226.199951,1252.699951,1267.599976,1276.800049,1268.5,1254.0,1256.199951,1240.699951,1208.599976,1226.599976,1254.300049,1268.400024,1258.300049,1287.699951,1285.699951,1292.5,1324.5,1346.0,1320.400024,1293.300049,1281.5,1271.599976,1301.5,1277.400024,1268.5,1266.5,1272.400024,1295.800049,1286.699951,1278.800049,1245.199951,1254.300049,1275.400024,1306.300049,1320.300049,1333.400024,1331.900024,1351.599976,1333.699951,1313.099976,1353.199951,1328.199951,1321.099976,1322.400024,1311.300049,1349.300049,1322.800049,1331.900024,1344.800049,1336.699951,1320.300049,1312.699951,1319.0,1290.199951,1303.300049,1294.800049,1298.099976,1274.599976,1267.400024,1251.300049,1254.300049,1239.599976,1229.5,1222.599976,1214.199951,1211.099976,1176.5,1206.300049,1200.300049,1193.599976,1195.0,1196.199951,1191.5,1201.199951,1218.099976,1225.300049,1232.5,1230.900024,1206.400024,1220.800049,1221.0,1220.199951,1246.800049,1237.0,1253.800049,1279.900024,1282.699951,1287.099976,1281.300049,1297.400024,1316.900024,1313.699951,1318.099976,1329.199951,1296.400024,1297.0,1301.800049,1311.599976,1293.0,1290.400024,1290.599976,1271.900024,1284.900024,1279.199951,1285.699951,1274.5,1283.0,1305.800049,1341.199951,1340.099976,1396.199951,1409.699951,1396.699951,1409.900024,1425.099976,1418.5,1445.599976,1496.599976,1512.5,1526.599976,1519.099976,1506.199951,1490.900024,1507.300049,1499.099976,1506.199951,1482.699951,1488.199951,1499.5,1508.0,1461.300049,1467.300049,1463.099976,1465.599976,1459.099976,1475.599976,1474.699951,1513.800049,1549.199951,1557.5,1558.800049,1571.099976,1582.900024,1568.599976,1582.699951,1644.599976,1564.099976,1670.800049,1515.699951,1484.0,1623.900024,1633.699951,1736.199951,1689.199951,1723.5,1694.5,1709.900024,1753.400024,1734.599976,1751.699951,1683.0,1737.300049,1753.0,1780.300049,1790.0,1801.900024,1810.0,1897.5,1962.800049,2028.0,1949.800049,1947.0,1974.900024,1934.300049,1947.900024,1962.099976,1866.300049,1907.599976,1926.199951,1906.400024,1905.199951,1879.900024,1951.699951,1886.199951,1872.400024,1781.900024,1840.0,1843.599976,1888.900024,1883.199951,1895.099976,1835.400024,1829.900024,1856.199951,1847.300049,1813.0,1823.199951,1777.400024,1728.800049,1698.5,1719.800049,1741.699951,1732.300049,1728.400024,1744.800049,1780.199951,1777.800049,1767.699951,1831.300049,1838.099976,1876.699951,1902.5,1892.0,1879.599976,1769.0,1777.800049,1783.300049,1810.599976,1815.0,1801.800049,1812.599976,1763.099976,1778.199951,1784.0,1819.5,1833.699951,1792.099976,1751.400024,1751.699951,1758.400024,1757.400024,1768.300049,1796.300049,1783.900024,1816.800049,1868.5,1851.599976,1785.5,1783.900024,1784.800049,1804.900024,1811.699951,1828.599976,1797.400024,1816.5,1831.800049,1784.900024,1807.800049,1842.099976,1899.800049,1887.599976,1966.599976,1985.0,1929.300049,1954.199951,1923.699951,1945.599976,1974.900024,1934.300049,1911.699951,1882.800049,1808.199951,1842.099976,1851.300049,1850.199951,1875.5,1840.599976,1830.300049,1801.5,1742.300049,1703.599976,1727.400024,1762.900024,1791.199951,1815.5,1762.900024,1749.800049,1722.599976,1728.599976,1683.5,1655.599976,1672.0,1709.300049,1648.900024,1656.300049,1644.800049,1676.599976,1769.400024,1754.400024,1754.0,1809.599976,1810.699951,1800.199951,1804.199951,1826.199951,1869.699951,1921.699951,1928.199951,1929.400024,1876.599976,1874.5,1850.199951,1817.099976,1854.599976,1867.199951,1973.5,1983.800049,1969.0,2026.400024,2015.800049,1990.5,1999.099976,2024.800049,2019.800049,1981.599976,1944.300049,1969.599976,1977.199951,1971.199951,1929.599976,1929.400024,1932.5,1964.400024,1966.599976,1960.400024,1976.099976,1946.599976,1916.5,1939.900024,1967.099976,1942.699951,1946.199951,1945.599976,1866.099976,1845.199951,1941.5,1994.400024,1998.5,1999.199951,1937.699951,1984.699951,2003.0,2089.699951,2014.5,2035.699951,2069.100098,2071.800049,2049.800049,2051.600098,2029.300049,2017.300049,2053.699951,2038.699951,2024.099976,2049.399902,2095.699951,2185.5,2161.5,2160.0,2217.399902,2345.399902,2374.100098,2413.800049,2347.199951,2308.600098,2375.0,2417.399902,2334.5,2322.899902,2325.0,2349.100098,2331.199951,2339.600098,2397.699951,2420.699951,2399.100098,2381.0,2469.800049,2473.399902,2537.800049,2546.300049,2527.600098,2524.600098,2610.699951,2646.199951,2668.100098,2667.800049,2676.300049,2730.0,2754.600098,2749.199951,2694.800049,2570.100098,2712.199951,2657.0,2659.600098,2675.800049,2645.100098,2631.899902,2654.699951,2715.0,2748.699951,2778.899902,2812.5,2887.600098,2900.699951,2953.199951,2848.5,2914.100098,3001.100098,3021.399902,3086.5,3035.399902,3244.600098,3328.399902,3298.399902,3243.300049,3344.0,3187.199951,3365.800049,3288.899902,3346.600098,3452.800049,3385.699951,3287.600098,3346.5,3364.0,3358.300049,3335.600098,3399.800049,3491.300049,3382.600098,3418.5,3516.100098,3653.300049,3686.399902,3705.800049,3809.0,3908.899902,4000.399902,4213.299805,4137.799805,3996.5,4009.800049,4094.199951,4079.5,4254.899902,4243.0,4328.299805,4387.299805,4552.700195,4329.600098,4500.899902,4595.399902,4979.700195,4745.100098,4979.799805,5046.299805,5080.899902,5247.899902,5158.700195,5061.700195,4574.899902,4492.5,4679.700195,4787.399902,4879.600098,4740.899902,4644.5,4730.700195,4561.899902,4523.200195,4593.0,4365.299805,4238.799805,4245.899902,4096.299805,4125.700195,4113.700195,4018.800049,4070.800049,4107.0,4399.700195,4437.299805,4680.600098,4529.899902,4476.600098,4408.899902,4424.899902,4321.200195,4162.299805,4216.299805,4181.100098,4007.899902,3898.899902,4074.899902,3886.300049,3515.399902,3639.600098,3783.300049,3743.699951,3692.600098],"y_axis_index":1},{"ref":"sp500","label":"标普 500 指数","unit":"index","series_id":"market.us.sp500","kind":"indicator","chart_type":"line","y_axis":"independent","log_scale":false,"color":"#059669","values":[2258.070068,2263.790039,2238.830078,2276.97998,2274.639893,2271.310059,2294.689941,2297.419922,2316.100098,2351.159912,2367.340088,2383.120117,2372.600098,2378.25,2343.97998,2362.719971,2355.540039,2328.949951,2348.689941,2384.199951,2399.290039,2390.899902,2381.72998,2415.820068,2439.070068,2431.77002,2433.149902,2438.300049,2423.409912,2425.179932,2459.27002,2472.540039,2472.100098,2476.830078,2441.320068,2425.550049,2443.050049,2476.550049,2461.429932,2500.22998,2502.219971,2519.360107,2549.330078,2553.169922,2575.209961,2581.070068,2587.840088,2582.300049,2578.850098,2602.419922,2642.219971,2651.5,2675.810059,2683.340088,2673.610107,2743.149902,2786.23999,2810.300049,2872.870117,2762.129883,2619.550049,2732.219971,2747.300049,2691.25,2786.570068,2752.01001,2588.26001,2640.870117,2604.469971,2656.300049,2670.139893,2669.909912,2663.419922,2727.719971,2712.969971,2721.330078,2734.620117,2779.030029,2779.659912,2754.879883,2718.370117,2759.820068,2801.310059,2801.830078,2818.820068,2840.350098,2833.280029,2850.129883,2874.689941,2901.52002,2871.679932,2904.97998,2929.669922,2913.97998,2885.570068,2767.129883,2767.780029,2658.689941,2723.060059,2781.01001,2736.27002,2632.560059,2760.169922,2633.080078,2599.949951,2416.620117,2485.73999,2531.939941,2596.26001,2670.709961,2664.76001,2706.530029,2707.879883,2775.600098,2792.669922,2803.689941,2743.070068,2822.47998,2800.709961,2834.399902,2892.73999,2907.409912,2905.030029,2939.879883,2945.639893,2881.399902,2859.530029,2826.060059,2752.060059,2873.340088,2886.97998,2950.459961,2941.76001,2990.409912,3013.77002,2976.610107,3025.860107,2932.050049,2918.649902,2888.679932,2847.110107,2926.459961,2978.709961,3007.389893,2992.070068,2961.790039,2952.01001,2970.27002,2986.199951,3022.550049,3066.909912,3093.080078,3120.459961,3110.290039,3140.97998,3145.909912,3168.800049,3221.219971,3240.02002,3234.850098,3265.350098,3329.620117,3295.469971,3225.52002,3327.709961,3380.159912,3337.75,2954.219971,2972.370117,2711.02002,2304.919922,2541.469971,2488.649902,2789.820068,2874.560059,2836.73999,2830.709961,2929.800049,2863.699951,2955.449951,3044.310059,3193.929932,3041.310059,3097.73999,3009.050049,3130.01001,3185.040039,3224.72998,3215.629883,3271.120117,3351.280029,3372.850098,3397.159912,3508.01001,3426.959961,3340.969971,3319.469971,3298.459961,3348.419922,3477.139893,3483.810059,3465.389893,3269.959961,3509.439941,3585.149902,3557.540039,3638.350098,3699.120117,3663.459961,3709.409912,3703.060059,3756.070068,3824.679932,3768.25,3841.469971,3714.23999,3886.830078,3934.830078,3906.709961,3811.149902,3841.939941,3943.340088,3913.100098,3974.540039,4019.870117,4128.799805,4185.470215,4180.169922,4181.169922,4232.600098,4173.850098,4155.859863,4204.109863,4229.890137,4247.439941,4166.450195,4280.700195,4352.339844,4369.549805,4327.160156,4411.790039,4395.259766,4436.52002,4468.0,4441.669922,4509.370117,4535.430176,4458.580078,4432.990234,4455.47998,4357.040039,4391.339844,4471.370117,4544.899902,4605.379883,4697.529785,4682.850098,4697.959961,4594.620117,4538.430176,4712.02002,4620.640137,4725.790039,4766.180176,4677.029785,4662.850098,4397.939941,4431.850098,4500.529785,4418.640137,4348.870117,4384.649902,4328.870117,4204.310059,4463.120117,4543.060059,4545.859863,4488.279785,4392.589844,4271.779785,4131.930176,4123.339844,4023.889893,3901.360107,4158.240234,4108.540039,3900.860107,3674.840088,3911.73999,3825.330078,3899.379883,3863.159912,3961.629883,4130.290039,4145.189941,4280.149902,4228.47998,4057.659912,3924.26001,4067.360107,3873.330078,3693.22998,3585.620117,3639.659912,3583.070068,3752.75,3901.060059,3770.550049,3992.929932,3965.340088,4026.120117,4071.699951,3934.379883,3852.360107,3844.820068,3839.5,3895.080078,3999.090088,3972.610107,4070.560059,4136.47998,4090.459961,4079.090088,3970.040039,4045.639893,3861.590088,3916.639893,3970.98999,4109.310059,4105.02002,4137.640137,4133.52002,4169.47998,4136.25,4124.080078,4191.97998,4205.450195,4282.370117,4298.859863,4409.589844,4348.330078,4450.379883,4398.950195,4505.419922,4536.339844,4582.22998,4478.029785,4464.049805,4369.709961,4405.709961,4515.77002,4457.490234,4450.319824,4320.060059,4288.049805,4308.5,4327.779785,4224.160156,4117.370117,4358.339844,4415.240234,4514.02002,4559.339844,4594.629883,4604.370117,4719.189941,4754.629883,4769.830078,4697.240234,4783.830078,4839.810059,4890.970215,4958.609863,5026.609863,5005.569824,5088.799805,5137.080078,5123.689941,5117.089844,5234.180176,5254.350098,5204.339844,5123.410156,4967.22998,5099.959961,5127.790039,5222.680176,5303.27002,5304.720215,5277.509766,5346.990234,5431.600098,5464.620117,5460.47998,5567.189941,5615.350098,5505.0,5459.100098,5346.560059,5344.160156,5554.25,5634.609863,5648.399902,5408.419922,5626.02002,5702.549805,5738.169922,5751.069824,5815.029785,5864.669922,5808.120117,5728.799805,5995.540039,5870.620117,5969.339844,6032.379883,6090.27002,6051.089844,5930.850098,5970.839844,5942.470215,5827.040039,5996.660156,6101.240234,6040.529785,6025.990234,6114.629883,6013.129883,5954.5,5770.200195,5638.939941,5667.560059,5580.939941,5074.080078,5363.359863,5282.700195,5525.209961,5686.669922,5659.910156,5958.379883,5802.819824,5911.689941,6000.359863,5976.970215,5967.839844,6173.069824,6279.350098,6259.75,6296.790039,6388.640137,6238.009766,6389.450195,6449.799805,6466.910156,6460.259766,6481.5,6584.290039,6664.359863,6643.700195,6715.790039,6552.509766,6664.009766,6791.689941,6840.200195,6728.799805,6734.109863,6602.990234,6849.089844,6870.399902,6827.410156,6834.5,6929.939941,6858.470215,6966.279785,6940.009766,6915.609863,6939.029785,6932.299805,6836.169922,6909.509766,6878.879883,6740.02002,6632.189941,6506.47998,6368.850098,6582.689941,6816.890137,7126.060059,7165.080078,7230.120117,7398.930176,7408.5,7473.470215,7580.060059,7383.740234,7431.459961,7500.580078,7354.02002,7483.240234,7575.390137,7457.689941,7411.97998,7489.720215,7757.640137,7785.759766,7674.370117,7711.759766,7718.600098,7656.97998,7650.5,7743.410156,7722.720215,7811.540039,7659.439941,7623.680176,7580.069824,7376.859863,7561.669922,6910.390137,7297.490234,7297.069824,7066.169922,6984.580078],"y_axis_index":2},{"ref":"copper","label":"COMEX 铜 (USD/lb)","unit":"USD/lb","series_id":"market.commodity.copper_comex","kind":"indicator","chart_type":"line","y_axis":"independent","log_scale":false,"color":"#7c3aed","values":[2.561,2.4725,2.4975,2.538,2.6805,2.617,2.68,2.6095,2.762,2.7055,2.68,2.687,2.5865,2.6795,2.6235,2.6465,2.645,2.5695,2.5365,2.5965,2.5195,2.518,2.574,2.5595,2.5715,2.646,2.5625,2.623,2.699,2.6375,2.684,2.715,2.8705,2.885,2.914,2.9405,3.033,3.098,3.0215,2.928,2.9245,2.9375,3.0145,3.1185,3.1515,3.0935,3.1105,3.0695,3.0625,3.166,3.0655,2.955,3.11,3.2145,3.2795,3.207,3.2,3.167,3.1825,3.1765,3.0245,3.243,3.2085,3.101,3.116,3.093,2.9845,3.019,3.054,3.0675,3.1315,3.046,3.0655,3.095,3.051,3.067,3.0915,3.293,3.141,3.0325,2.951,2.813,2.77,2.746,2.7875,2.7535,2.7325,2.6245,2.699,2.649,2.6035,2.6275,2.8365,2.787,2.751,2.793,2.768,2.744,2.803,2.6865,2.804,2.7705,2.7775,2.7575,2.7605,2.6785,2.679,2.6515,2.6695,2.741,2.738,2.775,2.81,2.8025,2.961,2.9335,2.894,2.9035,2.836,2.936,2.8925,2.946,2.9275,2.97,2.825,2.785,2.748,2.7065,2.646,2.6305,2.6345,2.706,2.7055,2.6585,2.6915,2.7445,2.6765,2.565,2.584,2.59,2.526,2.533,2.6155,2.681,2.59,2.583,2.5555,2.6185,2.625,2.6665,2.651,2.678,2.635,2.6475,2.642,2.711,2.7805,2.811,2.8365,2.7985,2.8185,2.8495,2.6855,2.52,2.559,2.6055,2.618,2.546,2.573,2.474,2.1905,2.197,2.21,2.2775,2.3535,2.348,2.3185,2.4085,2.3335,2.409,2.4265,2.557,2.6015,2.615,2.672,2.7335,2.887,2.8875,2.882,2.859,2.7905,2.856,2.9135,2.995,3.0465,3.034,3.1135,2.973,2.9785,3.0795,3.065,3.1255,3.0435,3.149,3.1755,3.2935,3.3995,3.514,3.524,3.6285,3.56,3.514,3.6735,3.603,3.6355,3.5735,3.639,3.802,4.09,4.0945,4.087,4.1455,4.1235,4.0785,4.0035,4.0505,4.18,4.343,4.479,4.766,4.664,4.496,4.6825,4.5375,4.5415,4.1625,4.299,4.282,4.3525,4.3325,4.4065,4.4805,4.3455,4.387,4.1345,4.3165,4.3255,4.448,4.2455,4.2875,4.1935,4.283,4.734,4.526,4.3755,4.349,4.4555,4.4085,4.2815,4.2665,4.283,4.291,4.387,4.455,4.403,4.4115,4.5125,4.303,4.4835,4.505,4.5195,4.472,4.929,4.616,4.7305,4.686,4.6825,4.72,4.717,4.5825,4.395,4.2615,4.1805,4.281,4.304,4.4775,4.301,4.0175,3.76,3.619,3.532,3.2345,3.3485,3.584,3.553,3.676,3.6835,3.7115,3.4215,3.581,3.561,3.3715,3.442,3.4125,3.4505,3.523,3.466,3.7145,3.951,3.632,3.6265,3.848,3.876,3.7615,3.803,3.8055,3.9085,4.2075,4.2485,4.224,4.063,4.0275,4.114,3.955,4.078,4.0455,3.9135,4.1015,4.1045,4.026,4.1075,3.98,3.87,3.8715,3.7165,3.7225,3.6735,3.7225,3.789,3.8845,3.806,3.741,3.767,3.922,3.803,3.917,3.845,3.7145,3.699,3.76,3.8125,3.6805,3.7635,3.6655,3.726,3.6245,3.58,3.542,3.634,3.6745,3.5835,3.7375,3.7965,3.909,3.82,3.885,3.8955,3.8805,3.7945,3.74,3.787,3.8505,3.8215,3.686,3.838,3.882,3.855,3.885,4.1125,3.996,4.0035,4.2395,4.2575,4.502,4.569,4.5735,4.6935,5.057,4.7785,4.61,4.4945,4.551,4.494,4.3905,4.6585,4.5985,4.219,4.1045,4.084,3.98,4.1275,4.1945,4.145,4.0145,4.175,4.2815,4.541,4.5225,4.4515,4.346,4.3395,4.3475,4.2865,4.051,4.074,4.0805,4.1385,4.149,4.041,4.0625,4.0395,4.2745,4.3375,4.29,4.262,4.5815,4.6565,4.56,4.5145,4.683,4.8695,5.0875,5.1125,4.3845,4.5075,4.7315,4.8355,4.6275,4.611,4.5555,4.8065,4.6525,4.83,4.803,4.826,5.0685,5.0185,5.562,5.578,5.7635,4.4125,4.4555,4.478,4.4475,4.5185,4.4825,4.5885,4.569,4.7155,5.058,4.8485,4.9315,5.0935,5.0655,4.938,5.0495,5.0085,5.1855,5.382,5.2835,5.4395,5.7665,5.64,5.8555,5.7885,5.911,5.897,5.8635,5.7925,5.831,6.0045,5.757,5.7145,5.3425,5.467,5.563,5.8705,6.1035,6.0235,5.932,6.249,6.2515,6.342,6.3595,6.2635,6.4305,6.3745,6.1415,6.1145,6.2335,6.22,6.32,6.436,6.5705,6.5995,6.5795,6.562,6.597,6.4695,6.615,6.6955,6.492,6.6425,6.531,6.476,6.4585,6.218,6.0795,5.477,5.517,5.578,5.389,5.3155],"y_axis_index":3},{"ref":"csi300","label":"沪深 300 指数","unit":"index","series_id":"market.cn.csi300","kind":"indicator","chart_type":"line","y_axis":"independent","log_scale":false,"color":"#dc2626","values":[3346.031,3307.599,3310.081,3347.667,3319.912,3354.889,3387.961,3364.492,3413.487,3421.442,3473.852,3427.863,3427.892,3445.805,3489.6,3456.046,3517.463,3486.505,3466.787,3439.753,3382.55,3385.379,3403.849,3480.435,3486.507,3576.17,3518.761,3622.883,3666.798,3655.929,3703.094,3728.598,3721.891,3707.58,3647.35,3724.675,3795.754,3830.538,3825.99,3831.297,3837.73,3836.501,3836.501,3921.002,3926.852,4021.968,3992.698,4111.911,4120.851,4104.203,3998.137,4003.379,3980.856,4054.598,4030.855,4138.751,4225.001,4285.395,4381.3,4271.233,3840.653,3966.961,4071.089,4016.461,4108.865,4056.423,3904.936,3898.498,3854.863,3871.144,3760.854,3756.877,3774.598,3872.838,3903.064,3816.498,3770.589,3779.616,3753.434,3608.905,3510.985,3365.123,3492.69,3492.894,3521.227,3315.284,3405.019,3229.62,3325.335,3334.504,3277.644,3242.09,3410.486,3438.865,3438.865,3170.726,3134.946,3173.635,3290.246,3167.444,3257.674,3143.475,3172.69,3181.565,3165.911,3029.395,3010.654,3035.874,3094.778,3168.174,3184.47,3247.397,3247.397,3338.705,3520.118,3749.714,3657.579,3745.005,3833.801,3872.341,4062.231,3988.617,4120.608,3889.275,3913.211,3730.451,3648.761,3593.914,3629.789,3564.678,3654.88,3833.938,3825.587,3893.203,3808.731,3807.955,3858.569,3747.438,3633.53,3710.539,3820.864,3799.586,3948.508,3972.38,3935.651,3852.653,3814.528,3911.725,3869.378,3896.792,3952.387,3973.011,3877.089,3849.995,3828.671,3902.385,3968.221,4017.253,4022.028,4144.965,4163.185,4154.853,4003.901,4003.901,3899.869,3987.734,4149.49,3940.049,4138.507,3895.313,3653.224,3710.061,3713.218,3769.178,3839.487,3796.972,3912.577,3963.622,3912.816,3824.064,3867.023,4001.251,4003.083,4098.71,4138.99,4419.596,4753.133,4544.701,4505.591,4695.046,4707.926,4704.629,4718.843,4844.265,4770.219,4627.283,4737.089,4570.022,4587.395,4681.141,4791.676,4718.488,4695.334,4885.718,4856.851,4943.288,4980.765,5065.916,4889.629,4999.968,5042.014,5211.289,5495.431,5458.081,5569.776,5351.965,5483.414,5807.719,5778.842,5336.761,5262.796,5146.379,5007.091,5037.99,5161.557,5035.337,4966.181,5135.453,5123.489,4996.053,5110.59,5134.148,5321.089,5282.277,5224.703,5102.466,5239.968,5081.117,5069.436,5094.773,5089.228,4811.17,4921.565,4945.983,4769.268,4827.043,4843.062,5013.522,4855.94,4849.428,4866.383,4929.941,4932.108,4959.725,4908.77,4842.346,4888.375,4890.058,4860.127,4901.018,5055.117,4954.76,4921.345,4940.373,4822.369,4726.732,4779.314,4563.772,4563.772,4601.395,4651.236,4573.425,4496.43,4306.522,4265.902,4174.574,4276.158,4230.767,4188.747,4013.25,4016.241,3908.815,3988.6,4077.6,4001.299,4089.568,4238.994,4309.044,4394.772,4466.718,4428.781,4248.527,4238.234,4170.102,4156.911,4191.152,4151.074,4107.546,4023.613,4093.787,3932.683,3856.021,3804.885,3804.885,3842.47,3742.893,3541.33,3767.175,3788.439,3801.569,3775.776,3870.948,3998.244,3954.227,3828.219,3871.634,3980.889,4074.377,4181.527,4181.527,4141.632,4106.31,4034.507,4061.046,4130.551,3967.135,3958.819,4027.046,4050.926,4123.28,4091.999,4032.567,4029.086,4016.877,3937.762,3944.54,3850.951,3861.834,3836.703,3963.351,3864.032,3842.452,3825.699,3899.103,3821.91,3992.738,4020.579,3884.254,3784.004,3709.152,3791.491,3739.993,3708.777,3738.933,3689.517,3689.517,3663.41,3510.589,3562.385,3584.136,3586.489,3568.069,3538.009,3482.881,3399.462,3341.552,3337.228,3431.11,3329.111,3284.167,3269.776,3333.821,3179.628,3364.93,3364.93,3489.742,3537.804,3544.91,3569.993,3545.002,3537.484,3567.803,3475.839,3541.662,3584.269,3604.394,3666.277,3677.97,3601.475,3579.925,3574.114,3541.533,3495.62,3461.657,3431.061,3472.401,3539.016,3409.293,3384.392,3331.627,3345.634,3327.191,3321.432,3231.346,3159.247,3201.05,3703.685,4017.855,3887.167,3925.234,3956.421,3890.02,4104.047,3968.831,3865.699,3916.583,3973.141,3933.181,3927.744,3981.031,3775.165,3732.481,3812.343,3832.864,3817.08,3892.703,3939.009,3978.444,3890.049,3944.014,4006.557,3914.696,3915.166,3861.503,3750.517,3772.523,3786.994,3770.571,3846.157,3889.085,3882.274,3840.232,3873.984,3864.182,3846.644,3921.758,3982.203,4014.807,4058.549,4127.163,4054.929,4104.967,4202.353,4377.998,4496.759,4460.325,4521.998,4501.92,4550.049,4640.694,4616.834,4514.235,4660.684,4640.668,4678.794,4628.14,4453.608,4526.662,4584.537,4580.95,4568.178,4657.24,4629.94,4758.922,4731.873,4702.497,4706.34,4643.596,4660.406,4660.406,4710.647,4660.439,4669.14,4567.018,4502.57,4440.789,4636.566,4728.672,4769.369,4807.307,4871.912,4859.593,4845.096,4892.121,4816.92,4777.321,4941.599,4868.221,4842.174,4780.787,4529.095,4649.192,4588.197,4694.437,4665.881,4618.895,4609.176,4548.05,4510.155,4507.393,4439.144,4357.616,4317.255,4170.613,4105.329,3985.501,4054.277,4016.29,3954.565,4063.064,4005.791,3989.751,3998.255],"y_axis_index":4}]}],"signal_markers":[{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2016-12-16","value":2.138296,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-01-13","value":2.068178,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-02-10","value":2.220721,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-03-10","value":2.343906,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-04-07","value":2.233858,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-05-05","value":2.173987,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-06-02","value":2.221628,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-06-30","value":2.162742,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-07-28","value":2.280565,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-08-25","value":2.35964,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-09-22","value":2.292801,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-10-20","value":2.281294,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-11-17","value":2.336255,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2017-12-15","value":2.352562,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-01-12","value":2.232897,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-02-09","value":2.244845,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-03-09","value":2.252016,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-04-06","value":2.094045,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-05-04","value":1.994584,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-06-01","value":2.019681,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-06-29","value":1.940847,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-07-27","value":1.947119,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-08-24","value":1.883254,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-09-21","value":1.879896,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-10-19","value":1.853533,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-11-16","value":1.801383,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2018-12-14","value":1.735539,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-01-11","value":1.650387,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-02-08","value":1.648553,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-03-08","value":1.721614,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-04-05","value":1.600398,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-05-03","value":1.461419,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-05-31","value":1.544711,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-06-28","value":1.504737,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-07-26","value":1.518322,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-08-23","value":1.516045,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-09-20","value":1.394122,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-10-18","value":1.480368,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-11-15","value":1.532316,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2019-12-13","value":1.638657,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2020-01-10","value":1.654086,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2020-02-07","value":1.645016,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2020-03-06","value":1.698855,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2020-04-03","value":2.533908,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2020-07-17","value":2.777603,"pane_id":"pane_0"},{"signal_id":"sig_reserves_alert","signal_name":"商业银行准备金跌破 2.8 万亿警戒线","severity":"WATCH","date":"2020-08-14","value":2.788961,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2018-02-09","value":2.244845,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2018-12-21","value":1.699138,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2020-02-28","value":1.626469,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2020-05-15","value":3.156929,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2020-06-12","value":3.182228,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2020-09-04","value":2.851916,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2021-01-29","value":3.163008,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2021-02-26","value":3.36902,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2021-11-26","value":4.16281,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2022-01-21","value":3.932521,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2022-02-11","value":3.771911,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2022-04-22","value":3.652101,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2022-06-10","value":3.339405,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2022-08-26","value":3.307365,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2022-09-16","value":3.234928,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2025-04-04","value":3.379339,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2026-03-06","value":3.015531,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2026-11-06","value":2.930088,"pane_id":"pane_0"},{"signal_id":"sig_vix_sentiment_shock","signal_name":"纯情绪恐慌冲击警报 (象限 B1)","severity":"WATCH","date":"2026-11-20","value":2.979656,"pane_id":"pane_0"},{"signal_id":"sig_vix_v_rebound","signal_name":"VIX 回落至 20 下方 V 型反弹窗口","severity":"INFO","date":"2018-02-16","value":2.253929,"pane_id":"pane_0"},{"signal_id":"sig_vix_v_rebound","signal_name":"VIX 回落至 20 下方 V 型反弹窗口","severity":"INFO","date":"2019-01-11","value":1.650387,"pane_id":"pane_0"},{"signal_id":"sig_vix_v_rebound","signal_name":"VIX 回落至 20 下方 V 型反弹窗口","severity":"INFO","date":"2021-02-12","value":3.258919,"pane_id":"pane_0"},{"signal_id":"sig_vix_v_rebound","signal_name":"VIX 回落至 20 下方 V 型反弹窗口","severity":"INFO","date":"2021-03-26","value":3.826375,"pane_id":"pane_0"},{"signal_id":"sig_vix_v_rebound","signal_name":"VIX 回落至 20 下方 V 型反弹窗口","severity":"INFO","date":"2021-12-10","value":4.275806,"pane_id":"pane_0"},{"signal_id":"sig_vix_v_rebound","signal_name":"VIX 回落至 20 下方 V 型反弹窗口","severity":"INFO","date":"2022-04-01","value":3.82968,"pane_id":"pane_0"},{"signal_id":"sig_vix_v_rebound","signal_name":"VIX 回落至 20 下方 V 型反弹窗口","severity":"INFO","date":"2022-08-12","value":3.348147,"pane_id":"pane_0"},{"signal_id":"sig_vix_v_rebound","signal_name":"VIX 回落至 20 下方 V 型反弹窗口","severity":"INFO","date":"2022-12-02","value":3.168995,"pane_id":"pane_0"},{"signal_id":"sig_vix_v_rebound","signal_name":"VIX 回落至 20 下方 V 型反弹窗口","severity":"INFO","date":"2025-05-16","value":3.235723,"pane_id":"pane_0"},{"signal_id":"sig_vix_v_rebound","signal_name":"VIX 回落至 20 下方 V 型反弹窗口","severity":"INFO","date":"2026-04-10","value":3.116247,"pane_id":"pane_0"},{"signal_id":"sig_vix_v_rebound","signal_name":"VIX 回落至 20 下方 V 型反弹窗口","severity":"INFO","date":"2026-11-13","value":2.960603,"pane_id":"pane_0"},{"signal_id":"sig_credit_crisis_alarm","signal_name":"深层银行信贷危机警报 (象限 C)","severity":"CRITICAL","date":"2020-03-13","value":1.744525,"pane_id":"pane_0"},{"signal_id":"sig_credit_crisis_alarm","signal_name":"深层银行信贷危机警报 (象限 C)","severity":"CRITICAL","date":"2023-03-17","value":3.251482,"pane_id":"pane_0"},{"signal_id":"sig_dedollar_stress","signal_name":"去美元化 / 滞胀股债汇双杀警报 (象限 D)","severity":"CRITICAL","date":"2018-01-26","value":2.210944,"pane_id":"pane_0"},{"signal_id":"sig_dedollar_stress","signal_name":"去美元化 / 滞胀股债汇双杀警报 (象限 D)","severity":"CRITICAL","date":"2025-05-02","value":3.219214,"pane_id":"pane_0"}]}</script>
+  <script>
+    (function () {
+      var SERIES_PALETTE = [
+        "#2563eb", "#ea580c", "#059669", "#7c3aed",
+        "#dc2626", "#0891b2", "#ca8a04", "#db2777"
+      ];
+      var SIGNAL_PALETTE = [
+        "#ef4444", "#f97316", "#f59e0b", "#10b981",
+        "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899",
+        "#e11d48", "#14b8a6", "#6366f1", "#84cc16"
+      ];
+      var SEVERITY_PREF = {
+        critical: ["#ef4444", "#e11d48", "#dc2626", "#f97316"],
+        alert: ["#f97316", "#ea580c", "#f59e0b", "#ef4444"],
+        watch: ["#f59e0b", "#8b5cf6", "#06b6d4", "#eab308"],
+        warning: ["#f59e0b", "#8b5cf6", "#06b6d4", "#eab308"],
+        info: ["#3b82f6", "#10b981", "#6366f1", "#14b8a6"]
+      };
+      var SEVERITY_RANK = { critical: 4, alert: 3, watch: 2, warning: 2, info: 1 };
+      var SEVERITY_LABELS = {
+        critical: "紧急", alert: "警报", watch: "警告", warning: "警告", info: "提示"
+      };
+
+      function escHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function hexToRgba(hex, alpha) {
+        var clean = String(hex || "").replace("#", "");
+        if (clean.length !== 6) return "rgba(148,163,184," + alpha + ")";
+        var r = parseInt(clean.slice(0, 2), 16);
+        var g = parseInt(clean.slice(2, 4), 16);
+        var b = parseInt(clean.slice(4, 6), 16);
+        if (isNaN(r) || isNaN(g) || isNaN(b)) return "rgba(148,163,184," + alpha + ")";
+        return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+      }
+
+      function fmtNum(v) {
+        if (v === null || v === undefined || !isFinite(v)) return "-";
+        var a = Math.abs(v);
+        if (a >= 1000) return v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+        if (a >= 10) return v.toFixed(2);
+        if (a >= 1) return v.toFixed(3);
+        return v.toFixed(4);
+      }
+
+      function sevRank(sev) {
+        return SEVERITY_RANK[String(sev || "").toLowerCase()] || 0;
+      }
+
+      function sevLabel(sev) {
+        return SEVERITY_LABELS[String(sev || "").toLowerCase()] || String(sev || "");
+      }
+
+      function assignSignalColors(markers) {
+        var byId = {};
+        for (var i = 0; i < markers.length; i++) {
+          var m = markers[i];
+          if (!byId[m.signal_id] || sevRank(m.severity) > sevRank(byId[m.signal_id].severity)) {
+            byId[m.signal_id] = { severity: m.severity };
+          }
+        }
+        var ids = Object.keys(byId).sort(function (a, b) {
+          var d = sevRank(byId[b].severity) - sevRank(byId[a].severity);
+          return d !== 0 ? d : a.localeCompare(b);
+        });
+        var used = {};
+        var out = {};
+        for (var j = 0; j < ids.length; j++) {
+          var id = ids[j];
+          var pref = SEVERITY_PREF[String(byId[id].severity || "").toLowerCase()] || SIGNAL_PALETTE;
+          var chosen = null;
+          for (var k = 0; k < pref.length; k++) {
+            if (!used[pref[k]]) { chosen = pref[k]; break; }
+          }
+          if (!chosen) {
+            for (var p = 0; p < SIGNAL_PALETTE.length; p++) {
+              if (!used[SIGNAL_PALETTE[p]]) { chosen = SIGNAL_PALETTE[p]; break; }
+            }
+          }
+          if (!chosen) chosen = SIGNAL_PALETTE[j % SIGNAL_PALETTE.length];
+          used[chosen] = true;
+          out[id] = chosen;
+        }
+        return out;
+      }
+
+      function findActiveRegime(bands, dateStr) {
+        if (!dateStr || !bands) return null;
+        for (var i = 0; i < bands.length; i++) {
+          if (bands[i].start_date <= dateStr && dateStr <= bands[i].end_date) return bands[i];
+        }
+        return null;
+      }
+
+      function findSignalsForBar(markers, dates, dataIndex) {
+        if (dataIndex < 0 || dataIndex >= dates.length || !markers.length) return [];
+        var target = dates[dataIndex];
+        var prev = dataIndex > 0 ? dates[dataIndex - 1] : null;
+        var seen = {};
+        var res = [];
+        for (var i = 0; i < markers.length; i++) {
+          var m = markers[i];
+          var hit = (m.date === target) || (prev !== null && m.date > prev && m.date <= target);
+          if (!hit) continue;
+          var key = m.signal_id + "\0" + m.date;
+          if (seen[key]) continue;
+          seen[key] = true;
+          res.push(m);
+        }
+        res.sort(function (a, b) {
+          var d = sevRank(b.severity) - sevRank(a.severity);
+          if (d !== 0) return d;
+          return String(b.date).localeCompare(String(a.date));
+        });
+        return res;
+      }
+
+      function findAsofValue(dates, values, targetDate) {
+        var pos = -1;
+        for (var i = 0; i < dates.length; i++) {
+          if (dates[i] <= targetDate) pos = i;
+          else break;
+        }
+        for (var j = pos; j >= 0; j--) {
+          var v = values[j];
+          if (v !== null && v !== undefined && isFinite(v)) return v;
+        }
+        return null;
+      }
+
+      function isPositiveForLog(values) {
+        var hasAny = false;
+        for (var i = 0; i < values.length; i++) {
+          var v = values[i];
+          if (v !== null && v !== undefined && isFinite(v)) {
+            hasAny = true;
+            if (v <= 0) return false;
+          }
+        }
+        return hasAny;
+      }
+
+      var payloadEl = document.getElementById("macro-chart-payload");
+      var payload = {};
+      try { payload = JSON.parse(payloadEl ? payloadEl.textContent : "{}"); } catch (e) { payload = {}; }
+
+      var dates = Array.isArray(payload.dates) ? payload.dates : [];
+      var panes = Array.isArray(payload.panes) ? payload.panes : [];
+      var regimeBands = Array.isArray(payload.regime_bands) ? payload.regime_bands : [];
+      var allSignals = Array.isArray(payload.signal_markers) ? payload.signal_markers : [];
+      var colorBySignalId = assignSignalColors(allSignals);
+
+      var hiddenSignals = {};
+      var showOverlays = true;
+      var chartInstances = [];
+      var selectedDetail = null;
+
+      function getVisibleSignals() {
+        if (!showOverlays) return [];
+        return allSignals.filter(function (m) { return !hiddenSignals[m.signal_id]; });
+      }
+
+      function summarizeSignals() {
+        var map = {};
+        for (var i = 0; i < allSignals.length; i++) {
+          var m = allSignals[i];
+          if (!map[m.signal_id]) {
+            map[m.signal_id] = {
+              signal_id: m.signal_id,
+              signal_name: m.signal_name || m.signal_id,
+              severity: m.severity || "WATCH",
+              count: 1,
+              color: colorBySignalId[m.signal_id] || "#f59e0b"
+            };
+          } else {
+            map[m.signal_id].count += 1;
+            if (sevRank(m.severity) > sevRank(map[m.signal_id].severity)) {
+              map[m.signal_id].severity = m.severity;
+            }
+          }
+        }
+        return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+          var d = sevRank(b.severity) - sevRank(a.severity);
+          return d !== 0 ? d : b.count - a.count;
+        });
+      }
+
+      function renderTapBanner() {
+        var el = document.getElementById("macro-tap-detail");
+        if (!el) return;
+        if (!selectedDetail) {
+          el.className = "tap-banner";
+          el.innerHTML = "";
+          return;
+        }
+        var regHtml = "";
+        if (selectedDetail.regime) {
+          var rc = escHtml(selectedDetail.regime.color || "#94a3b8");
+          regHtml =
+            '<span class="tap-regime-pill">' +
+            '<span style="width:8px;height:8px;border-radius:999px;background:' + rc + ';display:inline-block;"></span>' +
+            '<span>当前区制：<strong>' + escHtml(selectedDetail.regime.label || selectedDetail.regime.state_id) + '</strong></span>' +
+            '</span>';
+        }
+        var sigs = selectedDetail.signals || [];
+        var sigsHtml = "";
+        if (sigs.length > 0) {
+          sigsHtml = '<div class="tap-signals-list">' + sigs.map(function (m) {
+            var sc = escHtml(colorBySignalId[m.signal_id] || "#f59e0b");
+            return (
+              '<div class="tap-signal-item">' +
+              '<span><span style="color:' + sc + ';margin-right:5px;">◆</span>' +
+              '<strong>' + escHtml(m.signal_name || m.signal_id) + '</strong> ' +
+              '<span style="padding:1px 5px;border-radius:4px;background:rgba(148,163,184,0.22);font-size:10px;">' + escHtml(sevLabel(m.severity)) + '</span></span>' +
+              '<span class="mono" style="color:#94a3b8;font-size:11px;">' + escHtml(m.date) + '</span>' +
+              '</div>'
+            );
+          }).join("") + '</div>';
+        } else {
+          sigsHtml = '<div style="margin-top:4px;color:#94a3b8;font-size:11px;">该日期无触发信号（仍已定位当前所属区制）</div>';
+        }
+        el.className = "tap-banner is-visible";
+        el.innerHTML =
+          '<div class="tap-banner-head">' +
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<span class="tap-banner-date">' + escHtml(selectedDetail.date) + '</span>' +
+          regHtml +
+          '</div>' +
+          '<button type="button" class="tap-banner-close" id="macro-tap-close">收起</button>' +
+          '</div>' +
+          sigsHtml;
+        var closeBtn = document.getElementById("macro-tap-close");
+        if (closeBtn) {
+          closeBtn.onclick = function () { selectedDetail = null; renderTapBanner(); };
+        }
+      }
+
+      function renderControls() {
+        var bar = document.getElementById("macro-controls-bar");
+        if (!bar) return;
+        var uniqueRegimes = [];
+        var seenReg = {};
+        for (var i = 0; i < regimeBands.length; i++) {
+          var b = regimeBands[i];
+          if (!seenReg[b.state_id]) {
+            seenReg[b.state_id] = true;
+            uniqueRegimes.push(b);
+          }
+        }
+
+        var htmlParts = [];
+        var topRow = '<div class="controls-row"><span class="controls-label">区制背景</span>';
+        for (var r = 0; r < uniqueRegimes.length; r++) {
+          var rb = uniqueRegimes[r];
+          topRow +=
+            '<span class="regime-legend-chip">' +
+            '<span style="width:8px;height:8px;border-radius:999px;background:' + escHtml(rb.color || "#94a3b8") + ';display:inline-block;"></span>' +
+            escHtml(rb.label || rb.state_id) +
+            '</span>';
+        }
+        topRow +=
+          '<button type="button" class="btn-mini" id="macro-toggle-overlays">' +
+          (showOverlays ? "隐藏区制与信号" : "显示区制与信号") +
+          '</button></div>';
+        htmlParts.push(topRow);
+
+        var summaries = summarizeSignals();
+        if (summaries.length > 0) {
+          var sigRow = '<div class="controls-row" id="macro-signal-filters"><span class="controls-label">信号筛选</span>';
+          for (var s = 0; s < summaries.length; s++) {
+            var st = summaries[s];
+            var isHidden = Boolean(hiddenSignals[st.signal_id]);
+            sigRow +=
+              '<button type="button" class="signal-pill' + (isHidden ? ' is-hidden' : '') + '" ' +
+              'data-signal-id="' + escHtml(st.signal_id) + '" aria-pressed="' + (!isHidden ? 'true' : 'false') + '">' +
+              '<span style="color:' + escHtml(st.color) + ';">◆</span>' +
+              '<span>' + escHtml(st.signal_name) + '</span>' +
+              '<span class="sev-tag">' + escHtml(sevLabel(st.severity)) + ' · ' + st.count + '</span>' +
+              '</button>';
+          }
+          var anyHidden = summaries.some(function (x) { return Boolean(hiddenSignals[x.signal_id]); });
+          sigRow +=
+            '<button type="button" class="btn-mini" id="macro-toggle-all-signals">' +
+            (anyHidden ? "全部显示" : "全部隐藏") +
+            '</button></div>';
+          htmlParts.push(sigRow);
+        }
+
+        bar.innerHTML = htmlParts.join("");
+
+        var overlayBtn = document.getElementById("macro-toggle-overlays");
+        if (overlayBtn) {
+          overlayBtn.onclick = function () {
+            showOverlays = !showOverlays;
+            renderControls();
+            renderAllCharts();
+          };
+        }
+        var toggleAllBtn = document.getElementById("macro-toggle-all-signals");
+        if (toggleAllBtn) {
+          toggleAllBtn.onclick = function () {
+            var anyH = summaries.some(function (x) { return Boolean(hiddenSignals[x.signal_id]); });
+            hiddenSignals = {};
+            if (!anyH) {
+              for (var k = 0; k < summaries.length; k++) hiddenSignals[summaries[k].signal_id] = true;
+            }
+            renderControls();
+            renderAllCharts();
+          };
+        }
+        var pills = bar.querySelectorAll(".signal-pill");
+        for (var p = 0; p < pills.length; p++) {
+          pills[p].onclick = function (evt) {
+            var sid = evt.currentTarget.getAttribute("data-signal-id");
+            if (!sid) return;
+            hiddenSignals[sid] = !hiddenSignals[sid];
+            renderControls();
+            renderAllCharts();
+          };
+        }
+      }
+
+      function buildPaneOption(pane, paneIdx, totalPanes, visibleSignals) {
+        var seriesList = Array.isArray(pane.series) ? pane.series : [];
+        var minDate = dates.length ? dates[0] : "";
+        var maxDate = dates.length ? dates[dates.length - 1] : "";
+
+        // Build dual / independent Y axes preserving real raw values
+        var yAxes = [];
+        var seriesAxisIdx = [];
+        var leftSeries = seriesList.filter(function (s) { return (s.y_axis || "left") === "left"; });
+        var rightSeries = seriesList.filter(function (s) { return s.y_axis === "right"; });
+
+        function uniqueUnits(arr) {
+          var seen = {};
+          var list = [];
+          for (var i = 0; i < arr.length; i++) {
+            var u = arr[i].unit || "";
+            if (u && !seen[u]) { seen[u] = true; list.push(u); }
+          }
+          return list;
+        }
+
+        var leftUnits = uniqueUnits(leftSeries);
+        var rightUnits = uniqueUnits(rightSeries);
+        var leftLog = leftSeries.length > 0 && leftSeries.every(function (s) { return s.log_scale && isPositiveForLog(s.values || []); });
+        var rightLog = rightSeries.length > 0 && rightSeries.every(function (s) { return s.log_scale && isPositiveForLog(s.values || []); });
+
+        yAxes.push({
+          type: leftLog ? "log" : "value",
+          scale: !leftLog,
+          name: leftUnits.length === 1 ? leftUnits[0] : "",
+          nameGap: 10,
+          nameTextStyle: { color: "#64748b", fontSize: 11, align: "left" },
+          splitLine: { lineStyle: { color: "#e2e8f0", type: "dashed" } },
+          axisLabel: { color: "#475569", fontSize: 10 }
+        });
+
+        var hasRight = rightSeries.length > 0;
+        if (hasRight) {
+          yAxes.push({
+            type: rightLog ? "log" : "value",
+            scale: !rightLog,
+            name: rightUnits.length === 1 ? rightUnits[0] : "",
+            nameGap: 10,
+            nameTextStyle: { color: "#64748b", fontSize: 11, align: "right" },
+            splitLine: { show: false },
+            axisLabel: { color: "#475569", fontSize: 10 }
+          });
+        }
+
+        for (var si = 0; si < seriesList.length; si++) {
+          var s = seriesList[si];
+          var side = s.y_axis || "left";
+          var useLog = Boolean(s.log_scale) && isPositiveForLog(s.values || []);
+          if (side === "independent") {
+            var ax = yAxes.length;
+            yAxes.push({
+              type: useLog ? "log" : "value",
+              scale: !useLog,
+              axisLine: { show: false },
+              axisTick: { show: false },
+              splitLine: { show: false },
+              axisLabel: { show: false }
+            });
+            seriesAxisIdx.push(ax);
+          } else if (side === "right") {
+            seriesAxisIdx.push(hasRight ? 1 : 0);
+          } else {
+            seriesAxisIdx.push(0);
+          }
+        }
+
+        var clippedBands = [];
+        if (showOverlays && regimeBands.length && minDate && maxDate) {
+          for (var bi = 0; bi < regimeBands.length; bi++) {
+            var b = regimeBands[bi];
+            if (b.end_date >= minDate && b.start_date <= maxDate) {
+              var st = b.start_date < minDate ? minDate : b.start_date;
+              var en = b.end_date > maxDate ? maxDate : b.end_date;
+              if (en >= st) clippedBands.push({ start_date: st, end_date: en, label: b.label, color: b.color });
+            }
+          }
+        }
+
+        var paneId = pane.pane_id || ("pane_" + paneIdx);
+        var paneMarkers = visibleSignals.filter(function (m) {
+          return !m.pane_id || m.pane_id === paneId || (paneIdx === 0 && !panes.some(function (p) { return p.pane_id === m.pane_id; }));
+        });
+
+        var ecSeries = seriesList.map(function (s, idx) {
+          var vals = Array.isArray(s.values) ? s.values : [];
+          var pairs = dates.map(function (d, k) { return [d, k < vals.length ? vals[k] : null]; });
+          var col = s.color || SERIES_PALETTE[idx % SERIES_PALETTE.length];
+          var item = {
+            name: s.label || s.ref,
+            type: s.chart_type === "bar" ? "bar" : "line",
+            yAxisIndex: seriesAxisIdx[idx] || 0,
+            data: pairs,
+            itemStyle: { color: col }
+          };
+          if (s.chart_type === "bar") {
+            item.barMaxWidth = 10;
+            item.itemStyle.opacity = 0.68;
+          } else {
+            item.showSymbol = false;
+            item.connectNulls = true;
+            item.lineStyle = { width: 1.9 };
+            if (s.chart_type === "area") {
+              item.areaStyle = { color: hexToRgba(col, 0.14) };
+            }
+          }
+          if (idx === 0) {
+            if (clippedBands.length) {
+              item.markArea = {
+                silent: true,
+                label: { show: false },
+                data: clippedBands.map(function (cb) {
+                  return [
+                    { name: cb.label, xAxis: cb.start_date, itemStyle: { color: hexToRgba(cb.color, 0.15) } },
+                    { xAxis: cb.end_date }
+                  ];
+                })
+              };
+            }
+            if (showOverlays && paneMarkers.length && minDate && maxDate) {
+              var pts = [];
+              for (var mi = 0; mi < paneMarkers.length; mi++) {
+                var m = paneMarkers[mi];
+                if (m.date < minDate || m.date > maxDate) continue;
+                var yv = findAsofValue(dates, vals, m.date);
+                if (yv === null && m.value !== null && m.value !== undefined && isFinite(m.value)) yv = m.value;
+                if (yv === null) continue;
+                var mc = colorBySignalId[m.signal_id] || "#f59e0b";
+                pts.push({
+                  name: (m.signal_name || m.signal_id) + " (" + sevLabel(m.severity) + ")",
+                  coord: [m.date, yv],
+                  signalDate: m.date,
+                  signalName: m.signal_name || m.signal_id,
+                  severityLabel: sevLabel(m.severity),
+                  markerColor: mc,
+                  itemStyle: { color: mc, borderColor: "#ffffff", borderWidth: 1.5 }
+                });
+              }
+              if (pts.length) {
+                item.markPoint = {
+                  symbol: "diamond",
+                  symbolSize: 11,
+                  label: { show: false },
+                  data: pts
+                };
+              }
+            }
+            if (Array.isArray(pane.reference_lines) && pane.reference_lines.length) {
+              item.markLine = {
+                silent: true,
+                symbol: "none",
+                lineStyle: { color: "#94a3b8", type: "dashed", width: 1 },
+                label: { fontSize: 10, color: "#64748b" },
+                data: pane.reference_lines.map(function (y) { return { yAxis: y }; })
+              };
+            }
+          }
+          return item;
+        });
+
+        return {
+          animation: false,
+          color: SERIES_PALETTE,
+          legend: { top: 0, left: 0, type: "scroll", textStyle: { color: "#334155", fontSize: 11 } },
+          grid: { top: 38, left: 10, right: 10, bottom: paneIdx === totalPanes - 1 ? 48 : 26, containLabel: true },
+          xAxis: {
+            type: "time",
+            axisLine: { lineStyle: { color: "#cbd5e1" } },
+            axisLabel: { color: "#475569", fontSize: 10 }
+          },
+          yAxis: yAxes,
+          dataZoom: [
+            { type: "inside", xAxisIndex: 0 },
+            {
+              type: "slider",
+              xAxisIndex: 0,
+              show: paneIdx === totalPanes - 1,
+              height: 22,
+              bottom: 4,
+              borderColor: "#e2e8f0",
+              fillerColor: "rgba(37, 99, 235, 0.12)"
+            }
+          ],
+          tooltip: {
+            trigger: "axis",
+            confine: true,
+            axisPointer: { type: "cross", lineStyle: { color: "#94a3b8", type: "dashed" } },
+            backgroundColor: "rgba(15, 23, 42, 0.95)",
+            borderColor: "#334155",
+            textStyle: { color: "#f8fafc", fontSize: 12 },
+            formatter: function (rawParams) {
+              var items = Array.isArray(rawParams) ? rawParams : [rawParams];
+              var first = items[0];
+              if (!first) return "";
+              var idx = typeof first.dataIndex === "number" ? first.dataIndex : -1;
+              var dateStr = idx >= 0 && idx < dates.length ? dates[idx] : String(first.axisValueLabel || "");
+              var rows = ['<div style="font-family:monospace;font-size:11px;color:#94a3b8;margin-bottom:4px;">' + escHtml(dateStr) + '</div>'];
+              if (showOverlays) {
+                var activeReg = findActiveRegime(regimeBands, dateStr);
+                if (activeReg) {
+                  rows.push(
+                    '<div style="display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:rgba(30,41,59,0.9);border:1px solid rgba(148,163,184,0.3);margin-bottom:5px;font-size:11px;">' +
+                    '<span style="width:7px;height:7px;border-radius:999px;background:' + escHtml(activeReg.color || "#94a3b8") + ';display:inline-block;"></span>' +
+                    '区制：<strong>' + escHtml(activeReg.label || activeReg.state_id) + '</strong></div>'
+                  );
+                }
+                var barSigs = idx >= 0 ? findSignalsForBar(visibleSignals, dates, idx) : [];
+                if (barSigs.length) {
+                  var sRows = barSigs.map(function (m) {
+                    var sc = escHtml(colorBySignalId[m.signal_id] || "#f59e0b");
+                    return (
+                      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;font-size:11px;">' +
+                      '<span><span style="color:' + sc + ';">◆</span> <strong>' + escHtml(m.signal_name || m.signal_id) + '</strong> ' +
+                      '<span style="padding:0 4px;border-radius:4px;background:rgba(148,163,184,0.2);font-size:10px;">' + escHtml(sevLabel(m.severity)) + '</span></span>' +
+                      '<span style="font-family:monospace;color:#94a3b8;font-size:10px;">' + escHtml(m.date) + '</span></div>'
+                    );
+                  }).join("");
+                  rows.push(
+                    '<div style="margin-bottom:5px;padding:4px 6px;border-radius:6px;background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.28);">' +
+                    '<div style="font-size:11px;font-weight:600;color:#fbbf24;">◆ 触发信号 (' + barSigs.length + ')</div>' + sRows + '</div>'
+                  );
+                }
+              }
+              for (var k = 0; k < items.length; k++) {
+                var it = items[k];
+                var sIdx = typeof it.seriesIndex === "number" ? it.seriesIndex : -1;
+                var meta = sIdx >= 0 ? seriesList[sIdx] : null;
+                if (!meta || idx < 0) continue;
+                var val = Array.isArray(meta.values) ? meta.values[idx] : null;
+                var unit = meta.unit ? (" " + escHtml(meta.unit)) : "";
+                var axisTag = meta.y_axis === "right" ? "右轴" : (meta.y_axis === "independent" ? "独立轴" : "左轴");
+                rows.push(
+                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;">' +
+                  '<span>' + (it.marker || "") + escHtml(meta.label || meta.ref) + ' <span style="color:#94a3b8;font-size:10px;">[' + axisTag + ']</span></span>' +
+                  '<strong>' + fmtNum(val) + unit + '</strong></div>'
+                );
+              }
+              return rows.join("");
+            }
+          },
+          series: ecSeries
+        };
+      }
+
+      function selectByIndex(idx, visibleSignals) {
+        if (idx < 0 || idx >= dates.length) return;
+        var dStr = dates[idx];
+        var reg = findActiveRegime(regimeBands, dStr);
+        var sigs = findSignalsForBar(visibleSignals, dates, idx);
+        selectedDetail = { date: dStr, regime: reg, signals: sigs };
+        renderTapBanner();
+      }
+
+      function renderAllCharts() {
+        if (!window.echarts || !panes.length) return;
+        var visibleSignals = getVisibleSignals();
+        for (var i = 0; i < panes.length; i++) {
+          var el = document.getElementById("macro-pane-" + i);
+          if (!el) continue;
+          var inst = chartInstances[i];
+          if (!inst) {
+            inst = window.echarts.init(el);
+            inst.group = "macro-report-charts";
+            chartInstances[i] = inst;
+          }
+          inst.setOption(buildPaneOption(panes[i], i, panes.length, visibleSignals), true);
+
+          (function (chartInst, pane) {
+            var paneSeries = Array.isArray(pane.series) ? pane.series : [];
+            var handledByEl = false;
+            chartInst.off("click");
+            chartInst.on("click", function (params) {
+              if (params && params.componentType === "markPoint" && params.data && params.data.signalDate) {
+                handledByEl = true;
+                setTimeout(function () { handledByEl = false; }, 0);
+                var sd = params.data.signalDate;
+                var bIdx = dates.findIndex(function (d) { return d >= sd; });
+                var sigs = bIdx >= 0 ? findSignalsForBar(visibleSignals, dates, bIdx) : visibleSignals.filter(function (m) { return m.date === sd; });
+                selectedDetail = { date: sd, regime: findActiveRegime(regimeBands, sd), signals: sigs };
+                renderTapBanner();
+                return;
+              }
+              if (params && params.componentType === "series" && typeof params.dataIndex === "number") {
+                handledByEl = true;
+                setTimeout(function () { handledByEl = false; }, 0);
+                selectByIndex(params.dataIndex, visibleSignals);
+              }
+            });
+            var zr = chartInst.getZr();
+            zr.off("click");
+            zr.on("click", function (evt) {
+              if (handledByEl || !dates.length || !paneSeries.length) return;
+              if (!chartInst.containPixel("grid", [evt.offsetX, evt.offsetY])) return;
+              var coord = chartInst.convertFromPixel({ seriesIndex: 0 }, [evt.offsetX, evt.offsetY]);
+              if (!Array.isArray(coord) || typeof coord[0] !== "number" || !isFinite(coord[0])) return;
+              var bestIdx = -1;
+              var bestDiff = Infinity;
+              for (var k = 0; k < dates.length; k++) {
+                var ms = Date.parse(dates[k]);
+                if (!isFinite(ms)) continue;
+                var diff = Math.abs(ms - coord[0]);
+                if (diff < bestDiff) { bestDiff = diff; bestIdx = k; }
+              }
+              if (bestIdx >= 0) selectByIndex(bestIdx, visibleSignals);
+            });
+          })(inst, panes[i]);
+        }
+        window.echarts.connect("macro-report-charts");
+      }
+
+      window.__macroInitCharts = function () {
+        renderControls();
+        renderAllCharts();
+      };
+
+      window.addEventListener("resize", function () {
+        for (var i = 0; i < chartInstances.length; i++) {
+          if (chartInstances[i]) chartInstances[i].resize();
+        }
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () {
+          renderControls();
+          if (window.echarts) renderAllCharts();
+        });
+      } else {
+        renderControls();
+        if (window.echarts) renderAllCharts();
+      }
+    })();
+  </script>
+</body>
+</html>
