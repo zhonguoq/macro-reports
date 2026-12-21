@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>中美四部门杠杆与信用流向诊断 (2026-12-22) · macro-evolution</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #2563eb;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      margin-bottom: 14px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .pill-trigger { background: #475569; color: #ffffff; }
+    .pill-date { background: rgba(148, 163, 184, 0.22); color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge-hydrogen { background: rgba(56, 189, 248, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-neon { background: rgba(192, 132, 252, 0.25); color: #f3e8ff; border: 1px solid rgba(192, 132, 252, 0.45); }
+    .badge-det { background: rgba(148, 163, 184, 0.24); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.4); }
+    .badge-verified { background: rgba(34, 197, 94, 0.22); color: #bbf7d0; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .badge-fallback { background: rgba(245, 158, 11, 0.24); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge-skipped { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .hero-regime-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .regime-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid #d97706;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .regime-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #d97706;
+      flex-shrink: 0;
+    }
+    .transition-chip {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .hero-sub {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .controls-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      margin-right: 4px;
+    }
+    .regime-legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .signal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .signal-pill.is-hidden {
+      opacity: 0.42;
+      background: #f1f5f9;
+      text-decoration: line-through;
+    }
+    .signal-pill .sev-tag {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 600;
+    }
+    .btn-mini {
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-mini:hover { background: #f8fafc; }
+    .tap-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      font-size: 12px;
+    }
+    .tap-banner.is-visible { display: block; }
+    .tap-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .tap-banner-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .tap-banner-close {
+      background: rgba(148, 163, 184, 0.2);
+      border: none;
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .tap-regime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 11px;
+      color: #f1f5f9;
+    }
+    .tap-signals-list {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tap-signal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.85);
+    }
+    .pane-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .pane-card:last-child { margin-bottom: 0; }
+    .pane-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .pane-idx {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .pane-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      flex: 1;
+    }
+    .pane-scale {
+      font-size: 11px;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .pane-chart {
+      width: 100%;
+      height: 270px;
+    }
+    .empty-chart {
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-subtle);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+    .verify-notice {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 12px;
+    }
+    .verify-notice-title { font-weight: 700; margin-bottom: 4px; }
+    .verify-notice ul { margin: 0; padding-left: 18px; }
+    .analysis-body h2, .analysis-body h3, .analysis-body h4, .analysis-body h5 {
+      margin: 16px 0 8px;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .analysis-body h2 { font-size: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+    .analysis-body h3 { font-size: 14px; }
+    .analysis-body p { margin: 0 0 10px; font-size: 14px; color: #1e293b; }
+    .analysis-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    .md-pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+    }
+    .md-pre code { background: transparent; color: inherit; padding: 0; }
+    .md-list { margin: 6px 0 12px; padding-left: 20px; font-size: 14px; color: #1e293b; }
+    .md-list li { margin-bottom: 4px; }
+    .md-quote {
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-left: 3px solid #2563eb;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 13px;
+      border-radius: 0 8px 8px 0;
+    }
+    .md-hr { border: none; border-top: 1px solid #e2e8f0; margin: 14px 0; }
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .md-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 480px;
+    }
+    .md-table th, .md-table td {
+      padding: 8px 9px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+    .md-table thead th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .md-table .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .td-main { font-weight: 600; color: #0f172a; }
+    .td-sub { font-size: 11px; color: #64748b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .kind-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .kind-ind { background: #eff6ff; color: #1d4ed8; }
+    .kind-feat { background: #f5f3ff; color: #6d28d9; }
+    .snapshot-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .snapshot-summary {
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      list-style: none;
+    }
+    .snapshot-summary::-webkit-details-marker { display: none; }
+    .snapshot-meta { font-size: 11px; font-weight: 500; color: var(--text-subtle); }
+    .snapshot-body { padding: 14px 16px; }
+    .snapshot-provenance {
+      font-size: 11px;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-subtle);
+      padding-top: 8px;
+    }
+    .muted { color: var(--text-subtle); font-size: 13px; }
+    @media (max-width: 640px) {
+      .page { padding: 10px 10px 32px; }
+      .hero { padding: 14px 14px; }
+      .hero h1 { font-size: 17px; }
+      .section-card { padding: 12px; }
+      .pane-card { padding: 10px; }
+      .pane-chart { height: 240px; }
+    }
+  </style>
+  <script>
+    window.__macroEChartsFallbackUrl = "https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js";
+    function __macroLoadEChartsFallback() {
+      if (window.echarts || window.__macroFallbackRequested) return;
+      window.__macroFallbackRequested = true;
+      var s = document.createElement("script");
+      s.src = window.__macroEChartsFallbackUrl;
+      s.onload = function () {
+        if (typeof window.__macroInitCharts === "function") {
+          window.__macroInitCharts();
+        }
+      };
+      document.head.appendChild(s);
+    }
+  </script>
+  <script src="../assets/echarts.min.js" onerror="__macroLoadEChartsFallback()"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill pill-trigger">手动报告</span>
+        <span class="pill pill-date">数据截至 2026-12-22</span>
+        <span class="pill badge-det" data-badge="ai-model">确定性模式</span>
+        <span class="pill badge-verified" data-badge="verification">数字校验通过</span>
+      </div>
+      <h1>中美四部门杠杆与信用流向诊断 (2026-12-22)</h1>
+      <div class="hero-regime-row">
+        <div class="regime-badge" data-regime-state="US:2. 政府主导对冲 / CN:2. 政府主导对冲">
+          <span class="regime-dot"></span>
+          <span>当前区制：美 2. 政府主导对冲 · 中 2. 政府主导对冲</span>
+        </div>
+        
+      </div>
+      <div class="hero-sub">
+        <span>流派：中美四部门杠杆与信用流向观察框架 (us_cn_four_sector)</span>
+        <span>当期触发信号：2 条</span>
+        <span>生成时间：2026-12-21T23:43:42+00:00</span>
+      </div>
+    </header>
+
+    <section class="section-card" aria-label="交互式多子图走势">
+      <div class="section-title">
+        <span>交互式多子图走势（点击任意日期查看区制与信号）</span>
+      </div>
+      <div id="macro-controls-bar" class="controls-bar"></div>
+      <div id="macro-tap-detail" class="tap-banner" role="status" aria-live="polite"></div>
+      <div id="macro-panes-wrap">
+        <div class="pane-card" data-pane-index="0"><div class="pane-head"><span class="pane-idx">子图 1</span><h3 class="pane-title">美国四部门债务存量原值（Z.1 / 财政部，百万美元）</h3><span class="pane-scale">真实原值</span></div><div id="macro-pane-0" class="pane-chart"></div></div><div class="pane-card" data-pane-index="1"><div class="pane-head"><span class="pane-idx">子图 2</span><h3 class="pane-title">美国信用传导与财政流动性（M2 / 银行信贷 / TGA 原值）</h3><span class="pane-scale">真实原值</span></div><div id="macro-pane-1" class="pane-chart"></div></div><div class="pane-card" data-pane-index="2"><div class="pane-head"><span class="pane-idx">子图 3</span><h3 class="pane-title">中国社融存量、政府债、M2 同比与 M1-M2 剪刀差（原值 %）</h3><span class="pane-scale">真实原值</span></div><div id="macro-pane-2" class="pane-chart"></div></div><div class="pane-card" data-pane-index="3"><div class="pane-head"><span class="pane-idx">子图 4</span><h3 class="pane-title">中国信贷收支结构与财政存款原值（PBOC，亿元人民币）</h3><span class="pane-scale">真实原值</span></div><div id="macro-pane-3" class="pane-chart"></div></div>
+      </div>
+    </section>
+
+    <section class="section-card" aria-label="宏观分析解读">
+      <div class="section-title">
+        <span>宏观分析与核查建议</span>
+      </div>
+      
+      <article class="analysis-body">
+        <h4>1. 一句话总判断</h4>
+<p>截至 2026-12-22 ，美国处于「2. 政府主导对冲」（杠杆大转移（政府逆周期对冲私人去杠杆）），中国处于「2. 政府主导对冲」（杠杆大转移（政府逆周期对冲私人去杠杆））；中美共同特征在于财政与私人信用的跷跷板再平衡及货币传导效率分化，资产定价应紧盯私人部门信用内生修复与流动性瓶颈变化。</p>
+<h4>2. 四部门健康度速览表</h4>
+<div class="table-scroll"><table class="md-table"><thead><tr><th>经济体</th><th>名义GDP同比</th><th>四部门同比增速与健康度（括号内为相对名义GDP差值）</th></tr></thead><tbody><tr><td>美国</td><td>6.02%</td><td>居民部门3.9%(-2.1 pct,健康去杠)、非金融企业6.7%(+0.7 pct,温和加杠)、金融部门4.9%(-1.1 pct,健康去杠)、联邦政府6.7%(+0.7 pct,温和加杠)</td></tr><tr><td>中国</td><td>5.63%</td><td>居民部门-2.3%(-7.9 pct,健康去杠)、非金融企业7.5%(+1.9 pct,温和加杠)、金融部门(非银)-22.4%(-28.0 pct,健康去杠)、政府部门14.3%(+8.7 pct,高位收敛)</td></tr></tbody></table></div>
+<p>硬约束校核：美国居民偿债率11.07%、储蓄率4.10%，触发约束；中国住户存款同比7.8%但中长贷仅-0.2%，企业票据同比8.0%相对中长贷6.4%。</p>
+<h4>3. 流量与流向解读</h4>
+<p>美国私人债同比5.06%相对联邦债6.73%，传导端M2同比5.89%、银行信贷7.04%、TGA近3月变动-27.4十亿美元；中国私人贷同比4.48%相对政府债14.30%（近3月政府债占新增社融63.7%），传导端社融存量同比7.00%、M2同比7.10%、M1-M2剪刀差 -2.90 pct、财政存款近3月变动+9970亿元。两者均显示政府逆周期或财政发债仍是信用底座，而私人资本开支与资金活化决定下一阶段扩张弹性。</p>
+<h4>4. 本期唯一需要关注的拐点变化</h4>
+<p>重点盯防「中国住户中长期贷款同比增速」：中国住户中长期贷款同比降至-0.25%，与住户存款同比7.79%深度背离。政府债券发力对冲下，唯有住户中长贷止跌回正并收窄与储蓄增速裂口，中国才能由政府主导对冲切换向私人内生复苏。</p>
+<hr class="md-hr">
+<h3>数据溯源附录（全指标原值与覆盖核查）</h3>
+<blockquote class="md-quote">快照指纹：<code>c2b632254374</code>（<code>package_sha256=c2b6322543741098561a6547e93705cb42561f8dfcfed3ea774553ccf6930cdb</code>）</blockquote>
+<h4>A. 四部门健康度明细（Step 1）</h4>
+<div class="table-scroll"><table class="md-table"><thead><tr><th>国家</th><th>部门</th><th>规范指标 ID</th><th>最新观测日</th><th>最新原值</th><th>单位</th><th>同比增速</th><th>名义GDP同比</th><th>增速差</th><th>较上期变化</th><th>健康度判定</th></tr></thead><tbody><tr><td>US</td><td>居民部门</td><td><code>macro.us.household_debt</code></td><td>2026-07-01</td><td>21,592,979.00</td><td>Millions of U.S. Dollars</td><td>3.92%</td><td>6.02%</td><td>-2.10 pct</td><td>+0.30 pct</td><td>健康/去杠杆</td></tr><tr><td>US</td><td>非金融企业</td><td><code>macro.us.nonfin_corp_debt</code></td><td>2026-07-01</td><td>15,517,633.00</td><td>Millions of U.S. Dollars</td><td>6.70%</td><td>6.02%</td><td>+0.68 pct</td><td>+0.30 pct</td><td>温和加杠杆</td></tr><tr><td>US</td><td>金融部门</td><td><code>macro.us.financial_sector_debt</code></td><td>2026-07-01</td><td>27,496,589.00</td><td>Millions of U.S. Dollars</td><td>4.92%</td><td>6.02%</td><td>-1.09 pct</td><td>+0.63 pct</td><td>健康/去杠杆</td></tr><tr><td>US</td><td>联邦政府</td><td><code>macro.us.federal_debt</code></td><td>2026-07-01</td><td>40,171,825.00</td><td>Millions of Dollars</td><td>6.73%</td><td>6.02%</td><td>+0.72 pct</td><td>-1.95 pct</td><td>温和加杠杆</td></tr><tr><td>CN</td><td>居民部门</td><td><code>macro.cn.hh_loans_total</code></td><td>2026-11-30</td><td>814,683.46</td><td>亿元人民币</td><td>-2.27%</td><td>5.63%</td><td>-7.90 pct</td><td>-0.16 pct</td><td>健康/去杠杆</td></tr><tr><td>CN</td><td>非金融企业</td><td><code>macro.cn.corp_loans_total</code></td><td>2026-11-30</td><td>1,979,645.91</td><td>亿元人民币</td><td>7.53%</td><td>5.63%</td><td>+1.90 pct</td><td>-0.14 pct</td><td>温和加杠杆</td></tr><tr><td>CN</td><td>金融部门(非银)</td><td><code>macro.cn.nbfi_loans</code></td><td>2026-11-30</td><td>7,981.25</td><td>亿元人民币</td><td>-22.38%</td><td>5.63%</td><td>-28.01 pct</td><td>+9.38 pct</td><td>健康/去杠杆</td></tr><tr><td>CN</td><td>政府部门</td><td><code>macro.cn.gov_bond_stock_yoy</code></td><td>2026-11-30</td><td>14.30</td><td>%</td><td>14.30%</td><td>5.63%</td><td>+8.67 pct</td><td>-0.10 pct</td><td>高位收敛/偏高待观察</td></tr></tbody></table></div>
+<h4>B. 硬约束与传导瓶颈核查（Step 1–3）</h4>
+<ul class="md-list"><li><strong>美国跷跷板 (近2-4个季度（Z.1 存量同比与增量）)</strong>：美国私人部门(居民+非金融企业)债务同比5.06%（相对名义GDP -0.95 pct），联邦政府债务同比6.73%（相对名义GDP +0.72 pct），判定为「杠杆大转移（政府逆周期对冲私人去杠杆）」。</li><li><strong>美国居民偿债与储蓄约束 [triggered]</strong>：触发居民硬约束：偿债率(TDSP)升至11.07%（较上季 +0.10 pct），且个人储蓄率(PSAVERT)仅4.10%处于低位。</li><li><strong>美国货币传导 [smooth]</strong>：美国M2同比5.89%，商业银行信贷(TOTBKCR)同比7.04%，TGA余额849.7十亿美元（近3月变动-27.4十亿美元），HY OAS=3.65%，STLFSI4=-0.22。银行信用传导与市场压力整体平稳。</li><li><strong>中国跷跷板 (近3个月社融流量结构 + 存量同比)</strong>：中国私人部门(住户+企事业单位)贷款同比4.48%（相对名义GDP -1.15 pct），政府债券存量同比14.30%（相对名义GDP +8.67 pct），近3月政府债券净融资占新增社融比重达63.7%，判定为「杠杆大转移（政府逆周期对冲私人去杠杆）」。</li><li><strong>中国居民高储蓄+弱中长贷约束 [triggered]</strong>：触发居民防御性储蓄约束：住户存款同比高达7.79%，但住户中长期贷款同比仅-0.25%（近3月净变动-1846亿元），居民资产负债表延续主动去杠杆。</li><li><strong>中国企业高票据+弱中长贷约束 [watch]</strong>：企业信贷结构待观察：票据融资同比8.02%，企业中长贷同比6.36%。</li><li><strong>中国货币传导 [stressed]</strong>：中国社融存量同比7.00%，M2同比7.10%，M1-M2剪刀差 -2.90 pct（注：2025年1月起央行启用修订后M1口径），财政性存款余额93819亿元（近3月变动+9970亿元）。瓶颈：M1-M2剪刀差为 -2.90 pct（仍处负区间），存款定期化偏重、资金活化不足；财政性存款近3月净增+9970亿元，财政资金沉淀对银行间流动性形成阶段性回笼；社融存量同比(7.00%)低于M2同比(7.10%)，货币向实体信用传导偏弱。</li></ul>
+<h4>C. 底层规范序列溯源表</h4>
+<div class="table-scroll"><table class="md-table"><thead><tr><th>规范指标 ID</th><th>国家</th><th>角色</th><th>来源</th><th>代码</th><th>频率</th><th>最新日期</th><th>最新原值</th><th>单位</th><th>同比(%)</th><th>状态</th></tr></thead><tbody><tr><td><code>macro.us.nominal_gdp</code></td><td>US</td><td>名义GDP基准</td><td>fred</td><td><code>GDP</code></td><td>Q</td><td>2026-07-01</td><td>33,056.20</td><td>Billions of Dollars</td><td>6.02%</td><td>ok</td></tr><tr><td><code>macro.us.household_debt</code></td><td>US</td><td>居民部门总债务(Z.1)</td><td>fred</td><td><code>CMDEBT</code></td><td>Q</td><td>2026-07-01</td><td>21,592,979.00</td><td>Millions of U.S. Dollars</td><td>3.92%</td><td>ok</td></tr><tr><td><code>macro.us.household_tdsp</code></td><td>US</td><td>居民偿债比率(TDSP)</td><td>fred</td><td><code>TDSP</code></td><td>Q</td><td>2026-07-01</td><td>11.07</td><td>%</td><td>-</td><td>ok</td></tr><tr><td><code>macro.us.personal_saving_rate</code></td><td>US</td><td>个人储蓄率(PSAVERT)</td><td>fred</td><td><code>PSAVERT</code></td><td>M</td><td>2026-10-01</td><td>4.10</td><td>%</td><td>-</td><td>ok</td></tr><tr><td><code>macro.us.nonfin_corp_debt</code></td><td>US</td><td>非金融企业债务(Z.1)</td><td>fred</td><td><code>BCNSDODNS</code></td><td>Q</td><td>2026-07-01</td><td>15,517,633.00</td><td>Millions of U.S. Dollars</td><td>6.70%</td><td>ok</td></tr><tr><td><code>macro.us.financial_sector_debt</code></td><td>US</td><td>金融部门债务(Z.1)</td><td>fred</td><td><code>DODFS</code></td><td>Q</td><td>2026-07-01</td><td>27,496,589.00</td><td>Millions of U.S. Dollars</td><td>4.92%</td><td>ok</td></tr><tr><td><code>macro.us.federal_debt</code></td><td>US</td><td>联邦公共债务</td><td>fred</td><td><code>GFDEBTN</code></td><td>Q</td><td>2026-07-01</td><td>40,171,825.00</td><td>Millions of Dollars</td><td>6.73%</td><td>ok</td></tr><tr><td><code>macro.us.federal_surplus_deficit</code></td><td>US</td><td>联邦月度财政盈余/赤字</td><td>fred</td><td><code>MTSDS133FMS</code></td><td>M</td><td>2026-11-01</td><td>-182,577.70</td><td>Millions of Dollars</td><td>-113.59%</td><td>ok</td></tr><tr><td><code>macro.us.bank_credit</code></td><td>US</td><td>商业银行总信贷(TOTBKCR)</td><td>fred</td><td><code>TOTBKCR</code></td><td>W</td><td>2026-12-09</td><td>20,259.87</td><td>Billions of U.S. Dollars</td><td>7.04%</td><td>ok</td></tr><tr><td><code>macro.us.m2</code></td><td>US</td><td>广义货币M2</td><td>fred</td><td><code>M2SL</code></td><td>M</td><td>2026-10-01</td><td>23,532.80</td><td>Billions of USD</td><td>5.89%</td><td>ok</td></tr><tr><td><code>macro.us.tga</code></td><td>US</td><td>财政部一般账户(TGA)</td><td>fred</td><td><code>WTREGEN</code></td><td>W</td><td>2026-12-16</td><td>849,676.00</td><td>Millions of USD</td><td>1.99%</td><td>ok</td></tr><tr><td><code>macro.us.hy_oas</code></td><td>US</td><td>高收益债信用利差(HY OAS)</td><td>fred</td><td><code>BAMLH0A0HYM2</code></td><td>D</td><td>2026-12-18</td><td>3.65</td><td>%</td><td>-</td><td>ok</td></tr><tr><td><code>macro.us.stlfsi</code></td><td>US</td><td>圣路易斯金融压力指数</td><td>fred</td><td><code>STLFSI4</code></td><td>W</td><td>2026-12-11</td><td>-0.22</td><td>index (0=normal)</td><td>-</td><td>ok</td></tr><tr><td><code>macro.cn.nominal_gdp</code></td><td>CN</td><td>名义GDP累计现价</td><td>akshare</td><td><code>macro_china_gdp:国内生产总值-绝对值</code></td><td>Q</td><td>2026-09-30</td><td>1,071,071.20</td><td>亿元人民币</td><td>5.63%</td><td>ok</td></tr><tr><td><code>macro.cn.nominal_gdp_yoy</code></td><td>CN</td><td>名义GDP同比增速</td><td>akshare</td><td><code>macro_china_gdp:nominal_gdp_yoy</code></td><td>Q</td><td>2026-09-30</td><td>5.63</td><td>%</td><td>5.63%</td><td>ok</td></tr><tr><td><code>macro.cn.real_gdp_yoy</code></td><td>CN</td><td>实际GDP同比增速</td><td>akshare</td><td><code>macro_china_gdp:国内生产总值-同比增长</code></td><td>Q</td><td>2026-09-30</td><td>4.60</td><td>%</td><td>4.60%</td><td>ok</td></tr><tr><td><code>macro.cn.tsf_stock</code></td><td>CN</td><td>社融存量</td><td>akshare</td><td><code>pboc_tsf_stock:tsf_stock</code></td><td>M</td><td>2026-11-30</td><td>470.67</td><td>万亿元人民币</td><td>6.95%</td><td>ok</td></tr><tr><td><code>macro.cn.tsf_stock_yoy</code></td><td>CN</td><td>社融存量同比</td><td>akshare</td><td><code>pboc_tsf_stock:tsf_stock_yoy</code></td><td>M</td><td>2026-11-30</td><td>7.00</td><td>%</td><td>7.00%</td><td>ok</td></tr><tr><td><code>macro.cn.gov_bond_stock_yoy</code></td><td>CN</td><td>政府债券存量同比</td><td>akshare</td><td><code>pboc_tsf_stock:gov_bond_stock_yoy</code></td><td>M</td><td>2026-11-30</td><td>14.30</td><td>%</td><td>14.30%</td><td>ok</td></tr><tr><td><code>macro.cn.corp_bond_stock_yoy</code></td><td>CN</td><td>企业债券存量同比</td><td>akshare</td><td><code>pboc_tsf_stock:corp_bond_stock_yoy</code></td><td>M</td><td>2026-11-30</td><td>8.30</td><td>%</td><td>8.30%</td><td>ok</td></tr><tr><td><code>macro.cn.tsf_flow_total</code></td><td>CN</td><td>社融当月新增合计</td><td>akshare</td><td><code>pboc_tsf_flow:total</code></td><td>M</td><td>2026-11-30</td><td>15,998.00</td><td>亿元人民币</td><td>-35.82%</td><td>ok</td></tr><tr><td><code>macro.cn.tsf_flow_rmb_loans</code></td><td>CN</td><td>社融增量:人民币贷款</td><td>akshare</td><td><code>pboc_tsf_flow:rmb_loans</code></td><td>M</td><td>2026-11-30</td><td>713.00</td><td>亿元人民币</td><td>-82.59%</td><td>ok</td></tr><tr><td><code>macro.cn.tsf_flow_gov_bonds</code></td><td>CN</td><td>社融增量:政府债券</td><td>akshare</td><td><code>pboc_tsf_flow:gov_bonds</code></td><td>M</td><td>2026-11-30</td><td>12,977.00</td><td>亿元人民币</td><td>7.45%</td><td>ok</td></tr><tr><td><code>macro.cn.tsf_flow_corp_bonds</code></td><td>CN</td><td>社融增量:企业债券</td><td>akshare</td><td><code>pboc_tsf_flow:corp_bonds</code></td><td>M</td><td>2026-11-30</td><td>-314.00</td><td>亿元人民币</td><td>-107.58%</td><td>ok</td></tr><tr><td><code>macro.cn.tsf_flow_off_balance</code></td><td>CN</td><td>社融增量:表外三项</td><td>akshare</td><td><code>pboc_tsf_flow:off_balance_sheet</code></td><td>M</td><td>2026-11-30</td><td>-182.00</td><td>亿元人民币</td><td>-108.49%</td><td>ok</td></tr><tr><td><code>macro.cn.hh_deposits</code></td><td>CN</td><td>住户人民币存款余额</td><td>akshare</td><td><code>pboc_credit_rmb:hh_deposits</code></td><td>M</td><td>2026-11-30</td><td>1,760,374.90</td><td>亿元人民币</td><td>7.79%</td><td>ok</td></tr><tr><td><code>macro.cn.hh_loans_total</code></td><td>CN</td><td>住户贷款总余额</td><td>akshare</td><td><code>pboc_credit_rmb:hh_loans_total</code></td><td>M</td><td>2026-11-30</td><td>814,683.46</td><td>亿元人民币</td><td>-2.27%</td><td>ok</td></tr><tr><td><code>macro.cn.hh_loans_short</code></td><td>CN</td><td>住户短期贷款余额</td><td>akshare</td><td><code>pboc_credit_rmb:hh_loans_short</code></td><td>M</td><td>2026-11-30</td><td>187,591.60</td><td>亿元人民币</td><td>-8.49%</td><td>ok</td></tr><tr><td><code>macro.cn.hh_loans_med_long</code></td><td>CN</td><td>住户中长期贷款余额</td><td>akshare</td><td><code>pboc_credit_rmb:hh_loans_med_long</code></td><td>M</td><td>2026-11-30</td><td>627,091.85</td><td>亿元人民币</td><td>-0.25%</td><td>ok</td></tr><tr><td><code>macro.cn.corp_loans_total</code></td><td>CN</td><td>企事业单位贷款总余额</td><td>akshare</td><td><code>pboc_credit_rmb:corp_loans_total</code></td><td>M</td><td>2026-11-30</td><td>1,979,645.91</td><td>亿元人民币</td><td>7.53%</td><td>ok</td></tr><tr><td><code>macro.cn.corp_loans_med_long</code></td><td>CN</td><td>企事业单位中长期贷款余额</td><td>akshare</td><td><code>pboc_credit_rmb:corp_loans_med_long</code></td><td>M</td><td>2026-11-30</td><td>1,252,242.74</td><td>亿元人民币</td><td>6.36%</td><td>ok</td></tr><tr><td><code>macro.cn.corp_bill_financing</code></td><td>CN</td><td>企业票据融资余额</td><td>akshare</td><td><code>pboc_credit_rmb:corp_bill_financing</code></td><td>M</td><td>2026-11-30</td><td>173,170.13</td><td>亿元人民币</td><td>8.02%</td><td>ok</td></tr><tr><td><code>macro.cn.nbfi_loans</code></td><td>CN</td><td>非银金融机构贷款余额</td><td>akshare</td><td><code>pboc_credit_rmb:nbfi_loans</code></td><td>M</td><td>2026-11-30</td><td>7,981.25</td><td>亿元人民币</td><td>-22.38%</td><td>ok</td></tr><tr><td><code>macro.cn.fiscal_deposits</code></td><td>CN</td><td>财政性存款余额</td><td>akshare</td><td><code>pboc_credit_rmb:fiscal_deposits</code></td><td>M</td><td>2026-11-30</td><td>93,819.16</td><td>亿元人民币</td><td>22.38%</td><td>ok</td></tr><tr><td><code>macro.cn.m1_yoy</code></td><td>CN</td><td>M1同比增速</td><td>akshare</td><td><code>macro_china_money_supply_sina:m1_yoy</code></td><td>M</td><td>2026-11-30</td><td>4.20</td><td>%</td><td>4.20%</td><td>ok</td></tr><tr><td><code>macro.cn.m2_yoy</code></td><td>CN</td><td>M2同比增速</td><td>akshare</td><td><code>macro_china_money_supply_sina:m2_yoy</code></td><td>M</td><td>2026-11-30</td><td>7.10</td><td>%</td><td>7.10%</td><td>ok</td></tr><tr><td><code>macro.cn.m1_m2_spread</code></td><td>CN</td><td>M1-M2剪刀差</td><td>derived</td><td><code>M1 - M2</code></td><td>M</td><td>2026-11-30</td><td>-2.90</td><td>pct pts</td><td>-2.90%</td><td>ok</td></tr></tbody></table></div>
+      </article>
+    </section>
+
+    <details class="snapshot-details"><summary class="snapshot-summary"><span>冻结数据快照（snapshot.json）</span><span class="snapshot-meta">共 105 项指标/特征 · 当期信号 1 条 · SHA c2b632254374</span></summary><div class="snapshot-body"><div class="snapshot-provenance">数据基准日：<span class="mono">2026-12-22</span> · 包指纹：<span class="mono">c2b6322543741098561a6547e93705cb42561f8dfcfed3ea774553ccf6930cdb</span></div><div class="table-scroll"><table class="md-table snapshot-table"><thead><tr><th>指标 / 特征</th><th>类型</th><th class="num">最新值</th><th class="num">上期值</th><th class="num">变动</th><th>单位</th><th>观测日</th></tr></thead><tbody><tr><td><div class="td-main">US · 名义GDP基准</div><div class="td-sub">macro.us.nominal_gdp · macro.us.nominal_gdp</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">33,056.20</td><td class="num">6.310</td><td class="num">+6.02%</td><td>Billions of Dollars</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">US · 居民部门总债务(Z.1)</div><div class="td-sub">macro.us.household_debt · macro.us.household_debt</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">21,592,979.00</td><td class="num">3.910</td><td class="num">+3.92%</td><td>Millions of U.S. Dollars</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">US · 居民偿债比率(TDSP)</div><div class="td-sub">macro.us.household_tdsp · macro.us.household_tdsp</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">11.07</td><td class="num">-</td><td class="num">-</td><td>%</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">US · 个人储蓄率(PSAVERT)</div><div class="td-sub">macro.us.personal_saving_rate · macro.us.personal_saving_rate</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">4.100</td><td class="num">-</td><td class="num">-</td><td>%</td><td class="mono">2026-10-01</td></tr><tr><td><div class="td-main">US · 非金融企业债务(Z.1)</div><div class="td-sub">macro.us.nonfin_corp_debt · macro.us.nonfin_corp_debt</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">15,517,633.00</td><td class="num">6.690</td><td class="num">+6.70%</td><td>Millions of U.S. Dollars</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">US · 金融部门债务(Z.1)</div><div class="td-sub">macro.us.financial_sector_debt · macro.us.financial_sector_debt</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">27,496,589.00</td><td class="num">4.590</td><td class="num">+4.92%</td><td>Millions of U.S. Dollars</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">US · 联邦公共债务</div><div class="td-sub">macro.us.federal_debt · macro.us.federal_debt</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">40,171,825.00</td><td class="num">8.980</td><td class="num">+6.73%</td><td>Millions of Dollars</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">US · 联邦月度财政盈余/赤字</div><div class="td-sub">macro.us.federal_surplus_deficit · macro.us.federal_surplus_deficit</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">-182,577.70</td><td class="num">-545.41</td><td class="num">-113.59%</td><td>Millions of Dollars</td><td class="mono">2026-11-01</td></tr><tr><td><div class="td-main">US · 商业银行总信贷(TOTBKCR)</div><div class="td-sub">macro.us.bank_credit · macro.us.bank_credit</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">20,259.87</td><td class="num">6.880</td><td class="num">+7.04%</td><td>Billions of U.S. Dollars</td><td class="mono">2026-12-09</td></tr><tr><td><div class="td-main">US · 广义货币M2</div><div class="td-sub">macro.us.m2 · macro.us.m2</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">23,532.80</td><td class="num">5.710</td><td class="num">+5.89%</td><td>Billions of USD</td><td class="mono">2026-10-01</td></tr><tr><td><div class="td-main">US · 财政部一般账户(TGA)</div><div class="td-sub">macro.us.tga · macro.us.tga</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">849,676.00</td><td class="num">1.000</td><td class="num">+1.99%</td><td>Millions of USD</td><td class="mono">2026-12-16</td></tr><tr><td><div class="td-main">US · 高收益债信用利差(HY OAS)</div><div class="td-sub">macro.us.hy_oas · macro.us.hy_oas</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">3.650</td><td class="num">-</td><td class="num">-</td><td>%</td><td class="mono">2026-12-18</td></tr><tr><td><div class="td-main">US · 圣路易斯金融压力指数</div><div class="td-sub">macro.us.stlfsi · macro.us.stlfsi</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">-0.2243</td><td class="num">-</td><td class="num">-</td><td>index (0=normal)</td><td class="mono">2026-12-11</td></tr><tr><td><div class="td-main">CN · 名义GDP累计现价</div><div class="td-sub">macro.cn.nominal_gdp · macro.cn.nominal_gdp</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">1,071,071.20</td><td class="num">5.430</td><td class="num">+5.63%</td><td>亿元人民币</td><td class="mono">2026-09-30</td></tr><tr><td><div class="td-main">CN · 名义GDP同比增速</div><div class="td-sub">macro.cn.nominal_gdp_yoy · macro.cn.nominal_gdp_yoy</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">5.632</td><td class="num">5.430</td><td class="num">+5.63%</td><td>%</td><td class="mono">2026-09-30</td></tr><tr><td><div class="td-main">CN · 实际GDP同比增速</div><div class="td-sub">macro.cn.real_gdp_yoy · macro.cn.real_gdp_yoy</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">4.600</td><td class="num">4.700</td><td class="num">+4.60%</td><td>%</td><td class="mono">2026-09-30</td></tr><tr><td><div class="td-main">CN · 社融存量</div><div class="td-sub">macro.cn.tsf_stock · macro.cn.tsf_stock</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">470.67</td><td class="num">7.190</td><td class="num">+6.95%</td><td>万亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 社融存量同比</div><div class="td-sub">macro.cn.tsf_stock_yoy · macro.cn.tsf_stock_yoy</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">7.000</td><td class="num">7.200</td><td class="num">+7.00%</td><td>%</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 政府债券存量同比</div><div class="td-sub">macro.cn.gov_bond_stock_yoy · macro.cn.gov_bond_stock_yoy</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">14.30</td><td class="num">14.40</td><td class="num">+14.30%</td><td>%</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 企业债券存量同比</div><div class="td-sub">macro.cn.corp_bond_stock_yoy · macro.cn.corp_bond_stock_yoy</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">8.300</td><td class="num">9.600</td><td class="num">+8.30%</td><td>%</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 社融当月新增合计</div><div class="td-sub">macro.cn.tsf_flow_total · macro.cn.tsf_flow_total</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">15,998.00</td><td class="num">40.46</td><td class="num">-35.82%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 社融增量:人民币贷款</div><div class="td-sub">macro.cn.tsf_flow_rmb_loans · macro.cn.tsf_flow_rmb_loans</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">713.00</td><td class="num">-20.81</td><td class="num">-82.59%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 社融增量:政府债券</div><div class="td-sub">macro.cn.tsf_flow_gov_bonds · macro.cn.tsf_flow_gov_bonds</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">12,977.00</td><td class="num">143.92</td><td class="num">+7.45%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 社融增量:企业债券</div><div class="td-sub">macro.cn.tsf_flow_corp_bonds · macro.cn.tsf_flow_corp_bonds</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">-314.00</td><td class="num">37.84</td><td class="num">-107.58%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 社融增量:表外三项</div><div class="td-sub">macro.cn.tsf_flow_off_balance · macro.cn.tsf_flow_off_balance</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">-182.00</td><td class="num">-30.73</td><td class="num">-108.49%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 住户人民币存款余额</div><div class="td-sub">macro.cn.hh_deposits · macro.cn.hh_deposits</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">1,760,374.90</td><td class="num">7.220</td><td class="num">+7.79%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 住户贷款总余额</div><div class="td-sub">macro.cn.hh_loans_total · macro.cn.hh_loans_total</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">814,683.46</td><td class="num">-2.110</td><td class="num">-2.27%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 住户短期贷款余额</div><div class="td-sub">macro.cn.hh_loans_short · macro.cn.hh_loans_short</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">187,591.60</td><td class="num">-8.370</td><td class="num">-8.49%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 住户中长期贷款余额</div><div class="td-sub">macro.cn.hh_loans_med_long · macro.cn.hh_loans_med_long</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">627,091.85</td><td class="num">-0.0500</td><td class="num">-0.25%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 企事业单位贷款总余额</div><div class="td-sub">macro.cn.corp_loans_total · macro.cn.corp_loans_total</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">1,979,645.91</td><td class="num">7.670</td><td class="num">+7.53%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 企事业单位中长期贷款余额</div><div class="td-sub">macro.cn.corp_loans_med_long · macro.cn.corp_loans_med_long</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">1,252,242.74</td><td class="num">6.120</td><td class="num">+6.36%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 企业票据融资余额</div><div class="td-sub">macro.cn.corp_bill_financing · macro.cn.corp_bill_financing</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">173,170.13</td><td class="num">10.28</td><td class="num">+8.02%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 非银金融机构贷款余额</div><div class="td-sub">macro.cn.nbfi_loans · macro.cn.nbfi_loans</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">7,981.25</td><td class="num">-31.76</td><td class="num">-22.38%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · 财政性存款余额</div><div class="td-sub">macro.cn.fiscal_deposits · macro.cn.fiscal_deposits</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">93,819.16</td><td class="num">21.28</td><td class="num">+22.38%</td><td>亿元人民币</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · M1同比增速</div><div class="td-sub">macro.cn.m1_yoy · macro.cn.m1_yoy</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">4.200</td><td class="num">4.400</td><td class="num">+4.20%</td><td>%</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · M2同比增速</div><div class="td-sub">macro.cn.m2_yoy · macro.cn.m2_yoy</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">7.100</td><td class="num">7.100</td><td class="num">+7.10%</td><td>%</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">CN · M1-M2剪刀差</div><div class="td-sub">macro.cn.m1_m2_spread · macro.cn.m1_m2_spread</div></td><td><span class="kind-pill kind-ind">原始指标</span></td><td class="num">-2.900</td><td class="num">-2.700</td><td class="num">-2.90%</td><td>pct pts</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">美国名义GDP同比</div><div class="td-sub">us_nominal_gdp_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">6.020</td><td class="num">6.310</td><td class="num">-0.2900</td><td>%</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">美国居民部门同比</div><div class="td-sub">us_household_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">3.920</td><td class="num">3.910</td><td class="num">-2.1000</td><td>%</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">美国居民部门增速差</div><div class="td-sub">us_household_diff_vs_gdp</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-2.100</td><td class="num">-2.400</td><td class="num">+0.3000</td><td>pct</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">美国非金融企业同比</div><div class="td-sub">us_corporate_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">6.700</td><td class="num">6.690</td><td class="num">+0.6800</td><td>%</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">美国非金融企业增速差</div><div class="td-sub">us_corporate_diff_vs_gdp</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">0.6800</td><td class="num">0.3800</td><td class="num">+0.3000</td><td>pct</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">美国金融部门同比</div><div class="td-sub">us_financial_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">4.920</td><td class="num">4.590</td><td class="num">-1.0900</td><td>%</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">美国金融部门增速差</div><div class="td-sub">us_financial_diff_vs_gdp</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-1.090</td><td class="num">-1.720</td><td class="num">+0.6300</td><td>pct</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">美国联邦政府同比</div><div class="td-sub">us_government_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">6.730</td><td class="num">8.980</td><td class="num">+0.7200</td><td>%</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">美国联邦政府增速差</div><div class="td-sub">us_government_diff_vs_gdp</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">0.7200</td><td class="num">2.670</td><td class="num">-1.9500</td><td>pct</td><td class="mono">2026-07-01</td></tr><tr><td><div class="td-main">美国私人部门合计同比</div><div class="td-sub">us_private_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">5.060</td><td class="num">-</td><td class="num">-0.9500</td><td>%</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国政府部门同比</div><div class="td-sub">us_gov_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">6.730</td><td class="num">-</td><td class="num">+0.7200</td><td>%</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国传导:m2_yoy</div><div class="td-sub">us_tr_m2_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">5.890</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国传导:bank_credit_yoy</div><div class="td-sub">us_tr_bank_credit_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">7.040</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国传导:tga_level_musd</div><div class="td-sub">us_tr_tga_level_musd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">849,676.00</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国传导:tga_level_busd</div><div class="td-sub">us_tr_tga_level_busd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">849.68</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国传导:tga_change_1m_musd</div><div class="td-sub">us_tr_tga_change_1m_musd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-66,937.00</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国传导:tga_change_1m_busd</div><div class="td-sub">us_tr_tga_change_1m_busd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-66.94</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国传导:tga_change_3m_musd</div><div class="td-sub">us_tr_tga_change_3m_musd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-27,352.00</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国传导:tga_change_3m_busd</div><div class="td-sub">us_tr_tga_change_3m_busd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-27.35</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国传导:hy_oas</div><div class="td-sub">us_tr_hy_oas</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">3.650</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国传导:stlfsi4</div><div class="td-sub">us_tr_stlfsi4</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-0.2240</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国流量:private_4q_net_change_musd</div><div class="td-sub">us_flow_private_4q_net_change_musd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">1,787,649.00</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国流量:private_2q_net_change_musd</div><div class="td-sub">us_flow_private_2q_net_change_musd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">975,460.00</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国流量:gov_4q_net_change_musd</div><div class="td-sub">us_flow_gov_4q_net_change_musd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">2,534,272.40</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国流量:gov_2q_net_change_musd</div><div class="td-sub">us_flow_gov_2q_net_change_musd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">1,106,404.00</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国流量:federal_deficit_3m_musd</div><div class="td-sub">us_flow_federal_deficit_3m_musd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-613,541.59</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国流量:federal_deficit_12m_musd</div><div class="td-sub">us_flow_federal_deficit_12m_musd</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-2,121,542.19</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国居民偿债与储蓄约束:tdsp_latest</div><div class="td-sub">us_household_stress_tdsp_latest</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">11.07</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国居民偿债与储蓄约束:tdsp_prev</div><div class="td-sub">us_household_stress_tdsp_prev</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">10.97</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国居民偿债与储蓄约束:tdsp_delta</div><div class="td-sub">us_household_stress_tdsp_delta</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">0.1000</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国居民偿债与储蓄约束:psavert_latest</div><div class="td-sub">us_household_stress_psavert_latest</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">4.100</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">美国居民偿债与储蓄约束:psavert_delta_3m</div><div class="td-sub">us_household_stress_psavert_delta_3m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-0.3000</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国名义GDP同比</div><div class="td-sub">cn_nominal_gdp_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">5.630</td><td class="num">5.430</td><td class="num">+0.2000</td><td>%</td><td class="mono">2026-09-30</td></tr><tr><td><div class="td-main">中国居民部门同比</div><div class="td-sub">cn_household_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-2.270</td><td class="num">-2.110</td><td class="num">-7.9000</td><td>%</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">中国居民部门增速差</div><div class="td-sub">cn_household_diff_vs_gdp</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-7.900</td><td class="num">-7.740</td><td class="num">-0.1600</td><td>pct</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">中国非金融企业同比</div><div class="td-sub">cn_corporate_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">7.530</td><td class="num">7.670</td><td class="num">+1.9000</td><td>%</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">中国非金融企业增速差</div><div class="td-sub">cn_corporate_diff_vs_gdp</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">1.900</td><td class="num">2.040</td><td class="num">-0.1400</td><td>pct</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">中国金融部门(非银)同比</div><div class="td-sub">cn_financial_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-22.38</td><td class="num">-31.76</td><td class="num">-28.0100</td><td>%</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">中国金融部门(非银)增速差</div><div class="td-sub">cn_financial_diff_vs_gdp</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-28.01</td><td class="num">-37.39</td><td class="num">+9.3800</td><td>pct</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">中国政府部门同比</div><div class="td-sub">cn_government_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">14.30</td><td class="num">14.40</td><td class="num">+8.6700</td><td>%</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">中国政府部门增速差</div><div class="td-sub">cn_government_diff_vs_gdp</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">8.670</td><td class="num">8.770</td><td class="num">-0.1000</td><td>pct</td><td class="mono">2026-11-30</td></tr><tr><td><div class="td-main">中国私人部门合计同比</div><div class="td-sub">cn_private_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">4.480</td><td class="num">-</td><td class="num">-1.1500</td><td>%</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国政府部门同比</div><div class="td-sub">cn_gov_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">14.30</td><td class="num">-</td><td class="num">+8.6700</td><td>%</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国传导:tsf_stock_yoy</div><div class="td-sub">cn_tr_tsf_stock_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">7.000</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国传导:m2_yoy</div><div class="td-sub">cn_tr_m2_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">7.100</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国传导:m1_yoy</div><div class="td-sub">cn_tr_m1_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">4.200</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国传导:m1_m2_spread</div><div class="td-sub">cn_tr_m1_m2_spread</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-2.900</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国传导:m1_m2_spread_3m_change</div><div class="td-sub">cn_tr_m1_m2_spread_3m_change</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">0.5000</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国传导:tsf_minus_m2</div><div class="td-sub">cn_tr_tsf_minus_m2</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-0.1000</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国传导:fiscal_deposits_100m</div><div class="td-sub">cn_tr_fiscal_deposits_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">93,819.16</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国传导:fiscal_deposits_1m_change_100m</div><div class="td-sub">cn_tr_fiscal_deposits_1m_change_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">275.33</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国传导:fiscal_deposits_3m_change_100m</div><div class="td-sub">cn_tr_fiscal_deposits_3m_change_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">9,969.85</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国流量:tsf_flow_3m_total_100m</div><div class="td-sub">cn_flow_tsf_flow_3m_total_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">63,032.00</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国流量:tsf_flow_3m_rmb_loans_100m</div><div class="td-sub">cn_flow_tsf_flow_3m_rmb_loans_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">7,601.00</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国流量:tsf_flow_3m_gov_bonds_100m</div><div class="td-sub">cn_flow_tsf_flow_3m_gov_bonds_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">40,174.00</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国流量:tsf_flow_3m_corp_bonds_100m</div><div class="td-sub">cn_flow_tsf_flow_3m_corp_bonds_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">2,739.00</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国流量:tsf_flow_3m_off_balance_100m</div><div class="td-sub">cn_flow_tsf_flow_3m_off_balance_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">2,057.00</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国流量:tsf_gov_share_3m_pct</div><div class="td-sub">cn_flow_tsf_gov_share_3m_pct</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">63.74</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国居民高储蓄+弱中长贷约束:hh_deposits_yoy</div><div class="td-sub">cn_household_deposit_mortgage_hh_deposits_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">7.790</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国居民高储蓄+弱中长贷约束:hh_deposits_3m_change_100m</div><div class="td-sub">cn_household_deposit_mortgage_hh_deposits_3m_change_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">31,430.28</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国居民高储蓄+弱中长贷约束:hh_loans_med_long_yoy</div><div class="td-sub">cn_household_deposit_mortgage_hh_loans_med_long_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-0.2500</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国居民高储蓄+弱中长贷约束:hh_loans_med_long_3m_change_100m</div><div class="td-sub">cn_household_deposit_mortgage_hh_loans_med_long_3m_change_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-1,845.86</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国居民高储蓄+弱中长贷约束:hh_loans_short_yoy</div><div class="td-sub">cn_household_deposit_mortgage_hh_loans_short_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-8.490</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国企业高票据+弱中长贷约束:corp_bill_financing_yoy</div><div class="td-sub">cn_corporate_bill_vs_ml_corp_bill_financing_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">8.020</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国企业高票据+弱中长贷约束:corp_bill_3m_change_100m</div><div class="td-sub">cn_corporate_bill_vs_ml_corp_bill_3m_change_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">-3,533.55</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国企业高票据+弱中长贷约束:corp_loans_med_long_yoy</div><div class="td-sub">cn_corporate_bill_vs_ml_corp_loans_med_long_yoy</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">6.360</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国企业高票据+弱中长贷约束:corp_loans_med_long_yoy_3m_ago</div><div class="td-sub">cn_corporate_bill_vs_ml_corp_loans_med_long_yoy_3m_ago</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">6.070</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr><tr><td><div class="td-main">中国企业高票据+弱中长贷约束:corp_loans_med_long_3m_change_100m</div><div class="td-sub">cn_corporate_bill_vs_ml_corp_loans_med_long_3m_change_100m</div></td><td><span class="kind-pill kind-feat">衍生特征</span></td><td class="num">15,128.58</td><td class="num">-</td><td class="num">-</td><td>-</td><td class="mono">2026-12-22</td></tr></tbody></table></div></div></details>
+
+    <footer class="footer">
+      macro-evolution · 100% 自包含静态交互报告 · 报告编号 <span class="mono">four-sector-20261222</span>
+    </footer>
+  </main>
+
+  <script id="macro-chart-payload" type="application/json">{"framework_id":"us_cn_four_sector","framework_name":"中美四部门杠杆与信用流向观察框架","framework_version":"1.0.0","as_of_date":"2026-12-22","eval_freq":"M","scale_mode":"raw","dates":["2020-12-31","2021-01-31","2021-02-28","2021-03-31","2021-04-30","2021-05-31","2021-06-30","2021-07-31","2021-08-31","2021-09-30","2021-10-31","2021-11-30","2021-12-31","2022-01-31","2022-02-28","2022-03-31","2022-04-30","2022-05-31","2022-06-30","2022-07-31","2022-08-31","2022-09-30","2022-10-31","2022-11-30","2022-12-31","2023-01-31","2023-02-28","2023-03-31","2023-04-30","2023-05-31","2023-06-30","2023-07-31","2023-08-31","2023-09-30","2023-10-31","2023-11-30","2023-12-31","2024-01-31","2024-02-29","2024-03-31","2024-04-30","2024-05-31","2024-06-30","2024-07-31","2024-08-31","2024-09-30","2024-10-31","2024-11-30","2024-12-31","2025-01-31","2025-02-28","2025-03-31","2025-04-30","2025-05-31","2025-06-30","2025-07-31","2025-08-31","2025-09-30","2025-10-31","2025-11-30","2025-12-31","2026-01-31","2026-02-28","2026-03-31","2026-04-30","2026-05-31","2026-06-30","2026-07-31","2026-08-31","2026-09-30","2026-10-31","2026-11-30","2026-12-22"],"regime_id":"us_cn_quadrant","regime_bands":[],"panes":[{"pane_id":"pane_0","title":"美国四部门债务存量原值（Z.1 / 财政部，百万美元）","scale_mode":"raw","reference_lines":[],"y_axes":[{"index":0,"side":"left","unit":"Millions USD","scale":"linear"}],"series":[{"id":"macro.us.federal_debt","series_id":"macro.us.federal_debt","label":"美国联邦政府债务 (GFDEBTN)","kind":"indicator","unit":"Millions of Dollars","color":"#dc2626","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[27747798.0,28132570.0,28132570.0,28132570.0,28529436.0,28529436.0,28529436.0,28428919.0,28428919.0,28428919.0,29617215.0,29617215.0,29617215.0,30400960.0,30400960.0,30400960.0,30568582.0,30568582.0,30568582.0,30928912.0,30928912.0,30928912.0,31419689.0,31419689.0,31419689.0,31458438.0,31458438.0,31458438.0,32332274.0,32332274.0,32332274.0,33167334.0,33167334.0,33167334.0,34001494.0,34001494.0,34001494.0,34586533.0,34586533.0,34586533.0,34831634.0,34831634.0,34831634.0,35464674.0,35464674.0,35464674.0,36218605.0,36218605.0,36218605.0,36214309.5208,36214309.5208,36214309.5208,36211469.0,36211469.0,36211469.0,37637552.5956,37637552.5956,37637552.5956,38514009.0,38514009.0,38514009.0,39065421.0,39065421.0,39065421.0,39462398.0,39462398.0,39462398.0,40171825.0,40171825.0,40171825.0,40171825.0,40171825.0,40171825.0]},{"id":"macro.us.household_debt","series_id":"macro.us.household_debt","label":"美国居民总债务 (CMDEBT)","kind":"indicator","unit":"Millions of U.S. Dollars","color":"#2563eb","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[16366745.0,16571041.0,16571041.0,16571041.0,17246667.0,17246667.0,17246667.0,17550675.0,17550675.0,17550675.0,17889953.0,17889953.0,17889953.0,18270038.0,18270038.0,18270038.0,18662800.0,18662800.0,18662800.0,18973273.0,18973273.0,18973273.0,19215053.0,19215053.0,19215053.0,19330812.0,19330812.0,19330812.0,19474166.0,19474166.0,19474166.0,19628697.0,19628697.0,19628697.0,19750585.0,19750585.0,19750585.0,19873704.0,19873704.0,19873704.0,20002737.0,20002737.0,20002737.0,20155376.0,20155376.0,20155376.0,20250593.0,20250593.0,20250593.0,20407464.0,20407464.0,20407464.0,20579285.0,20579285.0,20579285.0,20779261.0,20779261.0,20779261.0,20937167.0,20937167.0,20937167.0,21130732.0,21130732.0,21130732.0,21384697.0,21384697.0,21384697.0,21592979.0,21592979.0,21592979.0,21592979.0,21592979.0,21592979.0]},{"id":"macro.us.nonfin_corp_debt","series_id":"macro.us.nonfin_corp_debt","label":"美国非金融企业债务 (BCNSDODNS)","kind":"indicator","unit":"Millions of U.S. Dollars","color":"#059669","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[11620973.0,11742327.0,11742327.0,11742327.0,11994838.0,11994838.0,11994838.0,12125543.0,12125543.0,12125543.0,12449537.0,12449537.0,12449537.0,12709159.0,12709159.0,12709159.0,12984603.0,12984603.0,12984603.0,13108226.0,13108226.0,13108226.0,13093568.0,13093568.0,13093568.0,13216750.0,13216750.0,13216750.0,13370059.0,13370059.0,13370059.0,13427387.0,13427387.0,13427387.0,13468782.0,13468782.0,13468782.0,13689233.0,13689233.0,13689233.0,13859603.0,13859603.0,13859603.0,14031106.0,14031106.0,14031106.0,13937753.0,13937753.0,13937753.0,14109867.0,14109867.0,14109867.0,14311864.0,14311864.0,14311864.0,14543702.0,14543702.0,14543702.0,14671268.0,14671268.0,14671268.0,15004420.0,15004420.0,15004420.0,15269200.0,15269200.0,15269200.0,15517633.0,15517633.0,15517633.0,15517633.0,15517633.0,15517633.0]},{"id":"macro.us.financial_sector_debt","series_id":"macro.us.financial_sector_debt","label":"美国金融部门债务 (DODFS)","kind":"indicator","unit":"Millions of U.S. Dollars","color":"#7c3aed","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[19745872.0,19985237.0,19985237.0,19985237.0,21473438.0,21473438.0,21473438.0,22388892.0,22388892.0,22388892.0,22919377.0,22919377.0,22919377.0,23414774.0,23414774.0,23414774.0,24178982.0,24178982.0,24178982.0,24654145.0,24654145.0,24654145.0,25280575.0,25280575.0,25280575.0,26326038.0,26326038.0,26326038.0,25682589.0,25682589.0,25682589.0,25081035.0,25081035.0,25081035.0,24817457.0,24817457.0,24817457.0,24717239.0,24717239.0,24717239.0,24977157.0,24977157.0,24977157.0,25360176.0,25360176.0,25360176.0,25173609.0,25173609.0,25173609.0,25898654.0,25898654.0,25898654.0,26458165.0,26458165.0,26458165.0,26205960.0,26205960.0,26205960.0,26423804.0,26423804.0,26423804.0,27011435.0,27011435.0,27011435.0,27671685.0,27671685.0,27671685.0,27496589.0,27496589.0,27496589.0,27496589.0,27496589.0,27496589.0]}]},{"pane_id":"pane_1","title":"美国信用传导与财政流动性（M2 / 银行信贷 / TGA 原值）","scale_mode":"raw","reference_lines":[],"y_axes":[{"index":0,"side":"left","unit":"Billions USD","scale":"linear"},{"index":1,"side":"right","unit":"Millions USD","scale":"linear"}],"series":[{"id":"macro.us.m2","series_id":"macro.us.m2","label":"美国 M2 (十亿美元)","kind":"indicator","unit":"Billions of USD","color":"#2563eb","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[19119.4,19375.3,19641.4,19874.5,20174.2,20457.7,20472.0,20636.8,20893.4,21062.0,21149.8,21328.2,21488.2,21623.5,21706.0,21770.7,21750.8,21700.2,21630.9,21631.8,21621.9,21520.8,21443.7,21388.5,21272.8,21261.6,21241.6,20932.6,20737.8,20808.0,20777.3,20770.3,20759.2,20729.8,20712.3,20724.0,20753.6,20808.5,20896.0,20940.9,20929.9,20995.3,21045.0,21072.7,21165.8,21249.9,21311.1,21429.3,21462.0,21513.6,21581.1,21657.4,21743.3,21808.8,21916.1,21998.1,22065.9,22149.2,22223.1,22253.2,22328.8,22386.7,22572.3,22613.9,22728.0,22980.8,23077.6,23177.3,23300.8,23414.3,23532.8,23532.8,23532.8]},{"id":"macro.us.bank_credit","series_id":"macro.us.bank_credit","label":"美国商业银行信贷 TOTBKCR (十亿美元)","kind":"indicator","unit":"Billions of U.S. Dollars","color":"#059669","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[15062.7737,15126.9763,15249.3772,15375.1002,15453.626,15574.0571,15624.4596,15691.1903,15773.1187,15940.3436,16089.7859,16247.2961,16478.6233,16576.8758,16693.2029,16858.2056,16941.0039,17069.7974,17181.6154,17281.6191,17320.5807,17347.606,17373.4386,17432.422,17498.4906,17567.0437,17577.6577,17325.894,17356.1781,17308.7442,17258.1153,17266.8049,17269.7659,17270.3882,17283.3658,17296.3501,17375.112,17453.2349,17488.2634,17593.6059,17524.703,17563.2857,17673.1645,17739.0506,17781.693,17863.583,17944.8933,17961.2101,17974.8891,18003.0603,18092.7775,18180.5673,18365.1767,18399.2856,18473.645,18600.1478,18714.1063,18758.0628,18838.6833,18936.631,18963.3713,19145.102,19270.1252,19385.2658,19464.7746,19596.5912,19685.1974,19785.8846,19868.6396,19928.897,20040.1373,20220.5085,20259.868]},{"id":"macro.us.tga","series_id":"macro.us.tga","label":"美国 TGA 余额 (百万美元，右轴)","kind":"indicator","unit":"Millions of USD","color":"#ea580c","y_axis":"right","y_axis_index":1,"chart_type":"line","values":[1591055.0,1633540.0,1529977.0,1025727.0,967689.0,812473.0,745962.0,578204.0,301430.0,197744.0,213291.0,164087.0,211849.0,614877.0,697838.0,575065.0,944328.0,821535.0,756627.0,602945.0,612536.0,689569.0,634548.0,511474.0,427926.0,491848.0,477333.0,183577.0,291702.0,48954.0,390571.0,543597.0,470800.0,681143.0,834418.0,739209.0,731405.0,841550.0,785821.0,802233.0,941430.0,704335.0,765417.0,786486.0,745851.0,806771.0,835237.0,775250.0,764770.0,784206.0,681161.0,360177.0,595741.0,467204.0,364375.0,370507.0,589998.0,804856.0,957990.0,903394.0,837306.0,923042.0,887612.0,874077.0,981929.0,830296.0,918696.0,910776.0,950736.0,948674.0,999727.0,902038.0,849676.0]}]},{"pane_id":"pane_2","title":"中国社融存量、政府债、M2 同比与 M1-M2 剪刀差（原值 %）","scale_mode":"raw","reference_lines":[0.0],"y_axes":[{"index":0,"side":"left","unit":"%","scale":"linear"},{"index":1,"side":"right","unit":"pct pts","scale":"linear"}],"series":[{"id":"macro.cn.gov_bond_stock_yoy","series_id":"macro.cn.gov_bond_stock_yoy","label":"中国政府债券存量同比 (%)","kind":"indicator","unit":"%","color":"#dc2626","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[null,20.3,20.0,18.8,18.8,17.1,16.8,15.7,14.3,13.5,13.6,14.4,15.2,15.9,16.3,17.0,16.9,17.5,19.0,19.4,17.6,16.9,16.0,15.4,13.4,12.9,13.9,13.5,13.5,12.4,10.1,10.1,11.5,12.2,14.3,14.9,16.0,15.7,15.1,14.7,13.7,14.7,15.0,15.4,15.8,16.4,15.2,15.2,16.2,16.7,18.1,19.4,20.9,20.9,21.3,21.9,21.1,20.2,19.2,18.8,17.1,17.3,16.6,15.9,15.6,15.1,14.2,14.1,13.5,13.7,14.4,14.3,14.3]},{"id":"macro.cn.tsf_stock_yoy","series_id":"macro.cn.tsf_stock_yoy","label":"中国社融存量同比 (%)","kind":"indicator","unit":"%","color":"#2563eb","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[null,13.0,13.3,12.3,11.7,11.0,11.0,10.7,10.3,10.0,10.0,10.1,10.3,10.5,10.2,10.5,10.2,10.5,10.8,10.7,10.5,10.6,10.3,10.0,9.6,9.4,9.9,10.0,10.0,9.5,9.0,8.9,9.0,9.0,9.3,9.4,9.5,9.5,9.0,8.7,8.3,8.4,8.1,8.2,8.1,8.0,7.8,7.8,8.0,8.0,8.2,8.4,8.7,8.7,8.9,9.0,8.8,8.7,8.5,8.5,8.3,8.2,8.2,7.9,7.8,7.7,7.4,7.4,7.2,7.1,7.2,7.0,7.0]},{"id":"macro.cn.m2_yoy","series_id":"macro.cn.m2_yoy","label":"中国 M2 同比 (%)","kind":"indicator","unit":"%","color":"#059669","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[10.1,9.4,10.1,9.4,8.1,8.3,8.6,8.3,8.2,8.3,8.7,8.5,9.0,9.8,9.2,9.7,10.5,11.1,11.4,12.0,12.2,12.1,11.8,12.4,11.8,12.6,12.9,12.7,12.4,11.6,11.3,10.7,10.6,10.3,10.3,10.0,9.7,8.7,8.7,8.3,7.2,7.0,6.2,6.3,6.3,6.8,7.5,7.1,7.3,7.0,7.0,7.0,8.0,7.9,8.3,8.8,8.8,8.4,8.2,8.0,8.5,9.0,9.0,8.5,8.6,8.6,8.0,7.7,7.5,7.2,7.1,7.1,7.1]},{"id":"macro.cn.m1_m2_spread","series_id":"macro.cn.m1_m2_spread","label":"中国 M1-M2 剪刀差 (pct pts，右轴)","kind":"indicator","unit":"pct pts","color":"#ea580c","y_axis":"right","y_axis_index":1,"chart_type":"bar","values":[-1.5,5.3,-2.7,-2.3,-1.9,-2.2,-3.1,-3.4,-4.0,-4.6,-5.9,-5.5,-5.5,-11.7,-4.5,-5.0,-5.4,-6.5,-5.6,-5.3,-6.1,-5.7,-6.0,-7.8,-6.0,-5.9,-7.1,-7.6,-7.1,-6.9,-8.2,-8.4,-8.4,-8.2,-8.4,-8.7,-8.4,-2.8,-7.5,-7.2,-8.6,-11.2,-11.2,-12.9,-13.6,-14.2,-13.6,-10.8,-8.7,-6.6,-6.9,-5.4,-6.5,-5.6,-3.7,-3.2,-2.8,-1.2,-2.0,-3.1,-4.7,-4.1,-3.1,-3.4,-3.6,-3.1,-4.0,-3.7,-3.4,-4.0,-2.7,-2.9,-2.9]}]},{"pane_id":"pane_3","title":"中国信贷收支结构与财政存款原值（PBOC，亿元人民币）","scale_mode":"raw","reference_lines":[],"y_axes":[{"index":0,"side":"left","unit":"亿元人民币","scale":"linear"},{"index":1,"side":"right","unit":"亿元人民币","scale":"linear"}],"series":[{"id":"macro.cn.hh_deposits","series_id":"macro.cn.hh_deposits","label":"住户存款余额 (左轴)","kind":"indicator","unit":"亿元人民币","color":"#2563eb","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[null,940837.7,973409.3,992777.84,977068.89,978140.96,1000474.12,986915.01,990252.66,1010913.77,998861.99,1006169.99,1025011.58,1079150.1,1076227.28,1103202.19,1096170.29,1103563.72,1128279.72,1124900.07,1133186.19,1157130.12,1152027.04,1174574.34,1203386.77,1265275.07,1273200.73,1302280.16,1290293.78,1295657.8,1322386.57,1314293.53,1322170.58,1347449.22,1341080.4,1350169.15,1369894.58,1395218.75,1427229.47,1455456.16,1437036.59,1441205.29,1462619.53,1459300.16,1466414.13,1488435.63,1482729.23,1490578.97,1512509.36,1567675.44,1573761.53,1604706.8,1590795.67,1595494.14,1620254.78,1609117.49,1610211.68,1639847.95,1626359.04,1633084.44,1658934.64,1680390.91,1711519.0,1735889.52,1716494.73,1715398.99,1734840.05,1728578.55,1728944.62,1752979.27,1743803.23,1760374.9,1760374.9]},{"id":"macro.cn.corp_loans_med_long","series_id":"macro.cn.corp_loans_med_long","label":"企业中长期贷款余额 (左轴)","kind":"indicator","unit":"亿元人民币","color":"#059669","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[null,673931.67,684973.97,698205.49,704810.35,711337.99,719712.05,724648.66,729863.2,736843.46,739033.07,742450.06,745823.11,766100.65,771152.72,784598.32,787249.92,792800.87,807274.76,810733.33,818085.95,831620.31,836243.33,843610.4,855684.53,891232.36,902359.91,922968.75,929637.7,937335.7,953326.39,956037.93,962481.77,975023.01,978851.38,983311.48,991853.39,1024877.25,1037805.33,1053780.77,1057862.42,1062874.68,1072532.33,1073882.81,1078750.45,1088384.69,1090088.95,1092200.31,1092606.13,1127053.37,1132495.14,1148258.18,1150769.36,1154094.62,1164151.11,1161587.78,1166313.35,1175345.98,1175695.34,1177336.75,1180722.19,1212479.51,1221437.1,1234939.81,1230851.93,1230657.81,1236180.78,1233957.58,1237114.16,1246014.12,1247640.13,1252242.74,1252242.74]},{"id":"macro.cn.hh_loans_med_long","series_id":"macro.cn.hh_loans_med_long","label":"住户中长期贷款余额 (左轴)","kind":"indicator","unit":"亿元人民币","color":"#7c3aed","y_axis":"left","y_axis_index":0,"chart_type":"line","values":[null,486536.32,490649.02,496879.18,501797.33,506223.59,511389.74,515364.04,519623.14,524283.79,528504.74,534325.56,537847.24,545238.38,544779.86,548470.78,548157.06,549204.54,553445.11,554930.72,557588.22,561059.41,561391.57,563494.14,565341.59,570611.7,571475.2,577823.02,576667.11,578350.68,583008.29,582336.5,583938.09,589372.86,590079.82,592410.81,593887.32,600230.43,599192.23,603708.3,602042.05,602555.94,605783.76,605820.16,607067.71,609308.96,610416.7,613481.98,616471.63,620918.39,619767.96,624815.02,623583.59,624330.43,627686.1,626620.33,626818.63,629317.25,628549.15,628644.18,628750.28,632218.42,630404.2,633357.25,629948.95,629377.74,630962.1,629759.95,628937.71,629811.86,628249.13,627091.85,627091.85]},{"id":"macro.cn.corp_bill_financing","series_id":"macro.cn.corp_bill_financing","label":"企业票据融资余额 (右轴)","kind":"indicator","unit":"亿元人民币","color":"#dc2626","y_axis":"right","y_axis_index":1,"chart_type":"line","values":[null,82151.57,80296.44,78771.4,81482.57,83020.83,85767.65,87538.82,90352.29,91705.16,92865.32,94470.21,98516.05,100301.05,103353.49,106539.72,111687.57,118816.69,119599.81,122736.05,124327.26,123516.25,125420.81,126969.96,128090.48,123963.52,122974.81,118287.57,119567.62,119987.56,119166.97,122763.84,126236.21,124735.8,127911.84,130003.93,131500.14,121766.99,119011.34,116480.5,124880.9,128453.25,128060.2,133646.6,139097.4,139783.54,141477.55,142679.66,147194.59,142045.52,143738.23,141752.64,150094.02,150839.39,146730.6,155441.71,155972.55,151947.05,156952.49,160316.54,163803.45,155064.32,154715.04,152831.2,165232.17,170803.0,171946.81,175701.86,176703.68,176167.77,173086.7,173170.13,173170.13]},{"id":"macro.cn.fiscal_deposits","series_id":"macro.cn.fiscal_deposits","label":"财政性存款余额 (右轴)","kind":"indicator","unit":"亿元人民币","color":"#ca8a04","y_axis":"right","y_axis_index":1,"chart_type":"line","values":[null,56487.16,48008.29,43137.9,48915.09,58171.74,54169.81,60178.09,61902.09,56883.69,67994.59,60714.09,50388.7,56447.88,62449.64,54024.79,54435.0,60027.16,55660.03,60523.52,57952.0,53151.5,64583.53,60902.84,50012.92,56840.8,61398.3,52986.64,58014.72,60384.07,49888.25,58965.86,58878.32,56750.59,70411.12,67118.35,57937.13,66540.81,62743.55,55082.19,56062.8,63696.0,55502.91,61956.34,67543.21,65185.15,71149.19,72557.14,55812.16,59562.94,72116.15,64428.49,68100.96,76942.86,68776.6,76452.86,78348.39,69906.51,77128.52,76662.5,62817.62,78715.17,75205.77,67824.03,75191.08,82301.93,72932.91,82758.84,83849.31,79489.3,93543.83,93819.16,93819.16]}]}],"signal_markers":[]}</script>
+  <script>
+    (function () {
+      var SERIES_PALETTE = [
+        "#2563eb", "#ea580c", "#059669", "#7c3aed",
+        "#dc2626", "#0891b2", "#ca8a04", "#db2777"
+      ];
+      var SIGNAL_PALETTE = [
+        "#ef4444", "#f97316", "#f59e0b", "#10b981",
+        "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899",
+        "#e11d48", "#14b8a6", "#6366f1", "#84cc16"
+      ];
+      var SEVERITY_PREF = {
+        critical: ["#ef4444", "#e11d48", "#dc2626", "#f97316"],
+        alert: ["#f97316", "#ea580c", "#f59e0b", "#ef4444"],
+        watch: ["#f59e0b", "#8b5cf6", "#06b6d4", "#eab308"],
+        warning: ["#f59e0b", "#8b5cf6", "#06b6d4", "#eab308"],
+        info: ["#3b82f6", "#10b981", "#6366f1", "#14b8a6"]
+      };
+      var SEVERITY_RANK = { critical: 4, alert: 3, watch: 2, warning: 2, info: 1 };
+      var SEVERITY_LABELS = {
+        critical: "紧急", alert: "警报", watch: "警告", warning: "警告", info: "提示"
+      };
+
+      function escHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function hexToRgba(hex, alpha) {
+        var clean = String(hex || "").replace("#", "");
+        if (clean.length !== 6) return "rgba(148,163,184," + alpha + ")";
+        var r = parseInt(clean.slice(0, 2), 16);
+        var g = parseInt(clean.slice(2, 4), 16);
+        var b = parseInt(clean.slice(4, 6), 16);
+        if (isNaN(r) || isNaN(g) || isNaN(b)) return "rgba(148,163,184," + alpha + ")";
+        return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+      }
+
+      function fmtNum(v) {
+        if (v === null || v === undefined || !isFinite(v)) return "-";
+        var a = Math.abs(v);
+        if (a >= 1000) return v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+        if (a >= 10) return v.toFixed(2);
+        if (a >= 1) return v.toFixed(3);
+        return v.toFixed(4);
+      }
+
+      function sevRank(sev) {
+        return SEVERITY_RANK[String(sev || "").toLowerCase()] || 0;
+      }
+
+      function sevLabel(sev) {
+        return SEVERITY_LABELS[String(sev || "").toLowerCase()] || String(sev || "");
+      }
+
+      function assignSignalColors(markers) {
+        var byId = {};
+        for (var i = 0; i < markers.length; i++) {
+          var m = markers[i];
+          if (!byId[m.signal_id] || sevRank(m.severity) > sevRank(byId[m.signal_id].severity)) {
+            byId[m.signal_id] = { severity: m.severity };
+          }
+        }
+        var ids = Object.keys(byId).sort(function (a, b) {
+          var d = sevRank(byId[b].severity) - sevRank(byId[a].severity);
+          return d !== 0 ? d : a.localeCompare(b);
+        });
+        var used = {};
+        var out = {};
+        for (var j = 0; j < ids.length; j++) {
+          var id = ids[j];
+          var pref = SEVERITY_PREF[String(byId[id].severity || "").toLowerCase()] || SIGNAL_PALETTE;
+          var chosen = null;
+          for (var k = 0; k < pref.length; k++) {
+            if (!used[pref[k]]) { chosen = pref[k]; break; }
+          }
+          if (!chosen) {
+            for (var p = 0; p < SIGNAL_PALETTE.length; p++) {
+              if (!used[SIGNAL_PALETTE[p]]) { chosen = SIGNAL_PALETTE[p]; break; }
+            }
+          }
+          if (!chosen) chosen = SIGNAL_PALETTE[j % SIGNAL_PALETTE.length];
+          used[chosen] = true;
+          out[id] = chosen;
+        }
+        return out;
+      }
+
+      function findActiveRegime(bands, dateStr) {
+        if (!dateStr || !bands) return null;
+        for (var i = 0; i < bands.length; i++) {
+          if (bands[i].start_date <= dateStr && dateStr <= bands[i].end_date) return bands[i];
+        }
+        return null;
+      }
+
+      function findSignalsForBar(markers, dates, dataIndex) {
+        if (dataIndex < 0 || dataIndex >= dates.length || !markers.length) return [];
+        var target = dates[dataIndex];
+        var prev = dataIndex > 0 ? dates[dataIndex - 1] : null;
+        var seen = {};
+        var res = [];
+        for (var i = 0; i < markers.length; i++) {
+          var m = markers[i];
+          var hit = (m.date === target) || (prev !== null && m.date > prev && m.date <= target);
+          if (!hit) continue;
+          var key = m.signal_id + "\0" + m.date;
+          if (seen[key]) continue;
+          seen[key] = true;
+          res.push(m);
+        }
+        res.sort(function (a, b) {
+          var d = sevRank(b.severity) - sevRank(a.severity);
+          if (d !== 0) return d;
+          return String(b.date).localeCompare(String(a.date));
+        });
+        return res;
+      }
+
+      function findAsofValue(dates, values, targetDate) {
+        var pos = -1;
+        for (var i = 0; i < dates.length; i++) {
+          if (dates[i] <= targetDate) pos = i;
+          else break;
+        }
+        for (var j = pos; j >= 0; j--) {
+          var v = values[j];
+          if (v !== null && v !== undefined && isFinite(v)) return v;
+        }
+        return null;
+      }
+
+      function isPositiveForLog(values) {
+        var hasAny = false;
+        for (var i = 0; i < values.length; i++) {
+          var v = values[i];
+          if (v !== null && v !== undefined && isFinite(v)) {
+            hasAny = true;
+            if (v <= 0) return false;
+          }
+        }
+        return hasAny;
+      }
+
+      var payloadEl = document.getElementById("macro-chart-payload");
+      var payload = {};
+      try { payload = JSON.parse(payloadEl ? payloadEl.textContent : "{}"); } catch (e) { payload = {}; }
+
+      var dates = Array.isArray(payload.dates) ? payload.dates : [];
+      var panes = Array.isArray(payload.panes) ? payload.panes : [];
+      var regimeBands = Array.isArray(payload.regime_bands) ? payload.regime_bands : [];
+      var allSignals = Array.isArray(payload.signal_markers) ? payload.signal_markers : [];
+      var colorBySignalId = assignSignalColors(allSignals);
+
+      var hiddenSignals = {};
+      var showOverlays = true;
+      var chartInstances = [];
+      var selectedDetail = null;
+
+      function getVisibleSignals() {
+        if (!showOverlays) return [];
+        return allSignals.filter(function (m) { return !hiddenSignals[m.signal_id]; });
+      }
+
+      function summarizeSignals() {
+        var map = {};
+        for (var i = 0; i < allSignals.length; i++) {
+          var m = allSignals[i];
+          if (!map[m.signal_id]) {
+            map[m.signal_id] = {
+              signal_id: m.signal_id,
+              signal_name: m.signal_name || m.signal_id,
+              severity: m.severity || "WATCH",
+              count: 1,
+              color: colorBySignalId[m.signal_id] || "#f59e0b"
+            };
+          } else {
+            map[m.signal_id].count += 1;
+            if (sevRank(m.severity) > sevRank(map[m.signal_id].severity)) {
+              map[m.signal_id].severity = m.severity;
+            }
+          }
+        }
+        return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+          var d = sevRank(b.severity) - sevRank(a.severity);
+          return d !== 0 ? d : b.count - a.count;
+        });
+      }
+
+      function renderTapBanner() {
+        var el = document.getElementById("macro-tap-detail");
+        if (!el) return;
+        if (!selectedDetail) {
+          el.className = "tap-banner";
+          el.innerHTML = "";
+          return;
+        }
+        var regHtml = "";
+        if (selectedDetail.regime) {
+          var rc = escHtml(selectedDetail.regime.color || "#94a3b8");
+          regHtml =
+            '<span class="tap-regime-pill">' +
+            '<span style="width:8px;height:8px;border-radius:999px;background:' + rc + ';display:inline-block;"></span>' +
+            '<span>当前区制：<strong>' + escHtml(selectedDetail.regime.label || selectedDetail.regime.state_id) + '</strong></span>' +
+            '</span>';
+        }
+        var sigs = selectedDetail.signals || [];
+        var sigsHtml = "";
+        if (sigs.length > 0) {
+          sigsHtml = '<div class="tap-signals-list">' + sigs.map(function (m) {
+            var sc = escHtml(colorBySignalId[m.signal_id] || "#f59e0b");
+            return (
+              '<div class="tap-signal-item">' +
+              '<span><span style="color:' + sc + ';margin-right:5px;">◆</span>' +
+              '<strong>' + escHtml(m.signal_name || m.signal_id) + '</strong> ' +
+              '<span style="padding:1px 5px;border-radius:4px;background:rgba(148,163,184,0.22);font-size:10px;">' + escHtml(sevLabel(m.severity)) + '</span></span>' +
+              '<span class="mono" style="color:#94a3b8;font-size:11px;">' + escHtml(m.date) + '</span>' +
+              '</div>'
+            );
+          }).join("") + '</div>';
+        } else {
+          sigsHtml = '<div style="margin-top:4px;color:#94a3b8;font-size:11px;">该日期无触发信号（仍已定位当前所属区制）</div>';
+        }
+        el.className = "tap-banner is-visible";
+        el.innerHTML =
+          '<div class="tap-banner-head">' +
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<span class="tap-banner-date">' + escHtml(selectedDetail.date) + '</span>' +
+          regHtml +
+          '</div>' +
+          '<button type="button" class="tap-banner-close" id="macro-tap-close">收起</button>' +
+          '</div>' +
+          sigsHtml;
+        var closeBtn = document.getElementById("macro-tap-close");
+        if (closeBtn) {
+          closeBtn.onclick = function () { selectedDetail = null; renderTapBanner(); };
+        }
+      }
+
+      function renderControls() {
+        var bar = document.getElementById("macro-controls-bar");
+        if (!bar) return;
+        var uniqueRegimes = [];
+        var seenReg = {};
+        for (var i = 0; i < regimeBands.length; i++) {
+          var b = regimeBands[i];
+          if (!seenReg[b.state_id]) {
+            seenReg[b.state_id] = true;
+            uniqueRegimes.push(b);
+          }
+        }
+
+        var htmlParts = [];
+        var topRow = '<div class="controls-row"><span class="controls-label">区制背景</span>';
+        for (var r = 0; r < uniqueRegimes.length; r++) {
+          var rb = uniqueRegimes[r];
+          topRow +=
+            '<span class="regime-legend-chip">' +
+            '<span style="width:8px;height:8px;border-radius:999px;background:' + escHtml(rb.color || "#94a3b8") + ';display:inline-block;"></span>' +
+            escHtml(rb.label || rb.state_id) +
+            '</span>';
+        }
+        topRow +=
+          '<button type="button" class="btn-mini" id="macro-toggle-overlays">' +
+          (showOverlays ? "隐藏区制与信号" : "显示区制与信号") +
+          '</button></div>';
+        htmlParts.push(topRow);
+
+        var summaries = summarizeSignals();
+        if (summaries.length > 0) {
+          var sigRow = '<div class="controls-row" id="macro-signal-filters"><span class="controls-label">信号筛选</span>';
+          for (var s = 0; s < summaries.length; s++) {
+            var st = summaries[s];
+            var isHidden = Boolean(hiddenSignals[st.signal_id]);
+            sigRow +=
+              '<button type="button" class="signal-pill' + (isHidden ? ' is-hidden' : '') + '" ' +
+              'data-signal-id="' + escHtml(st.signal_id) + '" aria-pressed="' + (!isHidden ? 'true' : 'false') + '">' +
+              '<span style="color:' + escHtml(st.color) + ';">◆</span>' +
+              '<span>' + escHtml(st.signal_name) + '</span>' +
+              '<span class="sev-tag">' + escHtml(sevLabel(st.severity)) + ' · ' + st.count + '</span>' +
+              '</button>';
+          }
+          var anyHidden = summaries.some(function (x) { return Boolean(hiddenSignals[x.signal_id]); });
+          sigRow +=
+            '<button type="button" class="btn-mini" id="macro-toggle-all-signals">' +
+            (anyHidden ? "全部显示" : "全部隐藏") +
+            '</button></div>';
+          htmlParts.push(sigRow);
+        }
+
+        bar.innerHTML = htmlParts.join("");
+
+        var overlayBtn = document.getElementById("macro-toggle-overlays");
+        if (overlayBtn) {
+          overlayBtn.onclick = function () {
+            showOverlays = !showOverlays;
+            renderControls();
+            renderAllCharts();
+          };
+        }
+        var toggleAllBtn = document.getElementById("macro-toggle-all-signals");
+        if (toggleAllBtn) {
+          toggleAllBtn.onclick = function () {
+            var anyH = summaries.some(function (x) { return Boolean(hiddenSignals[x.signal_id]); });
+            hiddenSignals = {};
+            if (!anyH) {
+              for (var k = 0; k < summaries.length; k++) hiddenSignals[summaries[k].signal_id] = true;
+            }
+            renderControls();
+            renderAllCharts();
+          };
+        }
+        var pills = bar.querySelectorAll(".signal-pill");
+        for (var p = 0; p < pills.length; p++) {
+          pills[p].onclick = function (evt) {
+            var sid = evt.currentTarget.getAttribute("data-signal-id");
+            if (!sid) return;
+            hiddenSignals[sid] = !hiddenSignals[sid];
+            renderControls();
+            renderAllCharts();
+          };
+        }
+      }
+
+      function buildPaneOption(pane, paneIdx, totalPanes, visibleSignals) {
+        var seriesList = Array.isArray(pane.series) ? pane.series : [];
+        var minDate = dates.length ? dates[0] : "";
+        var maxDate = dates.length ? dates[dates.length - 1] : "";
+
+        // Build dual / independent Y axes preserving real raw values
+        var yAxes = [];
+        var seriesAxisIdx = [];
+        var leftSeries = seriesList.filter(function (s) { return (s.y_axis || "left") === "left"; });
+        var rightSeries = seriesList.filter(function (s) { return s.y_axis === "right"; });
+
+        function uniqueUnits(arr) {
+          var seen = {};
+          var list = [];
+          for (var i = 0; i < arr.length; i++) {
+            var u = arr[i].unit || "";
+            if (u && !seen[u]) { seen[u] = true; list.push(u); }
+          }
+          return list;
+        }
+
+        var leftUnits = uniqueUnits(leftSeries);
+        var rightUnits = uniqueUnits(rightSeries);
+        var leftLog = leftSeries.length > 0 && leftSeries.every(function (s) { return s.log_scale && isPositiveForLog(s.values || []); });
+        var rightLog = rightSeries.length > 0 && rightSeries.every(function (s) { return s.log_scale && isPositiveForLog(s.values || []); });
+
+        yAxes.push({
+          type: leftLog ? "log" : "value",
+          scale: !leftLog,
+          name: leftUnits.length === 1 ? leftUnits[0] : "",
+          nameGap: 10,
+          nameTextStyle: { color: "#64748b", fontSize: 11, align: "left" },
+          splitLine: { lineStyle: { color: "#e2e8f0", type: "dashed" } },
+          axisLabel: { color: "#475569", fontSize: 10 }
+        });
+
+        var hasRight = rightSeries.length > 0;
+        if (hasRight) {
+          yAxes.push({
+            type: rightLog ? "log" : "value",
+            scale: !rightLog,
+            name: rightUnits.length === 1 ? rightUnits[0] : "",
+            nameGap: 10,
+            nameTextStyle: { color: "#64748b", fontSize: 11, align: "right" },
+            splitLine: { show: false },
+            axisLabel: { color: "#475569", fontSize: 10 }
+          });
+        }
+
+        for (var si = 0; si < seriesList.length; si++) {
+          var s = seriesList[si];
+          var side = s.y_axis || "left";
+          var useLog = Boolean(s.log_scale) && isPositiveForLog(s.values || []);
+          if (side === "independent") {
+            var ax = yAxes.length;
+            yAxes.push({
+              type: useLog ? "log" : "value",
+              scale: !useLog,
+              axisLine: { show: false },
+              axisTick: { show: false },
+              splitLine: { show: false },
+              axisLabel: { show: false }
+            });
+            seriesAxisIdx.push(ax);
+          } else if (side === "right") {
+            seriesAxisIdx.push(hasRight ? 1 : 0);
+          } else {
+            seriesAxisIdx.push(0);
+          }
+        }
+
+        var clippedBands = [];
+        if (showOverlays && regimeBands.length && minDate && maxDate) {
+          for (var bi = 0; bi < regimeBands.length; bi++) {
+            var b = regimeBands[bi];
+            if (b.end_date >= minDate && b.start_date <= maxDate) {
+              var st = b.start_date < minDate ? minDate : b.start_date;
+              var en = b.end_date > maxDate ? maxDate : b.end_date;
+              if (en >= st) clippedBands.push({ start_date: st, end_date: en, label: b.label, color: b.color });
+            }
+          }
+        }
+
+        var paneId = pane.pane_id || ("pane_" + paneIdx);
+        var paneMarkers = visibleSignals.filter(function (m) {
+          return !m.pane_id || m.pane_id === paneId || (paneIdx === 0 && !panes.some(function (p) { return p.pane_id === m.pane_id; }));
+        });
+
+        var ecSeries = seriesList.map(function (s, idx) {
+          var vals = Array.isArray(s.values) ? s.values : [];
+          var pairs = dates.map(function (d, k) { return [d, k < vals.length ? vals[k] : null]; });
+          var col = s.color || SERIES_PALETTE[idx % SERIES_PALETTE.length];
+          var item = {
+            name: s.label || s.ref,
+            type: s.chart_type === "bar" ? "bar" : "line",
+            yAxisIndex: seriesAxisIdx[idx] || 0,
+            data: pairs,
+            itemStyle: { color: col }
+          };
+          if (s.chart_type === "bar") {
+            item.barMaxWidth = 10;
+            item.itemStyle.opacity = 0.68;
+          } else {
+            item.showSymbol = false;
+            item.connectNulls = true;
+            item.lineStyle = { width: 1.9 };
+            if (s.chart_type === "area") {
+              item.areaStyle = { color: hexToRgba(col, 0.14) };
+            }
+          }
+          if (idx === 0) {
+            if (clippedBands.length) {
+              item.markArea = {
+                silent: true,
+                label: { show: false },
+                data: clippedBands.map(function (cb) {
+                  return [
+                    { name: cb.label, xAxis: cb.start_date, itemStyle: { color: hexToRgba(cb.color, 0.15) } },
+                    { xAxis: cb.end_date }
+                  ];
+                })
+              };
+            }
+            if (showOverlays && paneMarkers.length && minDate && maxDate) {
+              var pts = [];
+              for (var mi = 0; mi < paneMarkers.length; mi++) {
+                var m = paneMarkers[mi];
+                if (m.date < minDate || m.date > maxDate) continue;
+                var yv = findAsofValue(dates, vals, m.date);
+                if (yv === null && m.value !== null && m.value !== undefined && isFinite(m.value)) yv = m.value;
+                if (yv === null) continue;
+                var mc = colorBySignalId[m.signal_id] || "#f59e0b";
+                pts.push({
+                  name: (m.signal_name || m.signal_id) + " (" + sevLabel(m.severity) + ")",
+                  coord: [m.date, yv],
+                  signalDate: m.date,
+                  signalName: m.signal_name || m.signal_id,
+                  severityLabel: sevLabel(m.severity),
+                  markerColor: mc,
+                  itemStyle: { color: mc, borderColor: "#ffffff", borderWidth: 1.5 }
+                });
+              }
+              if (pts.length) {
+                item.markPoint = {
+                  symbol: "diamond",
+                  symbolSize: 11,
+                  label: { show: false },
+                  data: pts
+                };
+              }
+            }
+            if (Array.isArray(pane.reference_lines) && pane.reference_lines.length) {
+              item.markLine = {
+                silent: true,
+                symbol: "none",
+                lineStyle: { color: "#94a3b8", type: "dashed", width: 1 },
+                label: { fontSize: 10, color: "#64748b" },
+                data: pane.reference_lines.map(function (y) { return { yAxis: y }; })
+              };
+            }
+          }
+          return item;
+        });
+
+        return {
+          animation: false,
+          color: SERIES_PALETTE,
+          legend: { top: 0, left: 0, type: "scroll", textStyle: { color: "#334155", fontSize: 11 } },
+          grid: { top: 38, left: 10, right: 10, bottom: paneIdx === totalPanes - 1 ? 48 : 26, containLabel: true },
+          xAxis: {
+            type: "time",
+            axisLine: { lineStyle: { color: "#cbd5e1" } },
+            axisLabel: { color: "#475569", fontSize: 10 }
+          },
+          yAxis: yAxes,
+          dataZoom: [
+            { type: "inside", xAxisIndex: 0 },
+            {
+              type: "slider",
+              xAxisIndex: 0,
+              show: paneIdx === totalPanes - 1,
+              height: 22,
+              bottom: 4,
+              borderColor: "#e2e8f0",
+              fillerColor: "rgba(37, 99, 235, 0.12)"
+            }
+          ],
+          tooltip: {
+            trigger: "axis",
+            confine: true,
+            axisPointer: { type: "cross", lineStyle: { color: "#94a3b8", type: "dashed" } },
+            backgroundColor: "rgba(15, 23, 42, 0.95)",
+            borderColor: "#334155",
+            textStyle: { color: "#f8fafc", fontSize: 12 },
+            formatter: function (rawParams) {
+              var items = Array.isArray(rawParams) ? rawParams : [rawParams];
+              var first = items[0];
+              if (!first) return "";
+              var idx = typeof first.dataIndex === "number" ? first.dataIndex : -1;
+              var dateStr = idx >= 0 && idx < dates.length ? dates[idx] : String(first.axisValueLabel || "");
+              var rows = ['<div style="font-family:monospace;font-size:11px;color:#94a3b8;margin-bottom:4px;">' + escHtml(dateStr) + '</div>'];
+              if (showOverlays) {
+                var activeReg = findActiveRegime(regimeBands, dateStr);
+                if (activeReg) {
+                  rows.push(
+                    '<div style="display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:rgba(30,41,59,0.9);border:1px solid rgba(148,163,184,0.3);margin-bottom:5px;font-size:11px;">' +
+                    '<span style="width:7px;height:7px;border-radius:999px;background:' + escHtml(activeReg.color || "#94a3b8") + ';display:inline-block;"></span>' +
+                    '区制：<strong>' + escHtml(activeReg.label || activeReg.state_id) + '</strong></div>'
+                  );
+                }
+                var barSigs = idx >= 0 ? findSignalsForBar(visibleSignals, dates, idx) : [];
+                if (barSigs.length) {
+                  var sRows = barSigs.map(function (m) {
+                    var sc = escHtml(colorBySignalId[m.signal_id] || "#f59e0b");
+                    return (
+                      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;font-size:11px;">' +
+                      '<span><span style="color:' + sc + ';">◆</span> <strong>' + escHtml(m.signal_name || m.signal_id) + '</strong> ' +
+                      '<span style="padding:0 4px;border-radius:4px;background:rgba(148,163,184,0.2);font-size:10px;">' + escHtml(sevLabel(m.severity)) + '</span></span>' +
+                      '<span style="font-family:monospace;color:#94a3b8;font-size:10px;">' + escHtml(m.date) + '</span></div>'
+                    );
+                  }).join("");
+                  rows.push(
+                    '<div style="margin-bottom:5px;padding:4px 6px;border-radius:6px;background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.28);">' +
+                    '<div style="font-size:11px;font-weight:600;color:#fbbf24;">◆ 触发信号 (' + barSigs.length + ')</div>' + sRows + '</div>'
+                  );
+                }
+              }
+              for (var k = 0; k < items.length; k++) {
+                var it = items[k];
+                var sIdx = typeof it.seriesIndex === "number" ? it.seriesIndex : -1;
+                var meta = sIdx >= 0 ? seriesList[sIdx] : null;
+                if (!meta || idx < 0) continue;
+                var val = Array.isArray(meta.values) ? meta.values[idx] : null;
+                var unit = meta.unit ? (" " + escHtml(meta.unit)) : "";
+                var axisTag = meta.y_axis === "right" ? "右轴" : (meta.y_axis === "independent" ? "独立轴" : "左轴");
+                rows.push(
+                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;">' +
+                  '<span>' + (it.marker || "") + escHtml(meta.label || meta.ref) + ' <span style="color:#94a3b8;font-size:10px;">[' + axisTag + ']</span></span>' +
+                  '<strong>' + fmtNum(val) + unit + '</strong></div>'
+                );
+              }
+              return rows.join("");
+            }
+          },
+          series: ecSeries
+        };
+      }
+
+      function selectByIndex(idx, visibleSignals) {
+        if (idx < 0 || idx >= dates.length) return;
+        var dStr = dates[idx];
+        var reg = findActiveRegime(regimeBands, dStr);
+        var sigs = findSignalsForBar(visibleSignals, dates, idx);
+        selectedDetail = { date: dStr, regime: reg, signals: sigs };
+        renderTapBanner();
+      }
+
+      function renderAllCharts() {
+        if (!window.echarts || !panes.length) return;
+        var visibleSignals = getVisibleSignals();
+        for (var i = 0; i < panes.length; i++) {
+          var el = document.getElementById("macro-pane-" + i);
+          if (!el) continue;
+          var inst = chartInstances[i];
+          if (!inst) {
+            inst = window.echarts.init(el);
+            inst.group = "macro-report-charts";
+            chartInstances[i] = inst;
+          }
+          inst.setOption(buildPaneOption(panes[i], i, panes.length, visibleSignals), true);
+
+          (function (chartInst, pane) {
+            var paneSeries = Array.isArray(pane.series) ? pane.series : [];
+            var handledByEl = false;
+            chartInst.off("click");
+            chartInst.on("click", function (params) {
+              if (params && params.componentType === "markPoint" && params.data && params.data.signalDate) {
+                handledByEl = true;
+                setTimeout(function () { handledByEl = false; }, 0);
+                var sd = params.data.signalDate;
+                var bIdx = dates.findIndex(function (d) { return d >= sd; });
+                var sigs = bIdx >= 0 ? findSignalsForBar(visibleSignals, dates, bIdx) : visibleSignals.filter(function (m) { return m.date === sd; });
+                selectedDetail = { date: sd, regime: findActiveRegime(regimeBands, sd), signals: sigs };
+                renderTapBanner();
+                return;
+              }
+              if (params && params.componentType === "series" && typeof params.dataIndex === "number") {
+                handledByEl = true;
+                setTimeout(function () { handledByEl = false; }, 0);
+                selectByIndex(params.dataIndex, visibleSignals);
+              }
+            });
+            var zr = chartInst.getZr();
+            zr.off("click");
+            zr.on("click", function (evt) {
+              if (handledByEl || !dates.length || !paneSeries.length) return;
+              if (!chartInst.containPixel("grid", [evt.offsetX, evt.offsetY])) return;
+              var coord = chartInst.convertFromPixel({ seriesIndex: 0 }, [evt.offsetX, evt.offsetY]);
+              if (!Array.isArray(coord) || typeof coord[0] !== "number" || !isFinite(coord[0])) return;
+              var bestIdx = -1;
+              var bestDiff = Infinity;
+              for (var k = 0; k < dates.length; k++) {
+                var ms = Date.parse(dates[k]);
+                if (!isFinite(ms)) continue;
+                var diff = Math.abs(ms - coord[0]);
+                if (diff < bestDiff) { bestDiff = diff; bestIdx = k; }
+              }
+              if (bestIdx >= 0) selectByIndex(bestIdx, visibleSignals);
+            });
+          })(inst, panes[i]);
+        }
+        window.echarts.connect("macro-report-charts");
+      }
+
+      window.__macroInitCharts = function () {
+        renderControls();
+        renderAllCharts();
+      };
+
+      window.addEventListener("resize", function () {
+        for (var i = 0; i < chartInstances.length; i++) {
+          if (chartInstances[i]) chartInstances[i].resize();
+        }
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () {
+          renderControls();
+          if (window.echarts) renderAllCharts();
+        });
+      } else {
+        renderControls();
+        if (window.echarts) renderAllCharts();
+      }
+    })();
+  </script>
+</body>
+</html>
