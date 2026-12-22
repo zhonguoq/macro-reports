@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macro 轻量化 Workflow 软件架构与 Milestone 1 实施计划</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #12192e;
+      --surface-2: #18223e;
+      --border: #263459;
+      --text: #e6ecf8;
+      --muted: #93a4c8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --code-bg: #090e1c;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162244 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 16px;
+      padding: 28px 28px 24px;
+      margin-bottom: 28px;
+    }
+    .hero-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .badge-blue { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3); }
+    .badge-green { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.3); }
+    .badge-purple { background: rgba(129, 140, 248, 0.16); color: #c7d2fe; border-color: rgba(129, 140, 248, 0.32); }
+    .badge-amber { background: rgba(251, 191, 36, 0.14); color: #fde68a; border-color: rgba(251, 191, 36, 0.32); }
+    .badge-rose { background: rgba(251, 113, 133, 0.14); color: #fda4af; border-color: rgba(251, 113, 133, 0.32); }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 900px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .kpi {
+      background: rgba(11, 16, 32, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 16px; font-weight: 700; margin-top: 2px; color: var(--text); }
+    .kpi-sub { font-size: 12px; color: var(--accent); margin-top: 2px; }
+
+    /* Sections */
+    section {
+      margin-top: 34px;
+      scroll-margin-top: 72px;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 18px 0 10px;
+      color: #cfe4ff;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .callout {
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      border-left: 4px solid var(--amber);
+      background: rgba(251, 191, 36, 0.08);
+    }
+    .callout.info {
+      border-left-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #fde68a;
+    }
+    .callout.info .callout-title { color: #7dd3fc; }
+
+    /* Diagrams */
+    .diagram-box {
+      background: #0c1326;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      margin: 14px 0 18px;
+      overflow-x: auto;
+    }
+    .diagram-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    svg.arch {
+      width: 100%;
+      height: auto;
+      min-width: 720px;
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: #b7c8eb;
+      font-weight: 600;
+      background: rgba(24, 34, 62, 0.7);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Code */
+    pre {
+      margin: 10px 0 0;
+      background: var(--code-bg);
+      border: 1px solid #1e2a4a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #dbe7ff;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #93c5fd;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* Component Grid */
+    .comp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .comp-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+    }
+    .file-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .file-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .file-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.4px;
+    }
+    .tag-new { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .tag-mod { background: rgba(251, 191, 36, 0.16); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.35); }
+    .file-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .file-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .file-desc ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .file-desc li { margin-bottom: 4px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .footer {
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 21px; }
+      .hero { padding: 20px 18px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Macro 轻量化 Workflow 架构计划</span>
+    </div>
+    <div class="nav-links">
+      <a href="#arch">总体架构</a>
+      <a href="#dual-mode">双模防锁</a>
+      <a href="#sequence">取数与审批流</a>
+      <a href="#snapshot">快照契约</a>
+      <a href="#changes">Milestone 1 变更</a>
+      <a href="#roadmap">后续演进</a>
+      <a href="#verify">验收计划</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badges">
+      <span class="badge badge-blue">Milestone 1 实施计划</span>
+      <span class="badge badge-green">复用现有 67 条数据湖（选项 A）</span>
+      <span class="badge badge-amber">缺口先报候选再入库</span>
+      <span class="badge badge-purple">标准 SKILL.md 跨平台复用</span>
+    </div>
+    <h1>Macro 轻量化 Workflow 软件架构与「精准取数」底座实施计划</h1>
+    <p>
+      将重型全栈平台演进为 <strong>“极薄确定性底座 + 可组合跨平台 Workflow Skills”</strong> 三段式架构：
+      取数、出图、特征与判断彻底正交解耦，以不可变的标准数据快照（<code>manifest.json + CSV</code>）作为唯一契约。
+      Milestone 1 优先把最通用、最高复利的 <strong>「自然语言 → 精准取数与标准快照」</strong> 打磨到位。
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">底座落脚点</div>
+        <div class="kpi-val">macro-evolution</div>
+        <div class="kpi-sub">复用 67 条序列 + 7×24 守护进程零中断</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Workflow 载体</div>
+        <div class="kpi-val">CLI + 标准 SKILL.md</div>
+        <div class="kpi-sub">AGY / Claude / Codex / Pi 通用装配</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">数据缺口边界</div>
+        <div class="kpi-val">只读 probe → 先报候选</div>
+        <div class="kpi-sub">批准后 --confirm 入库，0 静默凑数</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">并发防锁设计</div>
+        <div class="kpi-val">Daemon-First 双模传输</div>
+        <div class="kpi-sub">在线走本地 HTTP，离线自动直连 DuckDB</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: OVERALL ARCHITECTURE -->
+  <section id="arch">
+    <h2><span class="sec-num">1</span>总体软件架构：三段式正交解耦</h2>
+    <div class="card">
+      <p style="margin-top:0;color:var(--muted);">
+        过去把取数、算特征、画图硬耦合在 1,500 行插件里，改一张图或试一个新想法都要过双仓两阶段 PR。
+        解耦后，三个 Workflow 各自封装为轻量标准 Skill，只通过 <strong>标准数据快照契约</strong> 衔接：
+      </p>
+
+      <div class="diagram-box">
+        <div class="diagram-caption">
+          <span>图 1：三段式 Workflow Skills 与极薄确定性底座分层架构</span>
+          <span class="badge badge-blue">Milestone 1 聚焦蓝色主干</span>
+        </div>
+        <svg class="arch" viewBox="0 0 980 540" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+            </marker>
+            <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8"/>
+            </marker>
+            <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#173257"/>
+              <stop offset="100%" stop-color="#122342"/>
+            </linearGradient>
+            <linearGradient id="g-green" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#113834"/>
+              <stop offset="100%" stop-color="#0d2828"/>
+            </linearGradient>
+            <linearGradient id="g-purple" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22244c"/>
+              <stop offset="100%" stop-color="#171936"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Layer 1: User & Cross-Platform Skills -->
+          <rect x="20" y="16" width="940" height="156" rx="14" fill="#111a31" stroke="#2c3e6b" stroke-dasharray="6 4"/>
+          <text x="38" y="40" fill="#7dd3fc" font-size="13" font-weight="700">应用编排层：跨平台标准 Workflow Skills（SKILL.md — AGY / Claude Code / Codex / Pi 通用装配）</text>
+
+          <!-- User Box -->
+          <rect x="38" y="60" width="150" height="90" rx="10" fill="#1a2748" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="113" y="96" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">自然语言需求</text>
+          <text x="113" y="118" fill="#93a4c8" font-size="11.5" text-anchor="middle">例："查中美居民杠杆</text>
+          <text x="113" y="135" fill="#93a4c8" font-size="11.5" text-anchor="middle">与企业票据冲量"</text>
+
+          <!-- Skill 1 -->
+          <rect x="228" y="56" width="225" height="98" rx="10" fill="url(#g-blue)" stroke="#38bdf8" stroke-width="2"/>
+          <text x="340" y="80" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">WORKFLOW 1 · MILESTONE 1</text>
+          <text x="340" y="102" fill="#fff" font-size="14.5" font-weight="700" text-anchor="middle">macro-data-fetch</text>
+          <text x="340" y="123" fill="#cbd5e1" font-size="11.5" text-anchor="middle">语义查目录 → 消歧/缺口报候选</text>
+          <text x="340" y="140" fill="#cbd5e1" font-size="11.5" text-anchor="middle">→ 导出可审计标准数据快照</text>
+
+          <!-- Skill 2 -->
+          <rect x="498" y="56" width="205" height="98" rx="10" fill="url(#g-purple)" stroke="#818cf8" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="600" y="80" fill="#a5b4fc" font-size="11.5" font-weight="700" text-anchor="middle">WORKFLOW 2 · MILESTONE 2</text>
+          <text x="600" y="102" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">macro-chart</text>
+          <text x="600" y="123" fill="#cbd5e1" font-size="11.5" text-anchor="middle">服务人的眼睛：读快照选图型</text>
+          <text x="600" y="140" fill="#cbd5e1" font-size="11.5" text-anchor="middle">→ ECharts 静态 HTML / 推送</text>
+
+          <!-- Skill 3 -->
+          <rect x="735" y="56" width="205" height="98" rx="10" fill="url(#g-purple)" stroke="#818cf8" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="837" y="80" fill="#a5b4fc" font-size="11.5" font-weight="700" text-anchor="middle">WORKFLOW 3 · MILESTONE 3</text>
+          <text x="837" y="102" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">macro-diagnose</text>
+          <text x="837" y="123" fill="#cbd5e1" font-size="11.5" text-anchor="middle">服务人的决策：算特征套流派</text>
+          <text x="837" y="140" fill="#cbd5e1" font-size="11.5" text-anchor="middle">→ 结论 + 数字反幻觉核验</text>
+
+          <!-- Arrows Layer 1 -->
+          <line x1="188" y1="105" x2="225" y2="105" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+          <!-- Layer 2: Standard Snapshot Contract -->
+          <rect x="228" y="200" width="712" height="72" rx="12" fill="url(#g-green)" stroke="#34d399" stroke-width="2"/>
+          <text x="584" y="227" fill="#6ee7b7" font-size="14" font-weight="700" text-anchor="middle">唯一公共契约：不可变标准数据快照包（Data Snapshot Contract）</text>
+          <text x="584" y="251" fill="#d1fae5" font-size="12" text-anchor="middle">manifest.json（来源 / 口径 / 单位 / 频率 / 滞后 / SHA-256） + raw/*.csv（原生频率） + aligned_&lt;freq&gt;.csv（PIT 零前瞻宽表）</text>
+
+          <!-- Snapshot Connections -->
+          <line x1="340" y1="154" x2="340" y2="198" stroke="#34d399" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <line x1="600" y1="200" x2="600" y2="156" stroke="#818cf8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+          <line x1="837" y1="200" x2="837" y2="156" stroke="#818cf8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+
+          <!-- Layer 3: Deterministic Core -->
+          <rect x="20" y="302" width="940" height="220" rx="14" fill="#10182b" stroke="#2c3e6b"/>
+          <text x="38" y="326" fill="#7dd3fc" font-size="13" font-weight="700">确定性原子底座：macro-evolution（零 UI 依赖，所有 Agent 均可复用）</text>
+
+          <!-- CLI & Local API -->
+          <rect x="38" y="344" width="260" height="74" rx="10" fill="#172442" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="168" y="368" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">macro data 原子 CLI</text>
+          <text x="168" y="388" fill="#7dd3fc" font-size="11.5" text-anchor="middle">search / inspect / fetch / probe / add</text>
+          <text x="168" y="405" fill="#93a4c8" font-size="11" text-anchor="middle">内置 Daemon-First 双模路由 + --json</text>
+
+          <!-- Core Services -->
+          <rect x="336" y="344" width="290" height="74" rx="10" fill="#172442" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="481" y="368" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">核心查询与快照服务</text>
+          <text x="481" y="388" fill="#cbd5e1" font-size="11.5" text-anchor="middle">CatalogSearchEngine · SnapshotService</text>
+          <text x="481" y="405" fill="#93a4c8" font-size="11" text-anchor="middle">PointInTimeReader (ASOF) · catalog_expand</text>
+
+          <!-- Adapters -->
+          <rect x="664" y="344" width="276" height="74" rx="10" fill="#172442" stroke="#475569" stroke-width="1.4"/>
+          <text x="802" y="368" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">SyncService + 多源适配器</text>
+          <text x="802" y="388" fill="#cbd5e1" font-size="11.5" text-anchor="middle">FRED · AkShare · PBOC 官方表 · Yahoo</text>
+          <text x="802" y="405" fill="#93a4c8" font-size="11" text-anchor="middle">复用既有 67 条实测抓取与清洗逻辑</text>
+
+          <!-- Storage Row -->
+          <rect x="38" y="440" width="420" height="62" rx="10" fill="#0d172c" stroke="#34d399" stroke-width="1.4"/>
+          <text x="248" y="465" fill="#6ee7b7" font-size="13" font-weight="700" text-anchor="middle">唯一语义指标目录：catalog/series_catalog.yaml</text>
+          <text x="248" y="486" fill="#93a4c8" font-size="11.5" text-anchor="middle">67 条序列 + aliases 别名 + region/sector/measure_type + disambiguation 易混提示</text>
+
+          <rect x="498" y="440" width="442" height="62" rx="10" fill="#0d172c" stroke="#38bdf8" stroke-width="1.4"/>
+          <text x="719" y="465" fill="#7dd3fc" font-size="13" font-weight="700" text-anchor="middle">双时间轴时序库：DuckDB (data/timeseries.duckdb)</text>
+          <text x="719" y="486" fill="#93a4c8" font-size="11.5" text-anchor="middle">observation_date + vintage_date 双轴存储，严格支持无前瞻点时回溯</text>
+
+          <!-- Bottom arrows -->
+          <line x1="298" y1="381" x2="334" y2="381" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+          <line x1="626" y1="381" x2="662" y2="381" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+          <line x1="420" y1="418" x2="360" y2="438" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+          <line x1="540" y1="418" x2="610" y2="438" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+          <line x1="802" y1="418" x2="802" y2="438" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+          <!-- CLI <-> Skill 1 -->
+          <path d="M 168 344 L 168 236 L 226 236" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-blue)"/>
+          <text x="158" y="290" fill="#7dd3fc" font-size="11" text-anchor="end">生成快照</text>
+        </svg>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-title">关于 Workflow 载体与 AGY 原生 run_workflow 的边界</div>
+        核心投研资产全部沉淀在 <strong>标准 <code>SKILL.md</code> + 确定性 CLI</strong>（零平台锁定，任何 Agent 工具装上就能跑）。
+        AGY 原生的 <code>run_workflow</code>（Python 多 Agent 并发编排）不作为底座依赖，仅在未来需要“并发扇出扫描多国/多流派再汇聚”时，作为可选的最外层并发调度壳调用同一批 <code>macro-*</code> Skills。
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DUAL-MODE ANTI-LOCK -->
+  <section id="dual-mode">
+    <h2><span class="sec-num">2</span>关键工程设计：Daemon-First 双模防锁架构</h2>
+    <div class="card">
+      <div class="callout">
+        <div class="callout-title">实查代码发现的核心风险（必须前置化解）</div>
+        <code>macro-evolution</code> 底层使用嵌入式 DuckDB（<code>TimeSeriesStore</code>），OS 级强制<strong>单写者进程独占文件锁</strong>。
+        由于 7×24 <code>macro serve</code> 守护进程长期持有 <code>timeseries.duckdb</code> 写锁，如果 CLI 直接初始化 <code>AppRuntime()</code>，会在多 Agent 调用时立刻撞锁报错。
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-caption">
+          <span>图 2：CLI 自动探测本地守护进程，实现零锁冲突与零逻辑重复</span>
+          <span class="badge badge-green">HTTP 路由与直连共用同一套 Service 类</span>
+        </div>
+        <svg class="arch" viewBox="0 0 960 270" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="a2-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+            <marker id="a2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+            </marker>
+            <marker id="a2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+            </marker>
+          </defs>
+
+          <!-- Agent -->
+          <rect x="20" y="92" width="148" height="82" rx="10" fill="#182443" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="94" y="122" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">任意 Agent</text>
+          <text x="94" y="143" fill="#93a4c8" font-size="11" text-anchor="middle">AGY / Claude</text>
+          <text x="94" y="160" fill="#93a4c8" font-size="11" text-anchor="middle">Codex / Pi</text>
+
+          <!-- CLI -->
+          <rect x="204" y="92" width="150" height="82" rx="10" fill="#182443" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="279" y="124" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">macro data CLI</text>
+          <text x="279" y="146" fill="#7dd3fc" font-size="11.5" text-anchor="middle">Transport Router</text>
+          <text x="279" y="162" fill="#93a4c8" font-size="10.5" text-anchor="middle">先探 127.0.0.1:8001</text>
+
+          <!-- Online Path -->
+          <rect x="415" y="24" width="248" height="92" rx="10" fill="#113432" stroke="#34d399" stroke-width="1.8"/>
+          <text x="539" y="48" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">常态在线模式（守护进程健康）</text>
+          <text x="539" y="69" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">HTTP → macro serve (8001)</text>
+          <text x="539" y="90" fill="#a7f3d0" font-size="11" text-anchor="middle">GET /api/data/search · POST /api/data/snapshot</text>
+          <text x="539" y="106" fill="#a7f3d0" font-size="11" text-anchor="middle">复用单写者 DuckDB + 热加载目录，0 锁冲突</text>
+
+          <!-- Offline Path -->
+          <rect x="415" y="150" width="248" height="92" rx="10" fill="#2d2312" stroke="#fbbf24" stroke-width="1.6"/>
+          <text x="539" y="174" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">离线 / CI / --offline 模式</text>
+          <text x="539" y="195" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">直连本地 AppRuntime</text>
+          <text x="539" y="216" fill="#fef3c7" font-size="11" text-anchor="middle">search 直接读 YAML（毫秒级无锁）</text>
+          <text x="539" y="232" fill="#fef3c7" font-size="11" text-anchor="middle">fetch / probe 直连本地库与适配器</text>
+
+          <!-- Shared Core -->
+          <rect x="722" y="76" width="218" height="114" rx="12" fill="#162244" stroke="#38bdf8" stroke-width="2"/>
+          <text x="831" y="106" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">同一份核心服务代码</text>
+          <text x="831" y="130" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">CatalogSearchEngine</text>
+          <text x="831" y="151" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">SnapshotService</text>
+          <text x="831" y="175" fill="#93a4c8" font-size="11" text-anchor="middle">Schema 与哈希 100% 一致</text>
+
+          <!-- Arrows -->
+          <line x1="168" y1="133" x2="202" y2="133" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#a2-b)"/>
+          <path d="M 354 118 L 385 118 L 385 70 L 413 70" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#a2-g)"/>
+          <path d="M 354 148 L 385 148 L 385 196 L 413 196" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#a2-a)"/>
+          <path d="M 663 70 L 692 70 L 692 115 L 720 115" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#a2-g)"/>
+          <path d="M 663 196 L 692 196 L 692 152 L 720 152" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#a2-a)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SEQUENCE / DECISION FLOW -->
+  <section id="sequence">
+    <h2><span class="sec-num">3</span>自然语言取数与「先报候选再入库」执行流</h2>
+    <div class="card">
+      <div class="diagram-box">
+        <div class="diagram-caption">
+          <span>图 3：macro-data-fetch Skill 严格 3 分支决策流（命中 / 歧义 / 缺口审批）</span>
+          <span class="badge badge-amber">零猜测 ID · 零静默凑数 · 强门禁入库</span>
+        </div>
+        <svg class="arch" viewBox="0 0 960 390" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="a3-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+            <marker id="a3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+            </marker>
+            <marker id="a3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+            </marker>
+            <marker id="a3-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+            </marker>
+          </defs>
+
+          <!-- Step 1 -->
+          <rect x="20" y="24" width="210" height="72" rx="10" fill="#182443" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="125" y="50" fill="#7dd3fc" font-size="11.5" font-weight="700" text-anchor="middle">STEP 1 · 拆解意图</text>
+          <text x="125" y="72" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">提取 区域+部门+口径+时间</text>
+
+          <!-- Step 2 -->
+          <rect x="274" y="24" width="250" height="72" rx="10" fill="#182443" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="399" y="50" fill="#7dd3fc" font-size="11.5" font-weight="700" text-anchor="middle">STEP 2 · 强制目录查证</text>
+          <text x="399" y="72" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">macro data search --json</text>
+
+          <!-- Decision Box -->
+          <rect x="570" y="24" width="370" height="72" rx="10" fill="#1d2848" stroke="#818cf8" stroke-width="1.6"/>
+          <text x="755" y="50" fill="#c7d2fe" font-size="11.5" font-weight="700" text-anchor="middle">STEP 3 · 口径与覆盖判定（严禁盲猜）</text>
+          <text x="755" y="72" fill="#fff" font-size="12.5" text-anchor="middle">核对 unit · measure_type · disambiguation · 最新日</text>
+
+          <line x1="230" y1="60" x2="272" y2="60" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#a3-b)"/>
+          <line x1="524" y1="60" x2="568" y2="60" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#a3-b)"/>
+
+          <!-- Branch A: Exact Hit -->
+          <rect x="20" y="148" width="290" height="216" rx="12" fill="#0e2928" stroke="#34d399" stroke-width="1.8"/>
+          <text x="165" y="176" fill="#6ee7b7" font-size="13" font-weight="700" text-anchor="middle">分支 A：精准命中且无歧义</text>
+          <rect x="40" y="194" width="250" height="58" rx="8" fill="#113834" stroke="#34d399"/>
+          <text x="165" y="218" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">macro data fetch &lt;ids...&gt;</text>
+          <text x="165" y="238" fill="#a7f3d0" font-size="11" text-anchor="middle">--refresh auto --align M --json</text>
+          <rect x="40" y="274" width="250" height="70" rx="8" fill="#0a1f21" stroke="#2c6e63"/>
+          <text x="165" y="299" fill="#6ee7b7" font-size="12.5" font-weight="700" text-anchor="middle">直接交付标准数据快照</text>
+          <text x="165" y="319" fill="#d1fae5" font-size="11" text-anchor="middle">附口径核对表、最新观测日、滞后声明</text>
+          <text x="165" y="335" fill="#d1fae5" font-size="11" text-anchor="middle">可直接喂给下游出图 / 判断 Skill</text>
+          <line x1="165" y1="252" x2="165" y2="272" stroke="#34d399" stroke-width="1.8" marker-end="url(#a3-g)"/>
+
+          <!-- Branch B: Ambiguous -->
+          <rect x="335" y="148" width="286" height="216" rx="12" fill="#292112" stroke="#fbbf24" stroke-width="1.6"/>
+          <text x="478" y="176" fill="#fde68a" font-size="13" font-weight="700" text-anchor="middle">分支 B：存在多口径歧义</text>
+          <rect x="355" y="194" width="246" height="68" rx="8" fill="#3a2d15" stroke="#fbbf24"/>
+          <text x="478" y="217" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">暂停拉数，列出 2~3 个精确候选</text>
+          <text x="478" y="237" fill="#fef3c7" font-size="11" text-anchor="middle">例：社融存量同比(%) vs 社融当月新增(亿元)</text>
+          <text x="478" y="253" fill="#fef3c7" font-size="11" text-anchor="middle">联邦总债务 vs 联邦财政赤字</text>
+          <rect x="355" y="284" width="246" height="60" rx="8" fill="#1e180d" stroke="#a17b24"/>
+          <text x="478" y="310" fill="#fde68a" font-size="12.5" font-weight="700" text-anchor="middle">用户一句确认口径</text>
+          <text x="478" y="330" fill="#fef3c7" font-size="11" text-anchor="middle">→ 转入分支 A 导出快照</text>
+          <line x1="478" y1="262" x2="478" y2="282" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#a3-a)"/>
+
+          <!-- Branch C: Missing Indicator -->
+          <rect x="646" y="148" width="294" height="216" rx="12" fill="#2c1420" stroke="#fb7185" stroke-width="1.8"/>
+          <text x="793" y="176" fill="#fda4af" font-size="13" font-weight="700" text-anchor="middle">分支 C：本地目录缺失该指标</text>
+          <rect x="664" y="192" width="258" height="46" rx="8" fill="#3d1a2c" stroke="#fb7185"/>
+          <text x="793" y="213" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">1. 只读 probe 探测外部权威源</text>
+          <text x="793" y="230" fill="#fecdd3" font-size="10.5" text-anchor="middle">macro data probe --source ... --symbol ...</text>
+
+          <rect x="664" y="250" width="258" height="44" rx="8" fill="#3d1a2c" stroke="#fb7185"/>
+          <text x="793" y="270" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">2. 汇报候选清单（不写目录）</text>
+          <text x="793" y="286" fill="#fecdd3" font-size="10.5" text-anchor="middle">源 · 代码 · 单位 · 起止日 · 最近 5 条样例</text>
+
+          <rect x="664" y="306" width="258" height="44" rx="8" fill="#113834" stroke="#34d399"/>
+          <text x="793" y="326" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">3. 用户批准后 --confirm 入库</text>
+          <text x="793" y="342" fill="#d1fae5" font-size="10.5" text-anchor="middle">macro data add --confirm → fetch 出快照</text>
+
+          <line x1="793" y1="238" x2="793" y2="248" stroke="#fb7185" stroke-width="1.6" marker-end="url(#a3-r)"/>
+          <line x1="793" y1="294" x2="793" y2="304" stroke="#34d399" stroke-width="1.6" marker-end="url(#a3-g)"/>
+
+          <!-- Branching lines from Decision -->
+          <path d="M 755 96 L 755 120 L 165 120 L 165 146" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#a3-g)"/>
+          <path d="M 755 120 L 478 120 L 478 146" fill="none" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#a3-a)"/>
+          <path d="M 755 120 L 793 120 L 793 146" fill="none" stroke="#fb7185" stroke-width="1.8" marker-end="url(#a3-r)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SNAPSHOT CONTRACT & SKILL ASSEMBLY -->
+  <section id="snapshot">
+    <h2><span class="sec-num">4</span>标准数据快照契约 &amp; 跨平台 Skill 装配</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3 style="margin-top:0;">不可变快照目录结构</h3>
+        <p style="color:var(--muted);margin-top:0;font-size:13.5px;">
+          默认落盘 <code>data/snapshots/&lt;时间戳&gt;-&lt;短哈希&gt;/</code>，下游出图 Skill 和分析 Skill 仅读取此目录，彻底与数据源解耦：
+        </p>
+        <pre><code>data/snapshots/20261222-223000-a1b2c3d4/
+├── manifest.json                 # 唯一元数据与哈希真相源
+├── raw/
+│   ├── macro.cn.hh_deposits.csv  # 原生月频，不做失真插值
+│   ├── macro.cn.hh_loans_med_long.csv
+│   └── macro.us.hh_tdsp.csv      # 原生季频
+└── aligned_M.csv                 # 可选：strict PIT ASOF 对齐宽表</code></pre>
+
+        <h3>跨平台 Skill 装配矩阵</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agent 工具</th>
+                <th>标准 Skill 目录</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Antigravity (AGY)</strong></td>
+                <td><code>.agents/skills/macro-data-fetch/</code><br>或 <code>~/.gemini/config/skills/</code></td>
+              </tr>
+              <tr>
+                <td><strong>Claude Code</strong></td>
+                <td><code>~/.claude/skills/macro-data-fetch/</code></td>
+              </tr>
+              <tr>
+                <td><strong>Codex</strong></td>
+                <td><code>~/.codex/skills/macro-data-fetch/</code></td>
+              </tr>
+              <tr>
+                <td><strong>Pi / OpenCode</strong></td>
+                <td><code>.agents/skills/macro-data-fetch/</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;"><code>manifest.json</code> 核心字段契约</h3>
+        <pre><code>{
+  "schema_version": "1.0",
+  "snapshot_id": "20261222-223000-a1b2c3d4",
+  "as_of_date": "2026-12-22",
+  "start_date": "2018-01-01",
+  "end_date": "2026-12-22",
+  "align_freq": "M",
+  "refresh_mode": "auto",
+  "series": [
+    {
+      "id": "macro.cn.hh_deposits",
+      "name": "中国住户人民币存款余额",
+      "source": "akshare",
+      "symbol": "pboc_credit_rmb:hh_deposits",
+      "region": "CN",
+      "sector": "household",
+      "measure_type": "stock",
+      "frequency": "M",
+      "unit": "亿元人民币",
+      "default_release_lag_days": 15,
+      "observation_count": 107,
+      "first_date": "2018-01-31",
+      "last_date": "2026-11-30",
+      "latest_value": 1524100.0,
+      "latest_vintage_date": "2026-12-15",
+      "stale": false,
+      "raw_file": "raw/macro.cn.hh_deposits.csv",
+      "raw_sha256": "..."
+    }
+  ],
+  "aligned_file": "aligned_M.csv",
+  "aligned_sha256": "...",
+  "manifest_sha256": "..."
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PROPOSED CHANGES -->
+  <section id="changes">
+    <h2><span class="sec-num">5</span>Milestone 1 详细变更清单（projects/macro-evolution）</h2>
+
+    <!-- Component 1 -->
+    <div class="card">
+      <div class="comp-header">
+        <span class="comp-title">组件 1：语义目录模型与 67 条指标语义卡片增强</span>
+        <span class="badge badge-green">100% 向后兼容 · 既有测试零破坏</span>
+      </div>
+      <ul class="file-list">
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-mod">MODIFY</span>
+            <span class="file-path">backend/src/macro_evo/data/catalog.py</span>
+          </div>
+          <div class="file-desc">
+            在 <code>SeriesDefinition</code> 中扩展 5 个可选语义字段：<code>aliases: list[str]</code>、<code>region</code>（US/CN/GLOBAL/HK/EU/JP）、<code>sector</code>（household/corporate/financial/government/central_bank/market/macro_aggregate）、<code>measure_type</code>（stock/flow/yoy_pct/rate_pct/ratio_pct/spread/price/index/count）、<code>disambiguation</code>（易混口径提示）。
+          </div>
+        </li>
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-mod">MODIFY</span>
+            <span class="file-path">catalog/series_catalog.yaml</span>
+          </div>
+          <div class="file-desc">
+            为全部 67 条序列补齐中英文行业别名（如 <code>TGA</code>、<code>ON RRP</code>、<code>剪刀差</code>、<code>居民中长贷</code>、<code>按揭</code>、<code>票据冲量</code>、<code>社融存量同比</code>）与易混口径说明。
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Component 2 -->
+    <div class="card">
+      <div class="comp-header">
+        <span class="comp-title">组件 2：原生频率读取、语义检索引擎与标准快照服务</span>
+        <span class="badge badge-blue">核心业务逻辑单一真源</span>
+      </div>
+      <ul class="file-list">
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-mod">MODIFY</span>
+            <span class="file-path">backend/src/macro_evo/data/storage.py</span>
+          </div>
+          <div class="file-desc">
+            新增 <code>get_native_observations(series_id, start_date, end_date, as_of_date)</code>：按观测日取 <code>vintage_date &lt;= as_of_date</code> 的最新修订值，严格保留原始发布频率，不做失真插值。
+          </div>
+        </li>
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-mod">MODIFY</span>
+            <span class="file-path">backend/src/macro_evo/data/catalog_expand.py</span>
+          </div>
+          <div class="file-desc">
+            透传新增语义字段（<code>aliases / region / sector / measure_type / disambiguation</code>），保证今后审批入库的新指标自带完整语义卡片。
+          </div>
+        </li>
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-new">NEW</span>
+            <span class="file-path">backend/src/macro_evo/data/query_service.py</span>
+          </div>
+          <div class="file-desc">
+            <ul>
+              <li><code>CatalogSearchEngine</code>：中英文混合分词 + ID/symbol/别名/名称/备注多维加权检索 + 结构化过滤 + 同类多口径 <code>ambiguity_hint</code> 歧义提醒。</li>
+              <li><code>SnapshotService</code>：校验 ID → 按 <code>refresh=auto|always|never</code> 增量同步过期序列 → 导出原生 <code>raw/*.csv</code> + 可选 PIT 对齐宽表 <code>aligned_&lt;freq&gt;.csv</code> → 计算 SHA-256 并原子写入 <code>manifest.json</code>。</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Component 3 -->
+    <div class="card">
+      <div class="comp-header">
+        <span class="comp-title">组件 3：本地 HTTP 路由与 <code>macro data</code> 原子 CLI</span>
+        <span class="badge badge-amber">Daemon-First 双模防锁</span>
+      </div>
+      <ul class="file-list">
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-mod">MODIFY</span>
+            <span class="file-path">backend/src/macro_evo/api/app.py</span>
+          </div>
+          <div class="file-desc">
+            新增极薄端点 <code>GET /api/data/search</code> 与 <code>POST /api/data/snapshot</code>，直接复用既有 <code>/api/catalog/verify</code> 与 <code>/api/catalog/verify-and-add</code>。
+          </div>
+        </li>
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-new">NEW</span>
+            <span class="file-path">backend/src/macro_evo/cli/data.py</span>
+            <span class="tag tag-mod">MODIFY</span>
+            <span class="file-path">backend/src/macro_evo/cli/main.py</span>
+          </div>
+          <div class="file-desc">
+            注册 <code>macro data</code> 5 个原子命令（均支持 <code>--json</code> 与 <code>--offline</code>）：
+            <pre><code>macro data search "中国居民中长贷" --region CN --json
+macro data inspect macro.cn.hh_loans_med_long --json
+macro data fetch macro.cn.hh_deposits macro.cn.hh_loans_med_long macro.us.hh_tdsp --align M --refresh auto --json
+macro data probe --source fred --symbol IRLTLT01JPM156N --json     # 严格只读探测
+macro data add --series-id ... --name ... --source fred --symbol ... --confirm --json  # 无 --confirm 拒绝写入</code></pre>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Component 4 -->
+    <div class="card">
+      <div class="comp-header">
+        <span class="comp-title">组件 4：跨平台标准 Skill 封装与一键装配脚本</span>
+        <span class="badge badge-purple">SKILL.md 单一 Git 真源</span>
+      </div>
+      <ul class="file-list">
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-new">NEW</span>
+            <span class="file-path">skills/macro-data-fetch/SKILL.md</span>
+          </div>
+          <div class="file-desc">
+            完整 5 步取数 SOP（需求拆解 → 目录查证 → 歧义确认 / 缺口先 <code>probe</code> 报候选不入库 → 导出快照 → 口径与滞后完整声明），支持任意工作目录自动定位 <code>macro</code> CLI。
+          </div>
+        </li>
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-new">NEW</span>
+            <span class="file-path">skills/macro-data-fetch/references/disambiguation-guide.md</span>
+          </div>
+          <div class="file-desc">
+            中美宏观高频易混口径速查手册（名义 vs 实际 GDP、社融存量同比 vs 当月新增、联邦总债务 vs 财政赤字、居民防御性去杠杆组合、PIT 发布滞后常识）。
+          </div>
+        </li>
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-new">NEW</span>
+            <span class="file-path">skills/macro-data-fetch/scripts/install-skill.sh</span>
+          </div>
+          <div class="file-desc">
+            支持 <code>--target agy|claude|codex|pi|all</code> 与 <code>--dry-run</code>，以软链接形式安全装配到本机各 Agent 平台，不覆盖已有自定义目录。
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Component 5 -->
+    <div class="card">
+      <div class="comp-header">
+        <span class="comp-title">组件 5：自动化测试与 25–30 句大白话基准回归集</span>
+        <span class="badge badge-green">可量化防漂移</span>
+      </div>
+      <ul class="file-list">
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-new">NEW</span>
+            <span class="file-path">tests/test_data_query_and_snapshot.py</span>
+          </div>
+          <div class="file-desc">
+            覆盖语义搜索打分、原生与 PIT 对齐快照导出、SHA-256 一致性、双模传输回退、<code>probe</code> 只读不改目录与 <code>add</code> <code>--confirm</code> 强门禁。
+          </div>
+        </li>
+        <li class="file-item">
+          <div class="file-head">
+            <span class="tag tag-new">NEW</span>
+            <span class="file-path">tests/fixtures/nl_macro_queries.yaml</span>
+            <span class="tag tag-new">NEW</span>
+            <span class="file-path">tests/test_nl_retrieval_benchmark.py</span>
+          </div>
+          <div class="file-desc">
+            25–30 句真实宏观大白话基准测试集，分别校验：① 单意精准命中 0 误选；② 宽泛词触发口径歧义提醒；③ 目录外指标明确识别缺口而不硬凑。
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 6: ROADMAP -->
+  <section id="roadmap">
+    <h2><span class="sec-num">6</span>后续演进预览（本次仅施工 Milestone 1）</h2>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>阶段</th>
+              <th>核心 Skill</th>
+              <th>输入契约</th>
+              <th>产出物</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-blue">Milestone 1（本次）</span></td>
+              <td><code>skills/macro-data-fetch/</code></td>
+              <td>自然语言需求</td>
+              <td>可审计标准快照包（<code>manifest.json</code> + 原生/对齐 CSV）</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-purple">Milestone 2</span></td>
+              <td><code>skills/macro-chart/</code></td>
+              <td>标准快照包 + 视觉叙事意图</td>
+              <td>统一交互式 ECharts 静态 HTML + 可选 GitHub Pages / ntfy 推送</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-purple">Milestone 3</span></td>
+              <td><code>skills/macro-diagnose/</code></td>
+              <td>标准快照包 + 轻量 Markdown 流派说明书</td>
+              <td>确定性特征表 + 分步诊断结论 + 反幻觉数字一致性校验</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: VERIFICATION -->
+  <section id="verify">
+    <h2><span class="sec-num">7</span>验收与交付标准</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3 style="margin-top:0;">自动化门禁（PR 合并前必过）</h3>
+        <pre><code># 1. 全量单元测试 + 25~30 句大白话检索基准
+.venv/bin/pytest
+
+# 2. 代码规范检查
+.venv/bin/ruff check backend/src tests
+
+# 3. 7×24 守护进程在线并发实测（验证无 DuckDB 锁冲突）
+.venv/bin/macro data search "中国居民中长贷" --json
+.venv/bin/macro data fetch macro.cn.hh_deposits \
+  macro.cn.hh_loans_med_long macro.us.hh_tdsp \
+  --align M --refresh auto --json
+.venv/bin/macro data probe --source fred \
+  --symbol IRLTLT01JPM156N --json</code></pre>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">合并后现场验收</h3>
+        <ul style="margin:0;padding-left:18px;color:var(--muted);">
+          <li style="margin-bottom:8px;">热重启本地 <code>macro serve</code> 加载新路由与语义目录，核验原有 7×24 定时任务与 67 条序列零回归。</li>
+          <li style="margin-bottom:8px;">执行 <code>install-skill.sh --dry-run</code> 并装配到 AGY 及其他已安装 Agent 平台的标准 Skill 目录。</li>
+          <li>现场抛出 3–5 句真实大白话考题（含已有指标、易混口径、目录外新指标各至少 1 句），现场检验 0 误选、歧义确认与先报候选流程。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Macro Workflow Architecture &amp; Milestone 1 Plan · 2026-12-22</span>
+    <span>代码变更范围仅限 projects/macro-evolution · 经 PR 审核确认后合并</span>
+  </footer>
+
+</main>
+</body>
+</html>
